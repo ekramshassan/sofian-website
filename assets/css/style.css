@@ -120,11 +120,14 @@ html:not(.motion) .lane ul[aria-hidden]{display:none}
 /* ---------- Logos ---------- */
 .logos{position:relative}
 .logos .stage{position:relative;overflow:clip}
-.logos .wrap{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(2rem,5vw,6rem);align-items:center;padding-block:var(--space)}
-.who{position:relative;display:grid;align-items:end;min-width:0}
-.who img{display:block;width:100%;height:auto;-webkit-mask:linear-gradient(#000 48%,rgb(0 0 0/.16) 70%,transparent 92%);mask:linear-gradient(#000 48%,rgb(0 0 0/.16) 70%,transparent 92%)}
-.logos-text{position:relative;margin-top:-34%}
-.logos-text h2{font-size:clamp(2rem,3.35vw,3.4rem);max-width:15em}
+.logos .wrap{position:relative;display:grid;grid-template-columns:1.24fr 1fr;gap:clamp(1.5rem,4vw,5rem);align-items:center;padding-block:var(--space)}
+.who{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(1rem,2vw,2.25rem);align-items:end;min-width:0}
+.who::before{content:"";position:absolute;inset:-4% 22% 24% -22%;background:radial-gradient(closest-side,rgb(150 98 66/.34),rgb(128 100 84/.13) 55%,transparent)}
+[dir=rtl] .who::before{inset-inline:-22% 22%}
+.who img{position:relative;display:block;width:min(24vw,26rem);height:auto}
+.logos-text{position:relative;padding-bottom:1.5rem}
+.logos-text h2{font-size:clamp(1.7rem,2.75vw,3.1rem);max-width:15em}
+html[lang=ar] .logos-text h2{font-size:clamp(1.55rem,2.35vw,2.75rem);text-wrap:wrap}
 .logos-text p{color:var(--mute);font-size:1.2rem;margin-top:1rem;max-width:34ch}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
 .col{display:grid;gap:1.25rem;align-content:start}
@@ -135,9 +138,8 @@ html:not(.motion) .lane ul[aria-hidden]{display:none}
 .motion .logos{height:420vh}
 .motion .logos .stage{position:sticky;top:0;height:100vh;height:100svh}
 .motion .logos .wrap{height:100%;padding-block:0}
-.motion .who{height:100vh;height:100svh}
-.motion .who img{position:absolute;top:1svh;left:50%;width:auto;max-width:none;height:min(104svh,64vw);translate:-54% var(--y,0)}
-.motion .logos-text{margin:0;padding-bottom:max(3rem,7svh)}
+.motion .who{padding-top:calc(var(--header) - 1rem)}
+.motion .who img{width:auto;height:min(calc(100svh - var(--header) - 1.5rem),50vw,62rem);translate:0 var(--y,0)}
 .motion .cols{height:100vh;height:100svh;overflow:clip;-webkit-mask:linear-gradient(transparent,#000 16%,#000 86%,transparent);mask:linear-gradient(transparent,#000 16%,#000 86%,transparent)}
 .motion .col{padding-block:8rem;height:max-content;will-change:transform}
 
@@ -222,10 +224,11 @@ html[lang=en] .contact h2{line-height:.98;letter-spacing:-.05em}
   /* the portrait leads, then the logo columns pass at their own pace */
   .motion .logos{height:auto}.motion .logos .stage{position:relative;height:auto}
   .motion .logos .wrap{height:auto;padding-block:2rem 3rem}
-  .motion .who{height:auto}
-  .who img,.motion .who img{position:static;width:min(100% + 2*var(--gutter),34rem);height:auto;max-width:none;justify-self:center;margin-inline:calc(-1*var(--gutter));translate:none}
-  .logos-text,.motion .logos-text{margin-top:max(-36%,-12rem);padding-bottom:0}
-  .logos-text h2{font-size:clamp(1.75rem,7.6vw,3.2rem)}
+  .motion .who{padding-top:3rem}
+  .who{grid-template-columns:1fr;row-gap:1.5rem}
+  .who::before,[dir=rtl] .who::before{inset:0 -5% 30%}
+  .who img,.motion .who img{width:auto;height:min(70svh,150vw);justify-self:center;translate:none}
+  .logos-text h2,html[lang=ar] .logos-text h2{font-size:clamp(1.75rem,7.6vw,3.2rem)}
   .logos-text p{font-size:1.05rem;margin-top:.6rem}
   .motion .cols{height:82vh;height:82svh}
   .cols,.col{gap:.8rem}.col li{border-radius:1.25rem}
@@ -235,7 +238,6 @@ html[lang=en] .contact h2{line-height:.98;letter-spacing:-.05em}
   .seat{grid-area:auto;position:relative;top:0;max-height:70svh}.ledger{grid-area:auto}
   .motion .ledger li:hover{padding-inline-start:0}
 }
-@media (max-aspect-ratio:1/1) and (min-width:861px){.motion .who img{top:calc(50svh - 32vw)}}
 @media (max-height:740px){.motion .orbit{display:none}}
 @media (max-height:620px) and (min-width:861px){h1{font-size:clamp(2.2rem,4.4vw,3.6rem)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
