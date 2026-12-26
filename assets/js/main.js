@@ -231,6 +231,32 @@
   }
   born = performance.now();
   setup();
+  /* ---- Pointer: a blue dot under the mouse and a ring that trails it. Real mouse only; decoration, never in the way of a click ---- */
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) (function () {
+    var add = function (c) { var e = document.createElement('i'); e.className = c; e.setAttribute('aria-hidden', 'true'); return document.body.appendChild(e); };
+    var ring = add('ring'), dot = add('dot'), x = 0, y = 0, rx = 0, ry = 0, last = 0, on = false, busy = false;
+    var at = function (e, a, b) { e.style.translate = a.toFixed(1) + 'px ' + b.toFixed(1) + 'px'; };
+    function trail(now) {
+      var k = calm.matches ? 1 : 1 - Math.exp(-Math.min(now - last, 50) / 75);
+      last = now; rx = mix(rx, x, k); ry = mix(ry, y, k);
+      busy = Math.abs(x - rx) + Math.abs(y - ry) > 0.2;
+      if (!busy) { rx = x; ry = y; }
+      at(ring, rx, ry);
+      if (busy) requestAnimationFrame(trail);
+    }
+    function show(v) { on = v; root.classList.toggle('pointer', v); }
+    addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') { if (on) show(false); return; }
+      x = e.clientX; y = e.clientY; at(dot, x, y);
+      if (!on) { rx = x; ry = y; show(true); }
+      if (!busy) { busy = true; last = performance.now() - 16; requestAnimationFrame(trail); }
+    }, { passive: true });
+    document.addEventListener('pointerover', function (e) {
+      ring.classList.toggle('over', !!(e.target.closest && e.target.closest('a,button,.col li,.case')));
+    });
+    root.addEventListener('mouseleave', function () { show(false); });
+  })();
+
   requestAnimationFrame(tick);
   addEventListener('scroll', queue, { passive: true });
   addEventListener('resize', setup);
