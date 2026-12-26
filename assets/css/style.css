@@ -69,27 +69,32 @@ h1 em{display:block}
 .facts{display:flex;flex-wrap:wrap;gap:1.25rem clamp(1.5rem,3vw,3rem);margin-top:clamp(2rem,4vw,3.25rem)}
 .facts dt{font:700 1.15rem/1.5 var(--display)}
 .facts dd{color:var(--mute);font-size:.98rem}
-.portrait{grid-area:1/2;align-self:end;justify-self:center;position:relative;height:min(82svh,48rem);aspect-ratio:600/760}
-.portrait svg,.portrait img{width:100%;height:100%;object-fit:contain;object-position:bottom;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}
-.portrait img{filter:grayscale(1) contrast(1.06)}
-.portrait figcaption{position:absolute;inset:58% 0 auto;text-align:center;color:var(--mute);font-size:.95rem}
+.portrait{grid-area:1/2;align-self:end;justify-self:center;position:relative;margin:0;height:min(88svh,60rem,64vw);aspect-ratio:669/1223}
+.portrait img{display:block;width:100%;height:100%;object-fit:contain;object-position:bottom;-webkit-mask:linear-gradient(#000 80%,rgb(0 0 0/.35) 97%,transparent);mask:linear-gradient(#000 80%,rgb(0 0 0/.35) 97%,transparent)}
+/* a low warm light on the wall behind each cut-out, so dark hair and cloth keep their edge */
+.portrait::before,.bring::before{content:"";position:absolute;inset:-6% -45% 10%;background:radial-gradient(closest-side,rgb(128 112 102/.36),rgb(128 112 102/.12) 55%,transparent);pointer-events:none}
+.portrait img,.seat{position:relative}
 
 /* ---------- Method ---------- */
 .method .stage{position:relative;padding:calc(var(--header) + 1rem) var(--gutter) 4rem;overflow:clip}
 .method h2{font-size:1.15rem;text-align:center;color:var(--mute);font-weight:600;letter-spacing:0!important}
 .orbit,.bars{display:none}
+/* the hand enters the photo from its left edge, so in both languages it stays on the left edge of the screen */
+.player{display:block;width:min(100%,34rem);height:auto;margin:0 auto 0 calc(-1*var(--gutter));-webkit-mask:linear-gradient(#000 84%,transparent),linear-gradient(90deg,#000 80%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(#000 84%,transparent),linear-gradient(90deg,#000 80%,transparent);mask-composite:intersect}
 .steps{display:grid;gap:3rem;text-align:center;padding-top:3rem;position:relative}
-.steps h3{font-size:clamp(3.2rem,11vw,10.5rem);line-height:1.25}
+.steps h3{font-size:clamp(3.2rem,7.4vw,8.5rem);line-height:1.25}
 html[lang=en] .steps h3{letter-spacing:-.045em;line-height:1}
 .steps p{font-size:clamp(1.1rem,1.7vw,1.5rem);margin-top:.35em}
 .motion .method{height:560vh}
 .motion .method .stage{position:sticky;top:0;height:100vh;height:100svh}
 .motion .method .rings{display:block}
 html:not(.motion) .method .rings,html:not(.motion) .logos .rings{display:none}
-.motion .orbit{display:block;position:absolute;inset:50% auto auto 50%;translate:-50% -50%;width:min(92vw,126svh);max-width:none;overflow:visible}
+.motion .orbit{display:block;position:absolute;inset:50% auto auto 50%;translate:-50% -50%;width:min(92vw,126svh);max-width:none;overflow:visible;-webkit-mask:linear-gradient(#000 20%,transparent 33%,transparent 67%,#000 80%);mask:linear-gradient(#000 20%,transparent 33%,transparent 67%,#000 80%)}
 .orbit text{direction:ltr;font:700 21px var(--display);letter-spacing:.2em;fill:#85848a}
 .motion .steps{position:absolute;inset:0;padding:0;display:block}
-.motion .steps li{position:absolute;inset:0;display:grid;align-content:center;padding-inline:var(--gutter);opacity:0;transform:scale(.94);visibility:hidden;transition:opacity .35s,transform .6s var(--ease),visibility 0s .35s}
+.motion .method .stage::before{content:"";position:absolute;left:4vw;bottom:0;width:58vw;height:96%;background:radial-gradient(closest-side,rgb(128 112 102/.42),rgb(128 112 102/.14) 55%,transparent)}
+.motion .player{position:absolute;margin:0;left:0;bottom:0;width:auto;height:min(94svh,60vw)}
+.motion .steps li{position:absolute;inset:0 0 0 50vw;display:grid;align-content:center;padding-inline:var(--gutter);opacity:0;transform:scale(.94);visibility:hidden;transition:opacity .35s,transform .6s var(--ease),visibility 0s .35s}
 .motion .steps li.on{opacity:1;transform:none;visibility:visible;transition-delay:0s}
 .motion .steps h3,.motion .steps p{text-shadow:0 0 28px var(--bg),0 0 12px var(--bg)}
 .motion .bars{display:flex;gap:.6rem;justify-content:center;position:absolute;inset:auto 0 2.25rem}
@@ -157,10 +162,14 @@ html:not(.motion) .lane ul[aria-hidden]{display:none}
 .motion .case.in .case-img img{filter:none}
 
 /* ---------- Capabilities ---------- */
-.skills{padding-bottom:var(--space)}
-.ledger{margin-top:clamp(2rem,4.5vw,4rem);border-top:1px solid var(--rule)}
-.ledger li{display:grid;grid-template-columns:1.2fr 1fr;gap:.4rem 2rem;align-items:center;padding-block:clamp(1.25rem,2.3vw,2.1rem);border-bottom:1px solid var(--rule);transition:padding .4s var(--ease),color .3s}
-.ledger h3{font-size:clamp(1.6rem,3.3vw,3.1rem);line-height:1.3;font-weight:700}
+.skills{padding-bottom:var(--space);overflow:clip}
+.bring{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(2rem,5vw,6rem);align-items:start;margin-top:clamp(1.5rem,3vw,3rem)}
+.bring::before{inset:0 -8% auto auto;inset-inline:auto -8%;width:62%;aspect-ratio:.8}
+.ledger{grid-area:1/1}
+.seat{grid-area:1/2;display:block;width:auto;max-width:100%;height:auto;max-height:calc(100svh - var(--header) - 2rem);justify-self:center;position:sticky;top:calc(var(--header) + 1rem)}
+.ledger{border-top:1px solid var(--rule)}
+.ledger li{display:grid;gap:.4rem;padding-block:clamp(1.25rem,2.3vw,2.1rem);border-bottom:1px solid var(--rule);transition:padding .4s var(--ease),color .3s}
+.ledger h3{font-size:clamp(1.6rem,3vw,2.8rem);line-height:1.3;font-weight:700}
 .ledger p{color:var(--mute);font-size:1.15rem}
 .ledger li:hover{padding-inline-start:1.5rem}.ledger li:hover h3{color:var(--hot)}
 
@@ -199,12 +208,16 @@ html[lang=en] .contact h2{line-height:.98;letter-spacing:-.05em}
   :root{--header:4.75rem}
   .mark{height:2.1rem}html[lang=en] .mark{height:1.4rem}
   .hero .wrap{grid-template-columns:1fr;grid-template-rows:1fr auto;padding-top:var(--header)}
-  .portrait{grid-area:1/1;height:min(50svh,27rem)}
+  .portrait{grid-area:1/1;height:min(56svh,115vw)}
   .hero-copy{grid-area:2/1;padding-block:0 2.25rem;position:relative}
   .role{margin-bottom:.6rem}
   h1{font-size:clamp(2.1rem,9.6vw,3.6rem)}
   .facts{display:grid;grid-template-columns:repeat(3,auto);gap:1rem;margin-top:1.4rem}.facts dt{font-size:1rem}.facts dd{font-size:.88rem}
-  .motion .orbit{width:172vw}
+  .motion .orbit{display:none}
+  .motion .method .stage::before{left:0;top:var(--header);bottom:auto;width:100%;height:60%}
+  .motion .player{top:calc(var(--header) + 2.25rem);bottom:auto;height:auto;width:min(100%,52svh)}
+  .motion .steps li{inset:auto 0 5.5rem;height:30svh;align-content:end}
+  .steps h3{font-size:clamp(2.9rem,15vw,5.5rem)}
   .logos .wrap{grid-template-columns:1fr;gap:1.5rem}
   /* the portrait leads, then the logo columns pass at their own pace */
   .motion .logos{height:auto}.motion .logos .stage{position:relative;height:auto}
@@ -217,9 +230,12 @@ html[lang=en] .contact h2{line-height:.98;letter-spacing:-.05em}
   .motion .cols{height:82vh;height:82svh}
   .cols,.col{gap:.8rem}.col li{border-radius:1.25rem}
   .motion .col{padding-block:3rem}
-  .ledger li{grid-template-columns:1fr}
+  .bring{grid-template-columns:1fr;gap:0}
+  .bring::before{inset:0 -10% auto;width:auto;aspect-ratio:1}
+  .seat{grid-area:auto;position:relative;top:0;max-height:70svh}.ledger{grid-area:auto}
   .motion .ledger li:hover{padding-inline-start:0}
 }
 @media (max-aspect-ratio:1/1) and (min-width:861px){.motion .who img{top:calc(50svh - 32vw)}}
+@media (max-height:740px){.motion .orbit{display:none}}
 @media (max-height:620px) and (min-width:861px){h1{font-size:clamp(2.2rem,4.4vw,3.6rem)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}

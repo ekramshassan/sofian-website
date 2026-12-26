@@ -15,6 +15,7 @@ Bilingual one-page portfolio for Sofian Kandil, Marketing Manager. Plain HTML, C
 | `assets/fonts/` | Alexandria and IBM Plex Sans Arabic, with their open licences |
 | `assets/img/work/` | One rendered still life per project (illustrations, not client campaign material) |
 | `assets/img/logos/` | Client logos cut out from the supplied JPEGs in one white and grey treatment |
+| `assets/img/sofian-hero.webp`, `sofian-chess.webp`, `sofian-seat.webp` | Sofian cut out from the supplied photos: first screen, How I work, and What I bring. Background removed and tone matched; face and body unedited |
 | `assets/img/sofian-brands.webp` | Sofian's portrait beside the logos. Cut out from the supplied photo, with the original backdrop kept inside the file as a soft low-opacity layer. Face and clothes are unedited |
 | `assets/img/name-*.webp` | The lit name at the foot of the page, wide and tall, in both languages |
 
@@ -30,7 +31,7 @@ Then open `http://localhost:8000/`. The English page is at `/en/`.
 
 Text lives directly in the two HTML files. Change both when a fact changes.
 
-- **Portrait:** search for `PORTRAIT` in each file and follow the comment. Use a cut-out with a transparent background, in WebP. The CSS turns it black and white.
+- **Portraits:** `sofian-hero`, `sofian-chess`, `sofian-brands` and `sofian-seat` in `assets/img/`. To replace one, export a cut-out WebP with a transparent background under the same name and update `width` and `height` in both pages.
 - **Contact details:** search for `CONTACT` and replace each `<dd>` with a real link.
 - **Projects:** each one is an `<article class="case">`.
 - **Logos:** each one is an `<li>` in one of the two `.col` lists. Use a transparent WebP in white and grey.
@@ -48,7 +49,8 @@ Visitors who turn off motion on their device, whose screen is too short, or who 
 
 ## Before launch
 
-- [ ] Portrait and contact details added
+- [x] Portraits added
+- [ ] Contact details added
 - [ ] Better source files for the Hedef and VIP Football Club logos, if available
 - [ ] Name behind `calligraphy.webp` confirmed and added to its `alt` text
 - [ ] Spelling settled: Chef Ahmed Abdo or Abdou, Khotwa or Khutwa
