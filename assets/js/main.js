@@ -143,8 +143,9 @@
   ];
   var SEEDS = [[1254, 280], [313, 280], [1247, 722], [589, 608]];
   var DOTS = [[805, 194, 53], [553, 497, 53], [639, 497, 53], [974, 508, 54], [1170, 508, 54], [1252, 508, 54], [533, 824, 53], [611, 824, 53]];
-  var SPLIT = 1.75, DRAW = 2.3, DONE = 4.35;
-  function ease(t) { t = Math.max(0, Math.min(1, t)); return t < .5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2; }
+  var SPLIT = .5, DRAW = .9, DONE = 2.2;
+  function ease(t) { t = Math.max(0, Math.min(1, t)); return t * t * t * (t * (t * 6 - 15) + 10); }
+  function glide(t) { return .5 - Math.cos(Math.PI * Math.max(0, Math.min(1, t))) / 2; }
   function mixn(a, b, k) { return a + (b - a) * k; }
   if (sign) {
     var NS = 'http://www.w3.org/2000/svg', whole = sign.querySelector('.whole');
@@ -161,22 +162,21 @@
       var end = t >= DONE;
       whole.style.display = end ? '' : 'none'; parts.style.display = end ? 'none' : '';
       if (end) return;
-      // the pair: three flips, a step smaller each time
-      var f = ease((t - .25) / .38) + ease((t - .72) / .34) + ease((t - 1.15) / .32), s = mixn(190, 66, f / 3);
-      var side = Math.abs(f % 2 > 1 ? 2 - f % 2 : f % 2) * 2 - 1, go = ease((t - SPLIT) / (DRAW - SPLIT));
+      // the pair: one flowing flip while it shrinks, already leaving as it ends
+      var f = ease((t - .05) / .7), s = mixn(190, 66, f), side = 1 - 2 * f, go = ease((t - SPLIT) / (DRAW - SPLIT + .1));
       var ax = 750 - s / 2 + side * s / 2, bx = 750 - s / 2 - side * s / 2;
       box(spark, mixn(bx, 249, go), mixn(528 - s, 194, go), mixn(s, 53, go), mixn(s, 53, go));
       seeds.forEach(function (n, i) {
-        var k = ease((t - SPLIT - i * .03) / (DRAW - SPLIT - .09));
-        n.style.display = t < DRAW + .3 ? '' : 'none';
+        var k = ease((t - SPLIT - i * .02) / (DRAW - SPLIT - .02));
+        n.style.display = t < DRAW + .24 ? '' : 'none';
         box(n, mixn(ax, SEEDS[i][0], k), mixn(528, SEEDS[i][1], k), s, s);
       });
       STROKES.forEach(function (q, i) {
-        var up = q[4] === 't' || q[4] === 'b', k = ease((t - DRAW - q[5]) / q[6]), w = up ? q[2] : q[2] * k, h = up ? q[3] * k : q[3];
+        var up = q[4] === 't' || q[4] === 'b', k = glide((t - DRAW - q[5] * .68) / (q[6] * .74)), w = up ? q[2] : q[2] * k, h = up ? q[3] * k : q[3];
         box(bars[i], q[4] === 'r' ? q[0] + q[2] - w : q[0], q[4] === 'b' ? q[1] + q[3] - h : q[1], w, h);
       });
       DOTS.forEach(function (q, i) {
-        var k = ease((t - DRAW - 1.2 - i * .06) / .26), d = q[2] * k;
+        var k = ease((t - DRAW - .62 - i * .04) / .38), d = q[2] * k;
         box(dots[i], q[0] + (q[2] - d) / 2, q[1] + (q[2] - d) / 2, d, d);
       });
     };
@@ -188,9 +188,9 @@
     new IntersectionObserver(function (es) {
       var e = es[es.length - 1];
       if (!motion()) { signOn = false; drawSign(DONE); return; }
-      if (e.intersectionRatio >= .45 && !signOn) { signOn = true; signFrom = performance.now(); requestAnimationFrame(runSign); }
+      if (e.intersectionRatio >= .35 && !signOn) { signOn = true; signFrom = performance.now(); requestAnimationFrame(runSign); }
       else if (!e.isIntersecting) { signOn = false; drawSign(0); }
-    }, { threshold: [0, .45] }).observe(sign);
+    }, { threshold: [0, .35] }).observe(sign);
   }
 
   /* ---- Start ---- */
