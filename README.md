@@ -15,7 +15,7 @@ Bilingual one-page portfolio for Sofian Kandil, Marketing Manager. Plain HTML, C
 | `assets/fonts/` | Alexandria and IBM Plex Sans Arabic, with their open licences |
 | `assets/img/work/` | One rendered still life per project (illustrations, not client campaign material) |
 | `assets/img/logos/` | Client logos cut out from the supplied JPEGs in one white and grey treatment |
-| `assets/img/sofian-hero.webp`, `sofian-chess.webp`, `sofian-seat.webp`, `sofian-suit.webp` | Sofian cut out from the supplied photos: first screen, How I work, What I bring, and the logo section. Tone matched, with floor and contact shadows inside the file; the sweater photo is a plain cut-out with its light in CSS; the chess photo keeps its own room and is blended by CSS masks. Faces and bodies unedited |
+| `assets/img/sofian-hero.webp`, `sofian-chess.webp`, `sofian-seat.webp`, `sofian-suit.webp` | Sofian cut out from the supplied photos: first screen, How I work, What I bring, and the logo section. Tone matched, with floor and contact shadows inside the file; the sweater photo is a plain cut-out with its light in CSS; the chess photo runs edge to edge behind How I work with a dark blue grade, and turns with the other portraits on the Arabic page. Faces and bodies unedited |
 | `assets/img/logo.svg`, `favicon.svg` | Sofian's wordmark, traced from the supplied image, and its last letter as the tab icon. The header holds the same wordmark inline |
 | `assets/img/name.webp`, `name-tall.webp` | The wordmark in 3D at the foot of the page, wide and for phones |
 | `assets/img/share.jpg` | Preview image shown when the link is shared. Its address in both pages is absolute: change it with the domain |
@@ -42,7 +42,8 @@ All paths are relative, so the site works at a GitHub Pages project address and 
 
 ## Motion
 
-- **Rings:** one family of thin concentric rounded rectangles, drawn on canvas in `main.js`. They carry on from the hero into the five method steps and sit faintly behind the logos. `ink` sets how strong they are in each place.
+- **Rings:** one family of thin concentric rounded rectangles, drawn on canvas in `main.js`. They sit in the hero and faintly behind the logos. `ink` sets how strong they are in each place.
+- **How I work:** the photo stays still while the five steps change and a ring of words turns with the scroll.
 - **Logos:** two columns move in opposite directions as the visitor scrolls.
 - **Light:** the project images and the name at the foot of the page light up when they come into view.
 

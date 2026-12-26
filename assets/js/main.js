@@ -60,19 +60,8 @@
     }, calm.matches ? 1 : clamp((now - born) / 1700));
   }
 
-  /* ---- Method: five steps, one arrangement of the rings for each ---- */
-  var method = $('.method'), mCanvas = $('[data-rings=method]'), steps = all('.steps li'), bars = all('.bars i'), orbit = $('.orbit textPath');
-  function shapes(w, h) {
-    var small = w < 860, H = Math.min(w * 0.4, h * 0.33), side = rtl ? 1 : -1;
-    var o = function (p) { var s = { x: small ? 0.5 : 0.3, y: small ? 0.36 : 0.5, hole: H, reach: H * (small ? 2.5 : 3.4), sq: 0.62, turn: 0, twist: 0, dx: 0, dy: 0, ink: 0.36 }; for (var k in p) s[k] = p[k]; return s; };
-    return [
-      o({ turn: side * 0.16 }),             // objective: carries on from the hero
-      o({}),                                // brief: straightens into a frame
-      o({ twist: side * 0.2 }),            // team: turning together
-      o({ dx: side * -0.3, reach: H * (small ? 2.3 : 3.2) }), // execution: moving forward
-      o({ sq: 0.5, reach: H * (small ? 2.8 : 3.7) })        // report: wide and level
-    ];
-  }
+  /* ---- Method: five steps over one photo, a ring of words turns with the scroll ---- */
+  var method = $('.method'), steps = all('.steps li'), bars = all('.bars i'), orbit = $('.orbit textPath');
 
   /* ---- Scroll ---- */
   var logos = $('.logos'), cols = all('.col'), lCanvas = $('[data-rings=logos]'), face = $('.who img'), path = $('.path'), marks = $('.marks'), lanes = all('.lane'), names = $('.names'), pics = all('.case-img img');
@@ -87,8 +76,6 @@
       var p = through(method) * steps.length, i = Math.min(steps.length - 1, Math.floor(p)), f = p - i;
       steps.forEach(function (li, k) { li.classList.toggle('on', k === i); });
       bars.forEach(function (b, k) { b.style.setProperty('--p', k < i ? 1 : k === i ? clamp(f) : 0); });
-      var s = shapes(mCanvas.clientWidth, mCanvas.clientHeight), n = Math.min(steps.length - 1, i + 1);
-      draw(mCanvas, blend(s[i], s[n], ease((f - 0.55) / 0.45)), 1);
       orbit.setAttribute('startOffset', p * 420);
     }
     if (seen(logos)) {
