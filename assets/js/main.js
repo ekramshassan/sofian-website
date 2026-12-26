@@ -63,14 +63,14 @@
   /* ---- Method: five steps, one arrangement of the rings for each ---- */
   var method = $('.method'), mCanvas = $('[data-rings=method]'), steps = all('.steps li'), bars = all('.bars i'), orbit = $('.orbit textPath');
   function shapes(w, h) {
-    var H = Math.min(w * 0.4, h * 0.33), side = rtl ? 1 : -1;
-    var o = function (p) { var s = { x: 0.5, y: 0.5, hole: H, reach: H * 2.5, sq: 0.62, turn: 0, twist: 0, dx: 0, dy: 0, ink: 0.42 }; for (var k in p) s[k] = p[k]; return s; };
+    var small = w < 860, H = Math.min(w * 0.4, h * 0.33), side = rtl ? 1 : -1;
+    var o = function (p) { var s = { x: small ? 0.5 : 0.3, y: small ? 0.36 : 0.5, hole: H, reach: H * (small ? 2.5 : 3.4), sq: 0.62, turn: 0, twist: 0, dx: 0, dy: 0, ink: 0.42 }; for (var k in p) s[k] = p[k]; return s; };
     return [
       o({ turn: side * 0.16 }),             // objective: carries on from the hero
       o({}),                                // brief: straightens into a frame
       o({ twist: side * 0.2 }),            // team: turning together
-      o({ dx: side * -0.3, reach: H * 2.3 }), // execution: moving forward
-      o({ sq: 0.5, reach: H * 2.8 })        // report: wide and level
+      o({ dx: side * -0.3, reach: H * (small ? 2.3 : 3.2) }), // execution: moving forward
+      o({ sq: 0.5, reach: H * (small ? 2.8 : 3.7) })        // report: wide and level
     ];
   }
 
