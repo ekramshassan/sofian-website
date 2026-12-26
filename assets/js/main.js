@@ -128,12 +128,75 @@
   var enter = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); enter.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -12% 0px' });
-  all('.case,.ledger li,.sign').forEach(function (el) { enter.observe(el); });
+  all('.case,.ledger li').forEach(function (el) { enter.observe(el); });
+
+  /* ---- The logo at the foot: two squares flip, scatter, then draw the name ---- */
+  var sign = document.querySelector('.sign'), signOn = false, signFrom = 0;
+  // Each stroke: x, y, width, height, the side it grows from, start and length in seconds.
+  // They are cut by the logo's own outline, so the finished name is always the exact logo.
+  var STROKES = [
+    [1254, 280, 66, 181, 't', 0, .28], [423, 392, 897, 69, 'r', .18, .95], [1138, 280, 65, 181, 'b', .36, .26], [1024, 280, 66, 181, 'b', .48, .26],
+    [852, 280, 71, 181, 'b', .62, .24], [739, 280, 184, 70, 'r', .8, .22], [739, 280, 71, 181, 't', .94, .22], [586, 280, 65, 181, 'b', .96, .26], [423, 171, 61, 290, 'b', 1.08, .34],
+    [311, 280, 70, 288, 't', .1, .34], [181, 501, 200, 67, 'r', .4, .28], [181, 280, 71, 288, 'b', .62, .36],
+    [1241, 609, 72, 179, 'b', .05, .26], [1125, 609, 188, 70, 'r', .27, .22], [1125, 609, 73, 179, 't', .44, .24], [703, 721, 610, 67, 'r', .5, .7], [970, 608, 65, 180, 'b', .84, .26], [808, 609, 70, 179, 'b', .96, .26], [703, 609, 175, 68, 'r', 1.16, .22],
+    [589, 608, 66, 180, 't', .15, .28], [422, 720, 233, 68, 'r', .38, .28], [422, 501, 66, 287, 'b', .6, .32], [422, 720, 66, 164, 't', .62, .24], [191, 822, 297, 62, 'r', .8, .3], [191, 614, 70, 270, 'b', 1.04, .34]
+  ];
+  var SEEDS = [[1254, 280], [313, 280], [1247, 722], [589, 608]];
+  var DOTS = [[805, 194, 53], [553, 497, 53], [639, 497, 53], [974, 508, 54], [1170, 508, 54], [1252, 508, 54], [533, 824, 53], [611, 824, 53]];
+  var SPLIT = 1.75, DRAW = 2.3, DONE = 4.35;
+  function ease(t) { t = Math.max(0, Math.min(1, t)); return t < .5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2; }
+  function mixn(a, b, k) { return a + (b - a) * k; }
+  if (sign) {
+    var NS = 'http://www.w3.org/2000/svg', whole = sign.querySelector('.whole');
+    var make = function (tag, parent, fill) { var n = document.createElementNS(NS, tag); if (fill) n.setAttribute('fill', fill); parent.appendChild(n); return n; };
+    var box = function (n, x, y, w, h) { n.setAttribute('x', x); n.setAttribute('y', y); n.setAttribute('width', Math.max(0, w)); n.setAttribute('height', Math.max(0, h)); };
+    var clip = make('clipPath', sign), cut = make('path', clip); clip.id = 'name-cut';
+    cut.setAttribute('d', whole.firstChild.getAttribute('d')); cut.setAttribute('clip-rule', 'evenodd');
+    var parts = make('g', sign), drawn = make('g', parts); drawn.setAttribute('clip-path', 'url(#name-cut)');
+    var bars = STROKES.map(function () { return make('rect', drawn, '#f5f1ea'); });
+    var dots = DOTS.map(function () { return make('rect', parts, '#f5f1ea'); });
+    var seeds = SEEDS.map(function () { return make('rect', parts, '#f5f1ea'); });
+    var spark = make('rect', parts, '#6095f5');
+    var drawSign = function (t) {
+      var end = t >= DONE;
+      whole.style.display = end ? '' : 'none'; parts.style.display = end ? 'none' : '';
+      if (end) return;
+      // the pair: three flips, a step smaller each time
+      var f = ease((t - .25) / .38) + ease((t - .72) / .34) + ease((t - 1.15) / .32), s = mixn(190, 66, f / 3);
+      var side = Math.abs(f % 2 > 1 ? 2 - f % 2 : f % 2) * 2 - 1, go = ease((t - SPLIT) / (DRAW - SPLIT));
+      var ax = 750 - s / 2 + side * s / 2, bx = 750 - s / 2 - side * s / 2;
+      box(spark, mixn(bx, 249, go), mixn(528 - s, 194, go), mixn(s, 53, go), mixn(s, 53, go));
+      seeds.forEach(function (n, i) {
+        var k = ease((t - SPLIT - i * .03) / (DRAW - SPLIT - .09));
+        n.style.display = t < DRAW + .3 ? '' : 'none';
+        box(n, mixn(ax, SEEDS[i][0], k), mixn(528, SEEDS[i][1], k), s, s);
+      });
+      STROKES.forEach(function (q, i) {
+        var up = q[4] === 't' || q[4] === 'b', k = ease((t - DRAW - q[5]) / q[6]), w = up ? q[2] : q[2] * k, h = up ? q[3] * k : q[3];
+        box(bars[i], q[4] === 'r' ? q[0] + q[2] - w : q[0], q[4] === 'b' ? q[1] + q[3] - h : q[1], w, h);
+      });
+      DOTS.forEach(function (q, i) {
+        var k = ease((t - DRAW - 1.2 - i * .06) / .26), d = q[2] * k;
+        box(dots[i], q[0] + (q[2] - d) / 2, q[1] + (q[2] - d) / 2, d, d);
+      });
+    };
+    var runSign = function (now) {
+      if (!signOn || !motion()) return;
+      var t = (now - signFrom) / 1000; drawSign(t);
+      if (t < DONE) requestAnimationFrame(runSign);
+    };
+    new IntersectionObserver(function (es) {
+      var e = es[es.length - 1];
+      if (!motion()) { signOn = false; drawSign(DONE); return; }
+      if (e.intersectionRatio >= .45 && !signOn) { signOn = true; signFrom = performance.now(); requestAnimationFrame(runSign); }
+      else if (!e.isIntersecting) { signOn = false; drawSign(0); }
+    }, { threshold: [0, .45] }).observe(sign);
+  }
 
   /* ---- Start ---- */
   function setup() {
     root.classList.toggle('motion', !calm.matches && innerHeight >= 480);
-    if (!motion()) { cols.forEach(function (c) { c.style.transform = ''; }); path.style.removeProperty('--p'); all('li', marks).forEach(function (li) { li.style.removeProperty('--on'); }); }
+    if (!motion()) { if (sign) drawSign(DONE); cols.forEach(function (c) { c.style.transform = ''; }); path.style.removeProperty('--p'); all('li', marks).forEach(function (li) { li.style.removeProperty('--on'); }); }
     drawHero(performance.now()); onScroll();
   }
   function tick(now) {

@@ -17,7 +17,6 @@ Bilingual one-page portfolio for Sofian Kandil, Marketing Manager. Plain HTML, C
 | `assets/img/logos/` | Client logos cut out from the supplied JPEGs in one white and grey treatment |
 | `assets/img/sofian-hero.webp`, `sofian-chess.webp`, `sofian-seat.webp`, `sofian-suit.webp` | Sofian cut out from the supplied photos: first screen, How I work, What I bring, and the logo section. Tone matched, with floor and contact shadows inside the file; the sweater photo is a plain cut-out with its light in CSS; the chess photo runs edge to edge behind How I work with a dark blue grade, and turns with the other portraits on the Arabic page. Faces and bodies unedited |
 | `assets/img/logo.svg`, `favicon.svg` | Sofian's wordmark, traced from the supplied image, and its last letter as the tab icon. The header holds the same wordmark inline |
-| `assets/img/name.webp`, `name-tall.webp` | The wordmark in 3D at the foot of the page, wide and for phones |
 | `assets/img/share.jpg` | Preview image shown when the link is shared. Its address in both pages is absolute: change it with the domain |
 
 ## Run locally
