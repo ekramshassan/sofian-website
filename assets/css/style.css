@@ -101,7 +101,7 @@ html:not(.motion) .logos .rings{display:none}
 [dir=rtl].motion .orbit{left:26%}
 .orbit text{direction:ltr;font:700 32px var(--display);letter-spacing:.16em;fill:#9db8dc}
 .motion .steps{position:absolute;inset:0;padding:0;display:block}
-.motion .player{position:absolute;margin:0;inset:var(--header) 0 0;width:100%;height:calc(100% - var(--header));object-fit:cover;object-position:18% 30%}
+.motion .player{position:absolute;margin:0;inset:var(--header) 0 0;width:100%;height:calc(100% - var(--header));object-fit:cover;object-position:0 100%}
 .motion .steps li{position:absolute;inset:0 0 0 50vw;top:var(--header);bottom:6%;display:grid;align-content:center;padding-inline:var(--gutter);opacity:0;transform:scale(.94);visibility:hidden;transition:opacity .35s,transform .6s var(--ease),visibility 0s .35s}
 .motion .steps li.on{opacity:1;transform:none;visibility:visible;transition-delay:0s}
 [dir=rtl].motion .steps li{inset-inline:50vw 0}
@@ -246,7 +246,7 @@ html[lang=en] .contact h2{line-height:.98;letter-spacing:-.05em}
   h1{font-size:clamp(2.1rem,9.6vw,3.6rem)}
   .facts{display:grid;grid-template-columns:repeat(3,auto);gap:1rem;margin-top:1.4rem}.facts dt{font-size:1rem}.facts dd{font-size:.88rem}
   .motion .orbit{display:none}
-  .motion .player{object-position:26% 0}
+  .motion .player{object-position:11% 100%;height:88%;inset:auto 0 12%}
   .motion .method .stage::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgb(10 10 11/.88) 62%)}
   .motion .steps,.motion .bars{z-index:1}
   .motion .method h2{inset-inline:0;top:calc(var(--header) + .6rem)}.motion .bars{inset-inline:0}
