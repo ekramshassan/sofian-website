@@ -38,6 +38,8 @@ html[lang=en] body{line-height:1.6}
 .skip{position:absolute;inset-inline-start:1rem;top:-5rem;background:var(--hot);color:var(--bg);padding:.6rem 1rem;z-index:30}
 .skip:focus{top:1rem}
 .rings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .rings{-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
+.method .rings{-webkit-mask:linear-gradient(transparent,#000 24%,#000 80%,transparent);mask:linear-gradient(transparent,#000 24%,#000 80%,transparent)}
 html:not(.js) .rings,html:not(.js) .orbit{display:none}
 
 /* ---------- Header ---------- */

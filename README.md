@@ -39,7 +39,7 @@ All paths are relative, so the site works at a GitHub Pages project address and 
 
 ## Motion
 
-- **Rings:** the concentric shapes come from the square dot of Arabic script. They are drawn on canvas in `main.js` and take a new arrangement for each of the five method steps.
+- **Rings:** one family of thin concentric rounded rectangles, drawn on canvas in `main.js`. They carry on from the hero into the five method steps and sit faintly behind the logos. `ink` sets how strong they are in each place.
 - **Logos:** two columns move in opposite directions as the visitor scrolls.
 - **Light:** the project images and the name at the foot of the page light up when they come into view.
 

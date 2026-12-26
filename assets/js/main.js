@@ -22,26 +22,26 @@
     if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus(); }
   });
 
-  /* ---- Rings: concentric dots (the square dot of Arabic script) that turn as a set ----
+  /* ---- Rings: one family of concentric rounded rectangles used across the page ----
      x, y   centre, as a share of the canvas      hole, reach  inner and outer half-width
-     sq     height against width                  round        1 = circle, 0 = square
-     turn   rotation of the set                   twist        extra rotation of each ring
-     dx, dy drift of the outer rings from the centre                                         */
+     sq     height against width                  turn         rotation of the set
+     twist  extra rotation, inner to outer ring   dx, dy       drift of the outer rings
+     ink    opacity, the same for every ring                                              */
   function draw(cv, s, grow) {
     var w = cv.clientWidth, h = cv.clientHeight, d = Math.min(devicePixelRatio || 1, 2);
     if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
     var c = cv.getContext('2d');
     c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, w, h);
-    c.strokeStyle = '#ff5a1f'; c.lineWidth = 1.1;
-    var count = w < 700 ? 17 : 26;
+    c.strokeStyle = '#ff5a1f'; c.lineWidth = 0.8;
+    var count = w < 700 ? 14 : 20;
     for (var i = 0; i < count; i++) {
       var t = i / (count - 1), g = ease(grow * 1.6 - t * 0.6);
       if (g <= 0) continue;
-      var a = mix(s.hole, s.reach, t) * g, b = a * mix(1, s.sq, 1), r = Math.min(a, b) * mix(0.3, 1, s.round);
+      var a = mix(s.hole, s.reach, t) * g, b = a * s.sq, r = Math.min(a, b) * 0.3;
       c.save();
       c.translate(w * s.x + s.dx * t * s.reach, h * s.y + s.dy * t * s.reach);
       c.rotate(s.turn + s.twist * t);
-      c.globalAlpha = mix(0.95, 0.22, t) * g;
+      c.globalAlpha = s.ink * g;
       c.beginPath(); c.roundRect(-a, -b, 2 * a, 2 * b, r); c.stroke();
       c.restore();
     }
@@ -55,22 +55,22 @@
     var q = calm.matches ? 0 : now / 1000;
     draw(hero, {
       x: small ? 0.5 : (rtl ? 0.27 : 0.73), y: small ? 0.32 : 0.56,
-      hole: small ? w * 0.2 : h * 0.17, reach: small ? w * 0.95 : w * 0.56, sq: 0.92, round: 0.12,
-      turn: Math.PI / 4 + Math.sin(q * 0.16) * 0.1, twist: (rtl ? -1 : 1) * (0.62 + Math.sin(q * 0.21) * 0.16), dx: 0, dy: 0
+      hole: small ? w * 0.34 : h * 0.3, reach: small ? w * 1.5 : w * 0.8, sq: 0.62,
+      turn: (rtl ? 1 : -1) * (0.16 + Math.sin(q * 0.12) * 0.03), twist: 0, dx: 0, dy: 0, ink: 0.3
     }, calm.matches ? 1 : clamp((now - born) / 1700));
   }
 
   /* ---- Method: five steps, one arrangement of the rings for each ---- */
   var method = $('.method'), mCanvas = $('[data-rings=method]'), steps = all('.steps li'), bars = all('.bars i'), orbit = $('.orbit textPath');
   function shapes(w, h) {
-    var u = Math.min(w * 0.46, h * 0.62), H = Math.min(w * 0.3, h * 0.24), q = Math.PI / 4;
-    var o = function (p) { var s = { x: 0.5, y: 0.5, hole: H, reach: u, sq: 1, round: 0, turn: q, twist: 0, dx: 0, dy: 0 }; for (var k in p) s[k] = p[k]; return s; };
+    var H = Math.min(w * 0.4, h * 0.33), side = rtl ? 1 : -1;
+    var o = function (p) { var s = { x: 0.5, y: 0.5, hole: H, reach: H * 2.5, sq: 0.62, turn: 0, twist: 0, dx: 0, dy: 0, ink: 0.42 }; for (var k in p) s[k] = p[k]; return s; };
     return [
-      o({ round: 1 }),                                          // objective: one centre
-      o({ turn: 0, sq: 0.62, reach: u * 1.25, hole: H * 1.35 }), // brief: a frame
-      o({ turn: q, twist: q * 2, reach: u * 0.95 }),             // team: turning together
-      o({ turn: q, twist: q * 0.6, dx: rtl ? -0.55 : 0.55, dy: -0.12, reach: u * 0.85 }), // execution: moving forward
-      o({ turn: q, reach: u * 1.05 })                            // report: settled and level
+      o({ turn: side * 0.16 }),             // objective: carries on from the hero
+      o({}),                                // brief: straightens into a frame
+      o({ twist: side * 0.2 }),            // team: turning together
+      o({ dx: side * -0.3, reach: H * 2.3 }), // execution: moving forward
+      o({ sq: 0.5, reach: H * 2.8 })        // report: wide and level
     ];
   }
 
@@ -98,7 +98,7 @@
         c.style.transform = 'translateY(' + -(k ? 1 - t : t) * room + 'px)';
       });
       var w = lCanvas.clientWidth, h = lCanvas.clientHeight, small = w < 860;
-      draw(lCanvas, { x: small ? 0.5 : (rtl ? 0.26 : 0.74), y: small ? 0.7 : 0.5, hole: h * 0.1, reach: Math.max(w, h) * 0.5, sq: 1, round: 0, turn: Math.PI / 4 + t * 1.4, twist: 0.3 + t * 1.2, dx: 0, dy: 0 }, 1);
+      draw(lCanvas, { x: small ? 0.5 : (rtl ? 0.26 : 0.74), y: small ? 0.7 : 0.5, hole: h * 0.16, reach: Math.max(w, h) * 0.75, sq: 0.62, turn: (rtl ? 1 : -1) * (0.16 - t * 0.32), twist: 0, dx: 0, dy: 0, ink: 0.18 }, 1);
     }
     if (seen(names)) {
       var r = names.getBoundingClientRect(), k = (innerHeight - r.top) / (innerHeight + r.height);
