@@ -257,8 +257,8 @@ html[lang=en] .contact h2{line-height:.98;letter-spacing:-.05em}
 .ways div{position:relative;display:flex;justify-content:space-between;gap:1rem;padding-block:1rem;border-bottom:1px solid var(--rule)}
 .ways div:first-child{padding-top:0}
 .ways dt{font:700 1.2rem var(--display)}
-.ways dd{color:var(--mute)}
-.ways a{color:var(--paper);font-size:1.15rem;border-bottom:2px solid var(--azure);transition:color .25s}
+.ways dd{color:var(--mute);font-size:1.15rem;text-align:end}
+.ways a{color:var(--paper);border-bottom:2px solid var(--azure);transition:color .25s}
 .ways a::after{content:"";position:absolute;inset:0}   /* the whole row opens the link */
 .ways a:hover{color:var(--azure)}
 .sign{display:block;width:min(100% - 2*var(--gutter),108svh);margin:clamp(3rem,8vw,7rem) auto clamp(3rem,6vw,5rem);overflow:visible}
