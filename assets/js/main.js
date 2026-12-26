@@ -75,7 +75,7 @@
   }
 
   /* ---- Scroll ---- */
-  var logos = $('.logos'), cols = all('.col'), lCanvas = $('[data-rings=logos]'), lanes = all('.lane'), names = $('.names'), pics = all('.case-img img');
+  var logos = $('.logos'), cols = all('.col'), lCanvas = $('[data-rings=logos]'), face = $('.who img'), lanes = all('.lane'), names = $('.names'), pics = all('.case-img img');
   function through(el) { var r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); }
   function seen(el) { var r = el.getBoundingClientRect(); return r.bottom > -50 && r.top < innerHeight + 50; }
   function motion() { return root.classList.contains('motion'); }
@@ -92,13 +92,16 @@
       orbit.setAttribute('startOffset', p * 420);
     }
     if (seen(logos)) {
-      var t = through(logos), box = $('.cols').clientHeight;
+      var win = $('.cols').getBoundingClientRect(), box = win.height;
+      // wide screens pin the section; on small ones the columns move while they cross the screen
+      var t = innerWidth > 860 ? through(logos) : clamp((innerHeight - win.top) / (innerHeight + box));
+      face.style.setProperty('--y', (0.5 - t) * 3 + '%');
       cols.forEach(function (c, k) {
         var room = Math.max(0, c.scrollHeight - box);
         c.style.transform = 'translateY(' + -(k ? 1 - t : t) * room + 'px)';
       });
       var w = lCanvas.clientWidth, h = lCanvas.clientHeight, small = w < 860;
-      draw(lCanvas, { x: small ? 0.5 : (rtl ? 0.26 : 0.74), y: small ? 0.7 : 0.5, hole: h * 0.16, reach: Math.max(w, h) * 0.75, sq: 0.62, turn: (rtl ? 1 : -1) * (0.16 - t * 0.32), twist: 0, dx: 0, dy: 0, ink: 0.18 }, 1);
+      draw(lCanvas, { x: small ? 0.5 : (rtl ? 0.26 : 0.74), y: small ? 0.72 : 0.5, hole: small ? w * 0.3 : h * 0.16, reach: small ? w * 1.5 : Math.max(w, h) * 0.75, sq: 0.62, turn: (rtl ? 1 : -1) * (0.16 - t * 0.32), twist: 0, dx: 0, dy: 0, ink: 0.18 }, 1);
     }
     if (seen(names)) {
       var r = names.getBoundingClientRect(), k = (innerHeight - r.top) / (innerHeight + r.height);
