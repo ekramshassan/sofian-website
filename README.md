@@ -33,7 +33,8 @@ Text lives directly in the two HTML files. Change both when a fact changes.
 
 - **Portraits:** `sofian-hero`, `sofian-chess`, `sofian-suit` and `sofian-seat` in `assets/img/`. To replace one, export a cut-out WebP with a transparent background under the same name and update `width` and `height` in both pages.
 - **Contact details:** search for `CONTACT` and replace each `<dd>` with a real link.
-- **Projects:** each one is an `<article class="case">`.
+- **Numbers (all 0 for now):** search for `NUMBERS` for the numbers section, and for `NUMBER` for the large result on each project card. Change the 0 and the caption beside it, in both pages. Letters and signs work too, such as `+20` or `250K`.
+- **Projects:** each one is an `<article class="case">`. To add a screenshot, put a WebP about 1200 pixels wide in `assets/img/work/` and change the file name under the `SCREENSHOT` comment.
 - **Logos:** each one is an `<li>` in one of the two `.col` lists. Use a transparent WebP in white and grey.
 - **Brand names:** the running names are the two `.lane` lists.
 
@@ -44,7 +45,9 @@ All paths are relative, so the site works at a GitHub Pages project address and 
 - **Rings:** one family of thin concentric rounded rectangles, drawn on canvas in `main.js`. They sit in the hero and faintly behind the logos. `ink` sets how strong they are in each place.
 - **How I work:** the photo stays still while the five steps change and a ring of words turns with the scroll.
 - **Logos:** two columns move in opposite directions as the visitor scrolls.
-- **Light:** the project images light up when they come into view, and the name at the foot of the page is drawn by small squares in about a second.
+- **Selected work:** the section holds still while scrolling moves the project cards sideways.
+- **Numbers:** the dotted lines draw as each row comes into view.
+- **Name:** the name at the foot of the page is drawn by small squares in about a second.
 
 Visitors who turn off motion on their device, whose screen is too short, or who have no JavaScript get a complete static version.
 
@@ -57,7 +60,7 @@ Visitors who turn off motion on their device, whose screen is too short, or who 
 - [ ] Spelling settled: Chef Ahmed Abdo or Abdou, Khotwa or Khutwa
 - [x] Arabic spelling of the client's name settled by the logo
 - [ ] Brand names confirmed
-- [ ] Project outcomes added, only where the client can support them
+- [ ] Every 0 in the numbers section and on the project cards replaced with a real figure the client can support, or the row removed
 - [ ] Client approval of the content
 - [ ] `<meta name="robots" content="noindex">` removed from both pages
 - [ ] Canonical and `hreflang` tags added, and the share image address updated, once the final address is known

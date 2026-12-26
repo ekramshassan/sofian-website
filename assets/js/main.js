@@ -64,7 +64,7 @@
   var method = $('.method'), steps = all('.steps li'), bars = all('.bars i'), orbit = $('.orbit textPath');
 
   /* ---- Scroll ---- */
-  var logos = $('.logos'), cols = all('.col'), lCanvas = $('[data-rings=logos]'), face = $('.who img'), path = $('.path'), marks = $('.marks'), lanes = all('.lane'), names = $('.names'), pics = all('.case-img img');
+  var logos = $('.logos'), cols = all('.col'), lCanvas = $('[data-rings=logos]'), face = $('.who img'), path = $('.path'), marks = $('.marks'), lanes = all('.lane'), names = $('.names'), rail = $('.rail'), row = $('.cases'), rowAt = 0, rowMoving = false;
   function through(el) { var r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); }
   function seen(el) { var r = el.getBoundingClientRect(); return r.bottom > -50 && r.top < innerHeight + 50; }
   function motion() { return root.classList.contains('motion'); }
@@ -100,11 +100,18 @@
       var r = names.getBoundingClientRect(), k = (innerHeight - r.top) / (innerHeight + r.height);
       lanes.forEach(function (l, j) { l.style.setProperty('--x', (j ? -1 : 1) * (0.5 - k) * 340 + 'px'); });
     }
-    pics.forEach(function (im) {
-      var b = im.parentNode.getBoundingClientRect();
-      if (b.bottom < 0 || b.top > innerHeight) return;
-      im.style.setProperty('--y', ((b.top + b.height / 2 - innerHeight / 2) / innerHeight * -5) + '%');
-    });
+    if (!rowMoving && seen(rail)) { rowMoving = true; requestAnimationFrame(slide); }
+  }
+
+  /* ---- Selected work: scrolling down moves the row of cards sideways, with a soft follow ---- */
+  function rowRoom() { return Math.max(0, row.offsetWidth - rail.clientWidth); }
+  function slide() {
+    var to = through(rail) * rowRoom();
+    if (!motion()) { rowMoving = false; return; }
+    rowAt += (to - rowAt) * 0.16;
+    if (Math.abs(to - rowAt) < 0.4) rowAt = to;
+    row.style.transform = 'translate3d(' + (rtl ? rowAt : -rowAt) + 'px,0,0)';
+    if (rowAt !== to) requestAnimationFrame(slide); else rowMoving = false;
   }
   var queued = false;
   function queue() { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; onScroll(); }); } }
@@ -128,7 +135,7 @@
   var enter = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); enter.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -12% 0px' });
-  all('.case,.ledger li').forEach(function (el) { enter.observe(el); });
+  all('.tally dl div,.ledger li').forEach(function (el) { enter.observe(el); });
 
   /* ---- The logo at the foot: two squares flip, scatter, then draw the name ---- */
   var sign = document.querySelector('.sign'), signOn = false, signFrom = 0;
@@ -196,6 +203,7 @@
   /* ---- Start ---- */
   function setup() {
     root.classList.toggle('motion', !calm.matches && innerHeight >= 480);
+    if (motion()) rail.style.setProperty('--rail', innerHeight + rowRoom() + 'px'); else row.style.transform = '';
     if (!motion()) { if (sign) drawSign(DONE); cols.forEach(function (c) { c.style.transform = ''; }); path.style.removeProperty('--p'); all('li', marks).forEach(function (li) { li.style.removeProperty('--on'); }); }
     drawHero(performance.now()); onScroll();
   }
