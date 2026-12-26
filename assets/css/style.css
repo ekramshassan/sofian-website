@@ -9,8 +9,8 @@
 /* ---------- Tokens ---------- */
 :root{
   /* black page and off-white from the logo; Soft Azure for text, marks and lines, Royal Blue for large fills, Steel Blue for quiet labels;
-     light touches of Night Navy and Flame Yellow */
-  --bg:#0a0a0b; --azure:#6095f5; --royal:#4169e1; --steel:#7297b8; --navy:#0b1640; --spark:#ffb31a; --paper:#f5f1ea;
+     light touches of Night Navy and Flame Yellow. Volt is the vivid blue kept for the big numbers only */
+  --bg:#0a0a0b; --azure:#6095f5; --volt:#2b86ff; --royal:#4169e1; --steel:#7297b8; --navy:#0b1640; --spark:#ffb31a; --paper:#f5f1ea;
   /* text on azure is --bg, text on royal is --white */
   --white:#fff;
   --card:#131315; --rule:#2a2a2e; --mute:#a5a7ae;
@@ -144,17 +144,17 @@ html[lang=ar] .logos-text h2{line-height:1.82;font-size:clamp(1.1rem,3.1vw - .75
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
 .col{display:grid;gap:1.25rem;align-content:start}
 .col li{aspect-ratio:1;background:rgb(19 19 21/.93);border:1px solid var(--rule);border-radius:1.75rem;display:grid;place-items:center;transition:border-color .3s,background .3s,box-shadow .3s}
-.col img{width:auto;height:auto;max-width:66%;max-height:58%;opacity:.78;transition:opacity .3s,filter .3s}
+.col img{width:auto;height:auto;max-width:66%;max-height:58%;filter:brightness(var(--lift,1.28));transition:filter .3s}
 .col .wide img{max-width:76%}
+.col img[src*=samaa]{--lift:1.06}   /* its bird is drawn in a lighter grey on the sun: more would wash it out */
 /* under the pointer the white mark lights up and the card gains a blue outline; the mark itself never turns blue */
-@media (hover:hover){.col li:hover{border-color:var(--azure);background:#1a1a1d;box-shadow:0 0 0 1px var(--azure)}.col li:hover img{opacity:1;filter:brightness(1.35)}}
-@media (hover:none){.col img{opacity:.92}}
+@media (hover:hover){.col li:hover{border-color:var(--azure);background:#1a1a1d;box-shadow:0 0 0 1px var(--azure)}.col li:hover img{filter:brightness(calc(var(--lift,1.28) + .12)) drop-shadow(0 0 .7rem rgb(255 255 255/.6))}}
 .motion .logos{height:420vh}
 .motion .logos .stage{position:sticky;top:0;height:100vh;height:100svh}
 .motion .logos .wrap{height:100%;padding-block:0}
 .motion .who{padding-top:calc(var(--header) - 1rem)}
 .motion .who img{width:auto;height:min(calc(100svh - var(--header) - 1.5rem),50vw,51rem);translate:0 var(--y,0)}
-.motion .cols{height:100vh;height:100svh;overflow:clip;-webkit-mask:linear-gradient(transparent,#000 16%,#000 86%,transparent);mask:linear-gradient(transparent,#000 16%,#000 86%,transparent)}
+.motion .cols{height:100vh;height:100svh;overflow:clip;-webkit-mask:linear-gradient(transparent,#000 11%,#000 92%,transparent);mask:linear-gradient(transparent,#000 11%,#000 92%,transparent)}
 .motion .col{padding-block:8rem;height:max-content;will-change:transform}
 
 /* ---------- Path: the line fills and the four marks light up in turn ---------- */
@@ -196,7 +196,7 @@ html[lang=ar] .logos-text h2{line-height:1.82;font-size:clamp(1.1rem,3.1vw - .75
 .case-img{position:absolute;top:clamp(1.75rem,3.4vw,3.1rem);inset-inline-end:clamp(1.5rem,3.4vw,3.1rem);width:37%;aspect-ratio:16/10;rotate:-2.5deg;border-radius:1rem;overflow:clip;box-shadow:0 1.5rem 3.5rem rgb(0 0 0/.55);transition:rotate .5s var(--ease),scale .5s var(--ease)}
 .case-img img{width:100%;height:100%;object-fit:cover}
 .case:hover .case-img{rotate:0deg;scale:1.03}
-.figure strong{display:block;color:var(--azure);font:800 clamp(6rem,min(12.5vw,25svh),12rem)/.95 var(--display);letter-spacing:-.045em;white-space:nowrap}
+.figure strong{display:block;color:var(--volt);font:800 clamp(6rem,min(12.5vw,25svh),12rem)/.95 var(--display);letter-spacing:-.045em;white-space:nowrap}
 .figure span{display:block;font-size:1.1rem;margin-top:.5rem}
 .case h4{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .case ul{--pad:clamp(1.5rem,3.4vw,3.1rem);display:flex;flex-wrap:wrap;gap:.15rem 1.4rem;margin:1.1rem calc(-1*var(--pad)) calc(-1*var(--pad));padding:.9rem var(--pad) calc(var(--pad)*.7);border-top:1px solid var(--rule);background:var(--card);color:var(--mute);font-size:.95rem}
@@ -210,7 +210,7 @@ html[lang=ar] .logos-text h2{line-height:1.82;font-size:clamp(1.1rem,3.1vw - .75
 .tally dl{margin-top:clamp(2rem,5vw,4.5rem)}
 .tally dl div{display:grid;grid-template-columns:auto auto 1fr;align-items:baseline;column-gap:1.5rem;padding-block:clamp(1.4rem,2.6vw,2.4rem);border-bottom:1px solid var(--rule)}
 .tally dt{font-size:clamp(1.15rem,1.7vw,1.5rem)}
-.tally dd{color:var(--azure);font:800 clamp(2.4rem,4.2vw,4rem)/1.1 var(--display)}
+.tally dd{color:var(--volt);font:800 clamp(2.4rem,4.2vw,4rem)/1.1 var(--display)}
 .tally dl div::after{content:"";grid-area:1/3;border-bottom:3px dotted #4a4a50;transform-origin:left}
 [dir=rtl] .tally dl div::after{transform-origin:right}
 .tally .note{grid-column:1/-1;color:var(--mute);font:400 1rem/1.6 var(--text);margin-top:.2rem}
