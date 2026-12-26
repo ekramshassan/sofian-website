@@ -15,6 +15,7 @@ Bilingual one-page portfolio for Sofian Kandil, Marketing Manager. Plain HTML, C
 | `assets/fonts/` | Alexandria and IBM Plex Sans Arabic, with their open licences |
 | `assets/img/work/` | One rendered still life per project (illustrations, not client campaign material) |
 | `assets/img/logos/` | Client logos cut out from the supplied JPEGs in one white and grey treatment |
+| `assets/img/sofian-brands.webp` | Sofian's portrait beside the logos. Cut out from the supplied photo, with the original backdrop kept inside the file as a soft low-opacity layer. Face and clothes are unedited |
 | `assets/img/name-*.webp` | The lit name at the foot of the page, wide and tall, in both languages |
 
 ## Run locally

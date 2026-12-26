@@ -116,7 +116,11 @@ html:not(.motion) .lane ul[aria-hidden]{display:none}
 .logos{position:relative}
 .logos .stage{position:relative;overflow:clip}
 .logos .wrap{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(2rem,5vw,6rem);align-items:center;padding-block:var(--space)}
-.logos-text p{color:var(--mute);font-size:1.2rem;margin-top:1.5rem;max-width:34ch}
+.who{position:relative;display:grid;align-items:end;min-width:0}
+.who img{display:block;width:100%;height:auto;-webkit-mask:linear-gradient(#000 48%,rgb(0 0 0/.16) 70%,transparent 92%);mask:linear-gradient(#000 48%,rgb(0 0 0/.16) 70%,transparent 92%)}
+.logos-text{position:relative;margin-top:-34%}
+.logos-text h2{font-size:clamp(2rem,3.35vw,3.4rem);max-width:15em}
+.logos-text p{color:var(--mute);font-size:1.2rem;margin-top:1rem;max-width:34ch}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
 .col{display:grid;gap:1.25rem;align-content:start}
 .col li{aspect-ratio:1;background:rgb(19 19 21/.93);border:1px solid var(--rule);border-radius:1.75rem;display:grid;place-items:center;transition:border-color .3s,background .3s}
@@ -126,6 +130,9 @@ html:not(.motion) .lane ul[aria-hidden]{display:none}
 .motion .logos{height:420vh}
 .motion .logos .stage{position:sticky;top:0;height:100vh;height:100svh}
 .motion .logos .wrap{height:100%;padding-block:0}
+.motion .who{height:100vh;height:100svh}
+.motion .who img{position:absolute;top:1svh;left:50%;width:auto;max-width:none;height:min(104svh,64vw);translate:-54% var(--y,0)}
+.motion .logos-text{margin:0;padding-bottom:max(3rem,7svh)}
 .motion .cols{height:100vh;height:100svh;overflow:clip;-webkit-mask:linear-gradient(transparent,#000 16%,#000 86%,transparent);mask:linear-gradient(transparent,#000 16%,#000 86%,transparent)}
 .motion .col{padding-block:8rem;height:max-content;will-change:transform}
 
@@ -199,14 +206,20 @@ html[lang=en] .contact h2{line-height:.98;letter-spacing:-.05em}
   .facts{display:grid;grid-template-columns:repeat(3,auto);gap:1rem;margin-top:1.4rem}.facts dt{font-size:1rem}.facts dd{font-size:.88rem}
   .motion .orbit{width:172vw}
   .logos .wrap{grid-template-columns:1fr;gap:1.5rem}
-  .logos h2{font-size:clamp(1.7rem,7.4vw,3rem)}
-  .logos-text p{font-size:1.05rem;margin-top:.5rem}
-  .motion .logos .wrap{grid-template-rows:auto minmax(0,1fr);padding-top:calc(var(--header) + 1rem)}
-  .motion .cols{height:100%}
+  /* the portrait leads, then the logo columns pass at their own pace */
+  .motion .logos{height:auto}.motion .logos .stage{position:relative;height:auto}
+  .motion .logos .wrap{height:auto;padding-block:2rem 3rem}
+  .motion .who{height:auto}
+  .who img,.motion .who img{position:static;width:min(100% + 2*var(--gutter),34rem);height:auto;max-width:none;justify-self:center;margin-inline:calc(-1*var(--gutter));translate:none}
+  .logos-text,.motion .logos-text{margin-top:max(-36%,-12rem);padding-bottom:0}
+  .logos-text h2{font-size:clamp(1.75rem,7.6vw,3.2rem)}
+  .logos-text p{font-size:1.05rem;margin-top:.6rem}
+  .motion .cols{height:82vh;height:82svh}
   .cols,.col{gap:.8rem}.col li{border-radius:1.25rem}
   .motion .col{padding-block:3rem}
   .ledger li{grid-template-columns:1fr}
   .motion .ledger li:hover{padding-inline-start:0}
 }
+@media (max-aspect-ratio:1/1) and (min-width:861px){.motion .who img{top:calc(50svh - 32vw)}}
 @media (max-height:620px) and (min-width:861px){h1{font-size:clamp(2.2rem,4.4vw,3.6rem)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
