@@ -44,7 +44,7 @@ All paths are relative, so the site works at a GitHub Pages project address and 
 - **Rings:** one family of thin concentric rounded rectangles, drawn on canvas in `main.js`. They sit in the hero and faintly behind the logos. `ink` sets how strong they are in each place.
 - **How I work:** the photo stays still while the five steps change and a ring of words turns with the scroll.
 - **Logos:** two columns move in opposite directions as the visitor scrolls.
-- **Light:** the project images and the name at the foot of the page light up when they come into view.
+- **Light:** the project images light up when they come into view, and the name at the foot of the page is drawn by small squares in about a second.
 
 Visitors who turn off motion on their device, whose screen is too short, or who have no JavaScript get a complete static version.
 
