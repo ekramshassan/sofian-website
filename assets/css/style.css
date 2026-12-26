@@ -69,14 +69,18 @@ html:not(.js) .rings,html:not(.js) .orbit{display:none}
 .role{color:var(--mute);margin-bottom:1.25rem}
 .role::before{content:"";display:inline-block;width:.6rem;height:.6rem;background:var(--azure);vertical-align:.05em;margin-inline-end:.9rem}
 h1{font-size:clamp(2.6rem,5.3vw,5.4rem);line-height:1.32}
-h1 em{display:block}
+h1 em,h1 span{display:block}
+/* Arabic: each line is set by hand with kashidas so the three match in width; the leading keeps the dots clear of the hamzas */
+html[lang=ar] h1{line-height:1.62;white-space:nowrap}
 .facts{display:flex;flex-wrap:wrap;gap:1.25rem clamp(1.5rem,3vw,3rem);margin-top:clamp(2rem,4vw,3.25rem)}
 .facts dt{font:700 1.15rem/1.5 var(--display)}
 .facts dd{color:var(--mute);font-size:.98rem}
 .hero-copy{z-index:1;position:relative}
 /* the chair stands off-centre, close to the headline; the file already holds its floor and contact shadow */
 .portrait{position:absolute;margin:0;bottom:0;left:70%;translate:-53% 0;height:min(calc(100svh - var(--header) + .25rem),64vw);aspect-ratio:1322/1372}
-[dir=rtl] .portrait{left:30%}
+[dir=rtl] .portrait{left:30%;translate:-47% 0}
+/* on the Arabic page these two portraits turn to face the text */
+[dir=rtl] .portrait img,[dir=rtl] .who img{transform:scaleX(-1)}
 .portrait img{display:block;width:100%;height:100%}
 
 /* ---------- Method ---------- */
@@ -131,7 +135,7 @@ html:not(.motion) .lane ul[aria-hidden]{display:none}
 .who img{grid-area:1/1;position:relative;padding-inline:.75rem;display:block;width:min(24vw,26rem);height:auto}
 .logos-text{grid-area:1/2;position:relative;padding-bottom:1.5rem}
 .logos-text h2{line-height:1.36;font-size:clamp(1.7rem,2.6vw,2.5rem);max-width:15em}
-html[lang=ar] .logos-text h2{line-height:1.62;font-size:clamp(1.55rem,2.35vw,2.1rem);text-wrap:wrap}
+html[lang=ar] .logos-text h2{line-height:1.82;font-size:clamp(1.55rem,2.35vw,2.1rem);text-wrap:wrap}
 .logos-text p{color:var(--mute);font-size:1.2rem;margin-top:1rem;max-width:34ch}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
 .col{display:grid;gap:1.25rem;align-content:start}
@@ -232,6 +236,7 @@ html[lang=en] .contact h2{line-height:.98;letter-spacing:-.05em}
   .mark{height:3rem}
   .hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;padding-top:var(--header)}
   .portrait,[dir=rtl] .portrait{position:relative;left:auto;translate:-3% 0;grid-area:1/1;align-self:end;justify-self:center;height:min(58svh,120vw);margin-bottom:-1.5rem}
+  [dir=rtl] .portrait{translate:3% 0;height:min(54svh,120vw)}
   .hero-copy{grid-area:2/1;padding-block:0 2.25rem;position:relative}
   .role{margin-bottom:.6rem}
   h1{font-size:clamp(2.1rem,9.6vw,3.6rem)}
