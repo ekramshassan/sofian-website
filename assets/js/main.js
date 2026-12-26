@@ -32,7 +32,7 @@
     if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
     var c = cv.getContext('2d');
     c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, w, h);
-    c.strokeStyle = '#1a3bc9'; c.lineWidth = 0.8;
+    c.strokeStyle = '#6095f5'; c.lineWidth = 0.8;
     var count = w < 700 ? 14 : 20;
     for (var i = 0; i < count; i++) {
       var t = i / (count - 1), g = ease(grow * 1.6 - t * 0.6);
@@ -56,7 +56,7 @@
     draw(hero, {
       x: small ? 0.5 : (rtl ? 0.31 : 0.69), y: small ? 0.32 : 0.52,
       hole: small ? w * 0.34 : h * 0.3, reach: small ? w * 1.5 : w * 0.8, sq: 0.62,
-      turn: (rtl ? 1 : -1) * (0.16 + Math.sin(q * 0.12) * 0.03), twist: 0, dx: 0, dy: 0, ink: 0.9
+      turn: (rtl ? 1 : -1) * (0.16 + Math.sin(q * 0.12) * 0.03), twist: 0, dx: 0, dy: 0, ink: 0.26
     }, calm.matches ? 1 : clamp((now - born) / 1700));
   }
 
@@ -64,7 +64,7 @@
   var method = $('.method'), mCanvas = $('[data-rings=method]'), steps = all('.steps li'), bars = all('.bars i'), orbit = $('.orbit textPath');
   function shapes(w, h) {
     var small = w < 860, H = Math.min(w * 0.4, h * 0.33), side = rtl ? 1 : -1;
-    var o = function (p) { var s = { x: small ? 0.5 : 0.3, y: small ? 0.36 : 0.5, hole: H, reach: H * (small ? 2.5 : 3.4), sq: 0.62, turn: 0, twist: 0, dx: 0, dy: 0, ink: 1 }; for (var k in p) s[k] = p[k]; return s; };
+    var o = function (p) { var s = { x: small ? 0.5 : 0.3, y: small ? 0.36 : 0.5, hole: H, reach: H * (small ? 2.5 : 3.4), sq: 0.62, turn: 0, twist: 0, dx: 0, dy: 0, ink: 0.36 }; for (var k in p) s[k] = p[k]; return s; };
     return [
       o({ turn: side * 0.16 }),             // objective: carries on from the hero
       o({}),                                // brief: straightens into a frame
@@ -101,7 +101,7 @@
         c.style.transform = 'translateY(' + -(k ? 1 - t : t) * room + 'px)';
       });
       var w = lCanvas.clientWidth, h = lCanvas.clientHeight, small = w < 860;
-      draw(lCanvas, { x: small ? 0.5 : (rtl ? 0.26 : 0.74), y: small ? 0.72 : 0.5, hole: small ? w * 0.3 : h * 0.16, reach: small ? w * 1.5 : Math.max(w, h) * 0.75, sq: 0.62, turn: (rtl ? 1 : -1) * (0.16 - t * 0.32), twist: 0, dx: 0, dy: 0, ink: 0.7 }, 1);
+      draw(lCanvas, { x: small ? 0.5 : (rtl ? 0.26 : 0.74), y: small ? 0.72 : 0.5, hole: small ? w * 0.3 : h * 0.16, reach: small ? w * 1.5 : Math.max(w, h) * 0.75, sq: 0.62, turn: (rtl ? 1 : -1) * (0.16 - t * 0.32), twist: 0, dx: 0, dy: 0, ink: 0.16 }, 1);
     }
     if (seen(path)) {
       var m = marks.getBoundingClientRect();

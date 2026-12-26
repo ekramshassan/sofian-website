@@ -16,7 +16,9 @@ Bilingual one-page portfolio for Sofian Kandil, Marketing Manager. Plain HTML, C
 | `assets/img/work/` | One rendered still life per project (illustrations, not client campaign material) |
 | `assets/img/logos/` | Client logos cut out from the supplied JPEGs in one white and grey treatment |
 | `assets/img/sofian-hero.webp`, `sofian-chess.webp`, `sofian-seat.webp`, `sofian-suit.webp` | Sofian cut out from the supplied photos: first screen, How I work, What I bring, and the logo section. Tone matched, with floor and contact shadows inside the file; the sweater photo is a plain cut-out with its light in CSS; the chess photo keeps its own room and is blended by CSS masks. Faces and bodies unedited |
-| `assets/img/name-*.webp` | The lit name at the foot of the page, wide and tall, in both languages |
+| `assets/img/logo.svg`, `favicon.svg` | Sofian's wordmark, traced from the supplied image, and its last letter as the tab icon. The header holds the same wordmark inline |
+| `assets/img/name.webp`, `name-tall.webp` | The wordmark in 3D at the foot of the page, wide and for phones |
+| `assets/img/share.jpg` | Preview image shown when the link is shared. Its address in both pages is absolute: change it with the domain |
 
 ## Run locally
 
@@ -53,11 +55,12 @@ Visitors who turn off motion on their device, whose screen is too short, or who 
 - [ ] Better source files for the Hedef and VIP Football Club logos, if available
 - [ ] Name behind `calligraphy.webp` confirmed and added to its `alt` text
 - [ ] Spelling settled: Chef Ahmed Abdo or Abdou, Khotwa or Khutwa
-- [ ] Brand names and the Arabic spelling of the client's name confirmed
+- [x] Arabic spelling of the client's name settled by the logo
+- [ ] Brand names confirmed
 - [ ] Project outcomes added, only where the client can support them
 - [ ] Client approval of the content
 - [ ] `<meta name="robots" content="noindex">` removed from both pages
-- [ ] Canonical, `hreflang` and social sharing tags added once the final address is known
+- [ ] Canonical and `hreflang` tags added, and the share image address updated, once the final address is known
 
 ## Deploy to GitHub Pages
 
