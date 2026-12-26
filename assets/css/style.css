@@ -226,10 +226,17 @@ html:not(.js) .turn{display:none}
 
 /* ---------- Contact ---------- */
 .contact{position:relative;overflow:clip;border-top:1px solid var(--rule);padding-top:var(--space)}
-.contact h2{font-size:clamp(3rem,9.4vw,9.75rem);line-height:1.3}
-html[lang=en] .contact h2{font-size:clamp(2.35rem,9.4vw,9.75rem);line-height:.98;letter-spacing:-.05em}
+.close{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:clamp(2rem,5.5vw,6.5rem)}
+.contact h2{font-size:clamp(3rem,7.2vw,7.5rem);line-height:1.3}
+html[lang=en] .contact h2{font-size:clamp(2.35rem,6.3vw,6.6rem);line-height:1;letter-spacing:-.05em}
+/* he stands on a royal panel and rises out of its top, looking up at the visitor */
+.greet{grid-area:1/2/3/3;position:relative;align-self:end;justify-self:end;height:clamp(25rem,100svh - var(--space) - 1.5rem,min(49vw,51rem));aspect-ratio:811/1488}
+.greet::before{content:"";position:absolute;inset:27% 0 0;background:linear-gradient(200deg,var(--royal) 20%,var(--navy));border-radius:1.5rem}
+[dir=rtl] .greet::before{background:linear-gradient(160deg,var(--royal) 20%,var(--navy))}
+.greet img{position:relative;display:block;width:100%;height:100%}
+[dir=rtl] .greet img{transform:scaleX(-1)}
 .contact h2 em{display:block}
-.contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:2.5rem clamp(2rem,6vw,7rem);margin-top:clamp(2.5rem,5vw,4.5rem);align-items:start}
+.contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:2.5rem clamp(2rem,4vw,4.5rem);margin-top:clamp(2.5rem,5vw,4.5rem);align-self:end;align-items:end}
 .contact-grid .pitch>p:first-child{font-size:1.25rem;max-width:42ch}
 .ways div{position:relative;display:flex;justify-content:space-between;gap:1rem;padding-block:1rem;border-bottom:1px solid var(--rule)}
 .ways div:first-child{padding-top:0}
@@ -250,7 +257,7 @@ html[lang=en] .contact h2{font-size:clamp(2.35rem,9.4vw,9.75rem);line-height:.98
   .nav a{font:700 1.4rem var(--display);padding-block:.95rem;border-bottom:1px solid var(--rule)}
   .nav a:last-child{border:0}
   html:not(.js) .nav{display:flex;position:static}html:not(.js) .menu{display:none}html:not(.js) .head{position:static}html:not(.js) .head .wrap{height:auto;flex-wrap:wrap}
-  .contact-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr;margin-top:2rem}
 }
 @media (max-width:860px){
   :root{--header:4.75rem}
@@ -288,6 +295,9 @@ html[lang=en] .contact h2{font-size:clamp(2.35rem,9.4vw,9.75rem);line-height:.98
   .sec-head{gap:.75rem 2rem}
   .seat{grid-area:auto;position:relative;top:0;max-height:70svh}.ledger{grid-area:auto}
   .motion .ledger li:hover{padding-inline-start:0}
+  .close{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  .contact h2{font-size:clamp(3rem,13vw,6rem)}html[lang=en] .contact h2{font-size:clamp(2.35rem,11.4vw,5.6rem)}
+  .greet{grid-area:auto;justify-self:center;height:min(56svh,104vw);margin-top:1.5rem}
 }
 @media (max-height:600px){.motion .orbit{display:none}}
 @media (max-width:520px){.tally dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
