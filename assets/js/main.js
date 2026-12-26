@@ -143,7 +143,7 @@
   ];
   var SEEDS = [[1254, 280], [313, 280], [1247, 722], [589, 608]];
   var DOTS = [[805, 194, 53], [553, 497, 53], [639, 497, 53], [974, 508, 54], [1170, 508, 54], [1252, 508, 54], [533, 824, 53], [611, 824, 53]];
-  var SPLIT = .5, DRAW = .9, DONE = 2.2;
+  var SPLIT = .5, DRAW = .9, DONE = 2.2, PACE = 2; // PACE 2 plays the 2.2 second score in 1.1 seconds
   function ease(t) { t = Math.max(0, Math.min(1, t)); return t * t * t * (t * (t * 6 - 15) + 10); }
   function glide(t) { return .5 - Math.cos(Math.PI * Math.max(0, Math.min(1, t))) / 2; }
   function mixn(a, b, k) { return a + (b - a) * k; }
@@ -182,15 +182,15 @@
     };
     var runSign = function (now) {
       if (!signOn || !motion()) return;
-      var t = (now - signFrom) / 1000; drawSign(t);
+      var t = (now - signFrom) / 1000 * PACE; drawSign(t);
       if (t < DONE) requestAnimationFrame(runSign);
     };
     new IntersectionObserver(function (es) {
       var e = es[es.length - 1];
       if (!motion()) { signOn = false; drawSign(DONE); return; }
-      if (e.intersectionRatio >= .35 && !signOn) { signOn = true; signFrom = performance.now(); requestAnimationFrame(runSign); }
+      if (e.intersectionRatio >= .25 && !signOn) { signOn = true; signFrom = performance.now(); requestAnimationFrame(runSign); }
       else if (!e.isIntersecting) { signOn = false; drawSign(0); }
-    }, { threshold: [0, .35] }).observe(sign);
+    }, { threshold: [0, .25] }).observe(sign);
   }
 
   /* ---- Start ---- */
