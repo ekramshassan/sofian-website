@@ -54,7 +54,7 @@
     var w = hero.clientWidth, h = hero.clientHeight, small = w < 860;
     var q = calm.matches ? 0 : now / 1000;
     draw(hero, {
-      x: small ? 0.5 : (rtl ? 0.27 : 0.73), y: small ? 0.32 : 0.56,
+      x: small ? 0.5 : (rtl ? 0.31 : 0.69), y: small ? 0.32 : 0.52,
       hole: small ? w * 0.34 : h * 0.3, reach: small ? w * 1.5 : w * 0.8, sq: 0.62,
       turn: (rtl ? 1 : -1) * (0.16 + Math.sin(q * 0.12) * 0.03), twist: 0, dx: 0, dy: 0, ink: 0.3
     }, calm.matches ? 1 : clamp((now - born) / 1700));
@@ -75,7 +75,7 @@
   }
 
   /* ---- Scroll ---- */
-  var logos = $('.logos'), cols = all('.col'), lCanvas = $('[data-rings=logos]'), face = $('.who img'), lanes = all('.lane'), names = $('.names'), pics = all('.case-img img');
+  var logos = $('.logos'), cols = all('.col'), lCanvas = $('[data-rings=logos]'), face = $('.who img'), path = $('.path'), marks = $('.marks'), lanes = all('.lane'), names = $('.names'), pics = all('.case-img img');
   function through(el) { var r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); }
   function seen(el) { var r = el.getBoundingClientRect(); return r.bottom > -50 && r.top < innerHeight + 50; }
   function motion() { return root.classList.contains('motion'); }
@@ -102,6 +102,12 @@
       });
       var w = lCanvas.clientWidth, h = lCanvas.clientHeight, small = w < 860;
       draw(lCanvas, { x: small ? 0.5 : (rtl ? 0.26 : 0.74), y: small ? 0.72 : 0.5, hole: small ? w * 0.3 : h * 0.16, reach: small ? w * 1.5 : Math.max(w, h) * 0.75, sq: 0.62, turn: (rtl ? 1 : -1) * (0.16 - t * 0.32), twist: 0, dx: 0, dy: 0, ink: 0.18 }, 1);
+    }
+    if (seen(path)) {
+      var m = marks.getBoundingClientRect();
+      var q = innerWidth > 860 ? clamp(through(path) * 1.12) : clamp((innerHeight * 0.72 - m.top) / m.height);
+      path.style.setProperty('--p', q);
+      all('li', marks).forEach(function (li, j, set) { li.style.setProperty('--on', ease((q * set.length - j + 0.35) / 0.8)); });
     }
     if (seen(names)) {
       var r = names.getBoundingClientRect(), k = (innerHeight - r.top) / (innerHeight + r.height);
@@ -140,7 +146,7 @@
   /* ---- Start ---- */
   function setup() {
     root.classList.toggle('motion', !calm.matches && innerHeight >= 480);
-    if (!motion()) { cols.forEach(function (c) { c.style.transform = ''; }); }
+    if (!motion()) { cols.forEach(function (c) { c.style.transform = ''; }); path.style.removeProperty('--p'); all('li', marks).forEach(function (li) { li.style.removeProperty('--on'); }); }
     drawHero(performance.now()); onScroll();
   }
   function tick(now) {
