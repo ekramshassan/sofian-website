@@ -87,25 +87,28 @@ html[lang=ar] h1{line-height:1.62;white-space:nowrap}
 .method .stage{position:relative;padding:calc(var(--header) + 1rem) var(--gutter) 4rem;overflow:clip}
 .method h2{font-size:1.15rem;text-align:center;color:var(--mute);font-weight:600;letter-spacing:0!important}
 .orbit,.bars{display:none}
-/* the chess photo keeps its own room; four soft masks let it sink into the page. The hand enters from the left,
-   so in both languages the photo stays on the left */
-.player{--l:9%;--r:58%;--t:15%;--b:80%;display:block;width:min(100%,36rem);height:auto;margin:0 auto 0 calc(-1*var(--gutter));-webkit-mask:linear-gradient(90deg,rgb(0 0 0/.15),#000 var(--l),#000 var(--r),transparent 98%),linear-gradient(transparent 2%,#000 var(--t),#000 var(--b),transparent 99%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,rgb(0 0 0/.15),#000 var(--l),#000 var(--r),transparent 98%),linear-gradient(transparent 2%,#000 var(--t),#000 var(--b),transparent 99%);mask-composite:intersect}
+/* the graded photo runs edge to edge, a clean cut between the sections above and below. The empty wall holds the words */
+.player{display:block;width:calc(100% + 2*var(--gutter));max-width:none;height:auto;margin:1rem calc(-1*var(--gutter)) 0}
+[dir=rtl] .player{transform:scaleX(-1)}
 .steps{display:grid;gap:3rem;text-align:center;padding-top:3rem;position:relative}
 .steps h3{font-size:clamp(3.2rem,7.4vw,8.5rem);line-height:1.25}
 html[lang=en] .steps h3{letter-spacing:-.045em;line-height:1}
 .steps p{font-size:clamp(1.1rem,1.7vw,1.5rem);margin-top:.35em}
 .motion .method{height:560vh}
 .motion .method .stage{position:sticky;top:0;height:100vh;height:100svh}
-.motion .method .rings{display:block}
-html:not(.motion) .method .rings,html:not(.motion) .logos .rings{display:none}
-.motion .orbit{display:block;position:absolute;inset:50% auto auto 50%;translate:-50% -50%;width:min(92vw,126svh);max-width:none;overflow:visible;-webkit-mask:linear-gradient(#000 20%,transparent 33%,transparent 67%,#000 80%);mask:linear-gradient(#000 20%,transparent 33%,transparent 67%,#000 80%)}
-.orbit text{direction:ltr;font:700 21px var(--display);letter-spacing:.2em;fill:var(--steel)}
+html:not(.motion) .logos .rings{display:none}
+.motion .orbit{display:block;position:absolute;top:calc(var(--header)/2 + 47%);left:74%;translate:-50% -50%;width:min(47vw,118svh);overflow:visible}
+[dir=rtl].motion .orbit{left:26%}
+.orbit text{direction:ltr;font:700 32px var(--display);letter-spacing:.16em;fill:#9db8dc}
 .motion .steps{position:absolute;inset:0;padding:0;display:block}
-.motion .player{position:absolute;margin:0;left:0;bottom:0;width:auto;height:min(98svh,68vw)}
-.motion .steps li{position:absolute;inset:0 0 0 50vw;display:grid;align-content:center;padding-inline:var(--gutter);opacity:0;transform:scale(.94);visibility:hidden;transition:opacity .35s,transform .6s var(--ease),visibility 0s .35s}
+.motion .player{position:absolute;margin:0;inset:var(--header) 0 0;width:100%;height:calc(100% - var(--header));object-fit:cover;object-position:18% 30%}
+.motion .steps li{position:absolute;inset:0 0 0 50vw;top:var(--header);bottom:6%;display:grid;align-content:center;padding-inline:var(--gutter);opacity:0;transform:scale(.94);visibility:hidden;transition:opacity .35s,transform .6s var(--ease),visibility 0s .35s}
 .motion .steps li.on{opacity:1;transform:none;visibility:visible;transition-delay:0s}
-.motion .steps h3,.motion .steps p{text-shadow:0 0 28px var(--bg),0 0 12px var(--bg)}
-.motion .bars{display:flex;gap:.6rem;justify-content:center;position:absolute;inset:auto 0 2.25rem}
+[dir=rtl].motion .steps li{inset-inline:50vw 0}
+.motion .steps p{max-width:21em;margin-inline:auto;text-wrap:balance}
+.motion .method h2{position:absolute;z-index:1;top:calc(var(--header) + 1.6rem);inset-inline:50vw 0;color:var(--paper)}
+.motion .steps h3{font-size:clamp(2.8rem,5.6vw,6.6rem)}
+.motion .bars{display:flex;gap:.6rem;justify-content:center;position:absolute;bottom:2.25rem;inset-inline:50vw 0}
 .bars i{width:clamp(2.5rem,6vw,5.5rem);height:3px;background:linear-gradient(var(--azure),var(--azure)) no-repeat 0/calc(var(--p,0)*100%) 100%,#3a3a3f}
 [dir=rtl] .bars i{background-position:100% 0}
 
@@ -242,9 +245,12 @@ html[lang=en] .contact h2{line-height:.98;letter-spacing:-.05em}
   h1{font-size:clamp(2.1rem,9.6vw,3.6rem)}
   .facts{display:grid;grid-template-columns:repeat(3,auto);gap:1rem;margin-top:1.4rem}.facts dt{font-size:1rem}.facts dd{font-size:.88rem}
   .motion .orbit{display:none}
-  .motion .player{top:calc(var(--header) + 2.25rem);bottom:auto;height:auto;width:min(100%,54svh);--l:0%;--r:72%;--t:8%}
-  .motion .steps li{inset:auto 0 5.5rem;height:30svh;align-content:end}
-  .steps h3{font-size:clamp(2.9rem,15vw,5.5rem)}
+  .motion .player{object-position:26% 0}
+  .motion .method .stage::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgb(10 10 11/.88) 62%)}
+  .motion .steps,.motion .bars{z-index:1}
+  .motion .method h2{inset-inline:0;top:calc(var(--header) + .6rem)}.motion .bars{inset-inline:0}
+  .motion .steps li,[dir=rtl].motion .steps li{inset:auto 0 5.5rem;height:30svh;align-content:end}
+  .steps h3,.motion .steps h3{font-size:clamp(2.9rem,15vw,5.5rem)}
   .logos .wrap{grid-template-columns:1fr;gap:1.5rem}
   /* the portrait leads, then the logo columns pass at their own pace */
   .motion .logos{height:auto}.motion .logos .stage{position:relative;height:auto}
@@ -270,7 +276,7 @@ html[lang=en] .contact h2{line-height:.98;letter-spacing:-.05em}
   .marks::after{background:linear-gradient(var(--azure) 96%,var(--spark) 96%);transform:scaleY(var(--p,1));transform-origin:top}
   .track{display:none}
 }
-@media (max-height:740px){.motion .orbit{display:none}}
+@media (max-height:600px){.motion .orbit{display:none}}
 /* tablets: portrait and headline side by side, logos beneath */
 @media (min-width:600px) and (max-width:860px){
   .who{grid-template-columns:auto minmax(0,1fr);column-gap:2rem}
