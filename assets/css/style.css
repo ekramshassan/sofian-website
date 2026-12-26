@@ -138,7 +138,8 @@ html:not(.motion) .lane ul[aria-hidden]{display:none}
 .who img{grid-area:1/1;position:relative;padding-inline:.75rem;display:block;width:min(24vw,26rem);height:auto}
 .logos-text{grid-area:1/2;position:relative;padding-bottom:1.5rem}
 .logos-text h2{line-height:1.36;font-size:clamp(1.7rem,2.6vw,2.5rem);max-width:15em}
-html[lang=ar] .logos-text h2{line-height:1.82;font-size:clamp(1.55rem,2.35vw,2.1rem);text-wrap:wrap}
+html[lang=ar] .logos-text h2>*{display:block;white-space:nowrap}
+html[lang=ar] .logos-text h2{line-height:1.82;font-size:clamp(1.1rem,3.1vw - .75rem,2.1rem);text-wrap:wrap}
 .logos-text p{color:var(--mute);font-size:1.2rem;margin-top:1rem;max-width:34ch}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
 .col{display:grid;gap:1.25rem;align-content:start}
@@ -281,7 +282,7 @@ html[lang=en] .contact h2{line-height:.98;letter-spacing:-.05em}
 @media (min-width:600px) and (max-width:860px){
   .who{grid-template-columns:auto minmax(0,1fr);column-gap:2rem}
   .who img,.motion .who img{height:min(62svh,84vw)}
-  .logos-text{grid-area:1/2}.logos-text h2,html[lang=ar] .logos-text h2{font-size:clamp(1.75rem,5vw,2.6rem)}
+  .logos-text{grid-area:1/2}.logos-text h2{font-size:clamp(1.75rem,5vw,2.6rem)}html[lang=ar] .logos-text h2{font-size:4.1vw}
 }
 @media (min-width:861px) and (max-width:1100px){.marks{gap:1.25rem}.marks p{font-size:1rem}}
 @media (max-height:620px) and (min-width:861px){h1{font-size:clamp(2.2rem,4.4vw,3.6rem)}}
