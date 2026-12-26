@@ -69,18 +69,19 @@ h1 em{display:block}
 .facts{display:flex;flex-wrap:wrap;gap:1.25rem clamp(1.5rem,3vw,3rem);margin-top:clamp(2rem,4vw,3.25rem)}
 .facts dt{font:700 1.15rem/1.5 var(--display)}
 .facts dd{color:var(--mute);font-size:.98rem}
-.portrait{grid-area:1/2;align-self:end;justify-self:center;position:relative;margin:0;height:min(88svh,60rem,64vw);aspect-ratio:669/1223}
-.portrait img{display:block;width:100%;height:100%;object-fit:contain;object-position:bottom;-webkit-mask:linear-gradient(#000 80%,rgb(0 0 0/.35) 97%,transparent);mask:linear-gradient(#000 80%,rgb(0 0 0/.35) 97%,transparent)}
-/* a low warm light on the wall behind each cut-out, so dark hair and cloth keep their edge */
-.portrait::before,.bring::before{content:"";position:absolute;inset:-6% -45% 10%;background:radial-gradient(closest-side,rgb(128 112 102/.36),rgb(128 112 102/.12) 55%,transparent);pointer-events:none}
-.portrait img,.seat{position:relative}
+.hero-copy{z-index:1;position:relative}
+/* the chair stands off-centre, close to the headline; the file already holds its floor and contact shadow */
+.portrait{position:absolute;margin:0;bottom:0;left:70%;translate:-53% 0;height:min(calc(100svh - var(--header) + .25rem),64vw);aspect-ratio:1322/1372}
+[dir=rtl] .portrait{left:30%}
+.portrait img{display:block;width:100%;height:100%}
 
 /* ---------- Method ---------- */
 .method .stage{position:relative;padding:calc(var(--header) + 1rem) var(--gutter) 4rem;overflow:clip}
 .method h2{font-size:1.15rem;text-align:center;color:var(--mute);font-weight:600;letter-spacing:0!important}
 .orbit,.bars{display:none}
-/* the hand enters the photo from its left edge, so in both languages it stays on the left edge of the screen */
-.player{display:block;width:min(100%,34rem);height:auto;margin:0 auto 0 calc(-1*var(--gutter));-webkit-mask:linear-gradient(#000 84%,transparent),linear-gradient(90deg,#000 80%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(#000 84%,transparent),linear-gradient(90deg,#000 80%,transparent);mask-composite:intersect}
+/* the chess photo keeps its own room; four soft masks let it sink into the page. The hand enters from the left,
+   so in both languages the photo stays on the left */
+.player{--l:9%;--r:58%;--t:15%;--b:80%;display:block;width:min(100%,36rem);height:auto;margin:0 auto 0 calc(-1*var(--gutter));-webkit-mask:linear-gradient(90deg,rgb(0 0 0/.15),#000 var(--l),#000 var(--r),transparent 98%),linear-gradient(transparent 2%,#000 var(--t),#000 var(--b),transparent 99%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,rgb(0 0 0/.15),#000 var(--l),#000 var(--r),transparent 98%),linear-gradient(transparent 2%,#000 var(--t),#000 var(--b),transparent 99%);mask-composite:intersect}
 .steps{display:grid;gap:3rem;text-align:center;padding-top:3rem;position:relative}
 .steps h3{font-size:clamp(3.2rem,7.4vw,8.5rem);line-height:1.25}
 html[lang=en] .steps h3{letter-spacing:-.045em;line-height:1}
@@ -92,8 +93,7 @@ html:not(.motion) .method .rings,html:not(.motion) .logos .rings{display:none}
 .motion .orbit{display:block;position:absolute;inset:50% auto auto 50%;translate:-50% -50%;width:min(92vw,126svh);max-width:none;overflow:visible;-webkit-mask:linear-gradient(#000 20%,transparent 33%,transparent 67%,#000 80%);mask:linear-gradient(#000 20%,transparent 33%,transparent 67%,#000 80%)}
 .orbit text{direction:ltr;font:700 21px var(--display);letter-spacing:.2em;fill:#85848a}
 .motion .steps{position:absolute;inset:0;padding:0;display:block}
-.motion .method .stage::before{content:"";position:absolute;left:4vw;bottom:0;width:58vw;height:96%;background:radial-gradient(closest-side,rgb(128 112 102/.42),rgb(128 112 102/.14) 55%,transparent)}
-.motion .player{position:absolute;margin:0;left:0;bottom:0;width:auto;height:min(94svh,60vw)}
+.motion .player{position:absolute;margin:0;left:0;bottom:0;width:auto;height:min(98svh,68vw)}
 .motion .steps li{position:absolute;inset:0 0 0 50vw;display:grid;align-content:center;padding-inline:var(--gutter);opacity:0;transform:scale(.94);visibility:hidden;transition:opacity .35s,transform .6s var(--ease),visibility 0s .35s}
 .motion .steps li.on{opacity:1;transform:none;visibility:visible;transition-delay:0s}
 .motion .steps h3,.motion .steps p{text-shadow:0 0 28px var(--bg),0 0 12px var(--bg)}
@@ -122,12 +122,12 @@ html:not(.motion) .lane ul[aria-hidden]{display:none}
 .logos .stage{position:relative;overflow:clip}
 .logos .wrap{position:relative;display:grid;grid-template-columns:1.24fr 1fr;gap:clamp(1.5rem,4vw,5rem);align-items:center;padding-block:var(--space)}
 .who{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(1rem,2vw,2.25rem);align-items:end;min-width:0}
-.who::before{content:"";position:absolute;inset:-4% 22% 24% -22%;background:radial-gradient(closest-side,rgb(150 98 66/.34),rgb(128 100 84/.13) 55%,transparent)}
-[dir=rtl] .who::before{inset-inline:-22% 22%}
-.who img{position:relative;display:block;width:min(24vw,26rem);height:auto}
-.logos-text{position:relative;padding-bottom:1.5rem}
-.logos-text h2{font-size:clamp(1.7rem,2.75vw,3.1rem);max-width:15em}
-html[lang=ar] .logos-text h2{font-size:clamp(1.55rem,2.35vw,2.75rem);text-wrap:wrap}
+/* his own panel, cut from the same card as the logo tiles; he stands in it and rises out of the top */
+.who::before{content:"";grid-area:1/1;align-self:end;height:59%;border:1px solid var(--rule);border-radius:1.75rem;background:linear-gradient(105deg,#2a1c14,#19181a 46%,var(--card))}
+.who img{grid-area:1/1;position:relative;padding-inline:.75rem;display:block;width:min(24vw,26rem);height:auto}
+.logos-text{grid-area:1/2;position:relative;padding-bottom:1.5rem}
+.logos-text h2{font-size:clamp(1.7rem,2.6vw,2.5rem);max-width:15em}
+html[lang=ar] .logos-text h2{font-size:clamp(1.55rem,2.35vw,2.1rem);text-wrap:wrap}
 .logos-text p{color:var(--mute);font-size:1.2rem;margin-top:1rem;max-width:34ch}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
 .col{display:grid;gap:1.25rem;align-content:start}
@@ -139,9 +139,25 @@ html[lang=ar] .logos-text h2{font-size:clamp(1.55rem,2.35vw,2.75rem);text-wrap:w
 .motion .logos .stage{position:sticky;top:0;height:100vh;height:100svh}
 .motion .logos .wrap{height:100%;padding-block:0}
 .motion .who{padding-top:calc(var(--header) - 1rem)}
-.motion .who img{width:auto;height:min(calc(100svh - var(--header) - 1.5rem),50vw,62rem);translate:0 var(--y,0)}
+.motion .who img{width:auto;height:min(calc(100svh - var(--header) - 1.5rem),50vw,51rem);translate:0 var(--y,0)}
 .motion .cols{height:100vh;height:100svh;overflow:clip;-webkit-mask:linear-gradient(transparent,#000 16%,#000 86%,transparent);mask:linear-gradient(transparent,#000 16%,#000 86%,transparent)}
 .motion .col{padding-block:8rem;height:max-content;will-change:transform}
+
+/* ---------- Path: the line fills and the four marks light up in turn ---------- */
+.path .wrap{padding-block:var(--space)}
+.path h2{font-size:var(--big)}
+.lead{color:var(--mute);font-size:clamp(1.15rem,1.8vw,1.6rem);margin-top:1.1rem}
+.track{height:3px;background:var(--rule);margin-top:clamp(2.5rem,7svh,5rem)}
+.track i{display:block;height:100%;background:var(--hot);transform:scaleX(var(--p,1));transform-origin:left}
+[dir=rtl] .track i{transform-origin:right}
+.marks{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1.5rem,3vw,3.5rem);padding-top:clamp(1.75rem,4svh,3rem)}
+.marks li{opacity:calc(.14 + .86*var(--on,1));transform:translateY(calc((1 - var(--on,1))*2.25rem))}
+.marks span{color:var(--hot);font:700 1.05rem var(--display)}
+.marks h3{font-size:clamp(1.5rem,2.4vw,2.35rem);line-height:1.35;margin-top:.7rem}
+.marks p{color:var(--mute);margin-top:.6rem;font-size:1.08rem}
+.motion .path{height:260vh}
+.motion .path .stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;align-items:center;overflow:clip}
+.motion .path .wrap{width:100%;padding-block:var(--header) 1.5rem}
 
 /* ---------- Work ---------- */
 .work{padding-block:var(--space)}
@@ -166,9 +182,8 @@ html[lang=ar] .logos-text h2{font-size:clamp(1.55rem,2.35vw,2.75rem);text-wrap:w
 /* ---------- Capabilities ---------- */
 .skills{padding-bottom:var(--space);overflow:clip}
 .bring{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(2rem,5vw,6rem);align-items:start;margin-top:clamp(1.5rem,3vw,3rem)}
-.bring::before{inset:0 -8% auto auto;inset-inline:auto -8%;width:62%;aspect-ratio:.8}
 .ledger{grid-area:1/1}
-.seat{grid-area:1/2;display:block;width:auto;max-width:100%;height:auto;max-height:calc(100svh - var(--header) - 2rem);justify-self:center;position:sticky;top:calc(var(--header) + 1rem)}
+.seat{grid-area:1/2;display:block;width:auto;height:min(calc(100svh - var(--header)),60vw);max-width:none;justify-self:end;margin-inline-end:calc(-.7*var(--gutter));position:sticky;top:calc(var(--header) - .5rem)}
 .ledger{border-top:1px solid var(--rule)}
 .ledger li{display:grid;gap:.4rem;padding-block:clamp(1.25rem,2.3vw,2.1rem);border-bottom:1px solid var(--rule);transition:padding .4s var(--ease),color .3s}
 .ledger h3{font-size:clamp(1.6rem,3vw,2.8rem);line-height:1.3;font-weight:700}
@@ -209,15 +224,14 @@ html[lang=en] .contact h2{line-height:.98;letter-spacing:-.05em}
 @media (max-width:860px){
   :root{--header:4.75rem}
   .mark{height:2.1rem}html[lang=en] .mark{height:1.4rem}
-  .hero .wrap{grid-template-columns:1fr;grid-template-rows:1fr auto;padding-top:var(--header)}
-  .portrait{grid-area:1/1;height:min(56svh,115vw)}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;padding-top:var(--header)}
+  .portrait,[dir=rtl] .portrait{position:relative;left:auto;translate:-3% 0;grid-area:1/1;align-self:end;justify-self:center;height:min(58svh,120vw);margin-bottom:-1.5rem}
   .hero-copy{grid-area:2/1;padding-block:0 2.25rem;position:relative}
   .role{margin-bottom:.6rem}
   h1{font-size:clamp(2.1rem,9.6vw,3.6rem)}
   .facts{display:grid;grid-template-columns:repeat(3,auto);gap:1rem;margin-top:1.4rem}.facts dt{font-size:1rem}.facts dd{font-size:.88rem}
   .motion .orbit{display:none}
-  .motion .method .stage::before{left:0;top:var(--header);bottom:auto;width:100%;height:60%}
-  .motion .player{top:calc(var(--header) + 2.25rem);bottom:auto;height:auto;width:min(100%,52svh)}
+  .motion .player{top:calc(var(--header) + 2.25rem);bottom:auto;height:auto;width:min(100%,54svh);--l:0%;--r:72%;--t:8%}
   .motion .steps li{inset:auto 0 5.5rem;height:30svh;align-content:end}
   .steps h3{font-size:clamp(2.9rem,15vw,5.5rem)}
   .logos .wrap{grid-template-columns:1fr;gap:1.5rem}
@@ -225,19 +239,32 @@ html[lang=en] .contact h2{line-height:.98;letter-spacing:-.05em}
   .motion .logos{height:auto}.motion .logos .stage{position:relative;height:auto}
   .motion .logos .wrap{height:auto;padding-block:2rem 3rem}
   .motion .who{padding-top:3rem}
+  .logos-text{grid-area:2/1}
   .who{grid-template-columns:1fr;row-gap:1.5rem}
-  .who::before,[dir=rtl] .who::before{inset:0 -5% 30%}
   .who img,.motion .who img{width:auto;height:min(70svh,150vw);justify-self:center;translate:none}
   .logos-text h2,html[lang=ar] .logos-text h2{font-size:clamp(1.75rem,7.6vw,3.2rem)}
   .logos-text p{font-size:1.05rem;margin-top:.6rem}
   .motion .cols{height:82vh;height:82svh}
   .cols,.col{gap:.8rem}.col li{border-radius:1.25rem}
   .motion .col{padding-block:3rem}
-  .bring{grid-template-columns:1fr;gap:0}
-  .bring::before{inset:0 -10% auto;width:auto;aspect-ratio:1}
-  .seat{grid-area:auto;position:relative;top:0;max-height:70svh}.ledger{grid-area:auto}
+  .bring{grid-template-columns:minmax(0,1fr);gap:0}
+  .seat{grid-area:auto;position:relative;top:0;height:min(76svh,133vw);justify-self:center;margin-inline:0}.ledger{grid-area:auto}
   .motion .ledger li:hover{padding-inline-start:0}
+  /* on small screens the line runs down the side and fills as the list passes */
+  .motion .path{height:auto}.motion .path .stage{position:static;height:auto;display:block}
+  .path .wrap,.motion .path .wrap{position:relative;padding-block:5rem}
+  .marks{grid-template-columns:1fr;gap:2.25rem;padding-inline-start:1.75rem;margin-top:2.5rem;padding-top:0;position:relative}
+  .marks::before,.marks::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:3px;background:var(--rule)}
+  .marks::after{background:var(--hot);transform:scaleY(var(--p,1));transform-origin:top}
+  .track{display:none}
 }
 @media (max-height:740px){.motion .orbit{display:none}}
+/* tablets: portrait and headline side by side, logos beneath */
+@media (min-width:600px) and (max-width:860px){
+  .who{grid-template-columns:auto minmax(0,1fr);column-gap:2rem}
+  .who img,.motion .who img{height:min(62svh,84vw)}
+  .logos-text{grid-area:1/2}.logos-text h2,html[lang=ar] .logos-text h2{font-size:clamp(1.75rem,5vw,2.6rem)}
+}
+@media (min-width:861px) and (max-width:1100px){.marks{gap:1.25rem}.marks p{font-size:1rem}}
 @media (max-height:620px) and (min-width:861px){h1{font-size:clamp(2.2rem,4.4vw,3.6rem)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
