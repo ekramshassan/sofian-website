@@ -94,7 +94,7 @@
     if (seen(logos)) {
       var win = $('.cols').getBoundingClientRect(), box = win.height;
       // wide screens pin the section; on small ones the columns move while they cross the screen
-      var t = innerWidth > 860 ? through(logos) : clamp((innerHeight - win.top) / (innerHeight + box));
+      var t = innerWidth > 860 ? through(logos) : clamp(((innerHeight - win.top) / (innerHeight + box) - 0.25) / 0.5);
       face.style.setProperty('--y', (0.5 - t) * 3 + '%');
       cols.forEach(function (c, k) {
         var room = Math.max(0, c.scrollHeight - box);
