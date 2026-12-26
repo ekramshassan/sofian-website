@@ -61,10 +61,23 @@
   }
 
   /* ---- Method: five steps over one photo, a ring of words turns with the scroll ---- */
-  var method = $('.method'), steps = all('.steps li'), bars = all('.bars i'), orbit = $('.orbit textPath');
+  var method = $('.method'), steps = all('.steps li'), bars = all('.bars button'), orbit = $('.orbit textPath'), turnAt = 0, turning = false;
+  function turn() {
+    var to = through(method) * 1500;
+    turnAt += (to - turnAt) * 0.14;
+    if (Math.abs(to - turnAt) < 0.5) turnAt = to;
+    orbit.setAttribute('startOffset', turnAt.toFixed(1));
+    if (turnAt !== to && motion()) requestAnimationFrame(turn); else turning = false;
+  }
+  bars.forEach(function (b, k) {
+    b.addEventListener('click', function () {
+      var top = method.getBoundingClientRect().top + scrollY;
+      scrollTo({ top: top + (method.offsetHeight - innerHeight) * (k + 0.12) / steps.length, behavior: calm.matches ? 'auto' : 'smooth' });
+    });
+  });
 
   /* ---- Scroll ---- */
-  var logos = $('.logos'), cols = all('.col'), lCanvas = $('[data-rings=logos]'), face = $('.who img'), path = $('.path'), marks = $('.marks'), lanes = all('.lane'), names = $('.names'), rail = $('.rail'), row = $('.cases'), rowAt = 0, rowMoving = false;
+  var wall = $('.wall'), lanes = all('.lane'), rail = $('.rail');
   function through(el) { var r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); }
   function seen(el) { var r = el.getBoundingClientRect(); return r.bottom > -50 && r.top < innerHeight + 50; }
   function motion() { return root.classList.contains('motion'); }
@@ -75,44 +88,37 @@
     if (seen(method)) {
       var p = through(method) * steps.length, i = Math.min(steps.length - 1, Math.floor(p)), f = p - i;
       steps.forEach(function (li, k) { li.classList.toggle('on', k === i); });
-      bars.forEach(function (b, k) { b.style.setProperty('--p', k < i ? 1 : k === i ? clamp(f) : 0); });
-      orbit.setAttribute('startOffset', p * 420);
+      bars.forEach(function (b, k) { b.style.setProperty('--p', k < i ? 1 : k === i ? clamp(f) : 0); if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+      if (!turning) { turning = true; requestAnimationFrame(turn); }
     }
-    if (seen(logos)) {
-      var win = $('.cols').getBoundingClientRect(), box = win.height;
-      // wide screens pin the section; on small ones the columns move while they cross the screen
-      var t = innerWidth > 860 ? through(logos) : clamp(((innerHeight - win.top) / (innerHeight + box) - 0.25) / 0.5);
-      face.style.setProperty('--y', (0.5 - t) * 3 + '%');
-      cols.forEach(function (c, k) {
-        var room = Math.max(0, c.scrollHeight - box);
-        c.style.transform = 'translateY(' + -(k ? 1 - t : t) * room + 'px)';
-      });
-      var w = lCanvas.clientWidth, h = lCanvas.clientHeight, small = w < 860;
-      draw(lCanvas, { x: small ? 0.5 : (rtl ? 0.26 : 0.74), y: small ? 0.72 : 0.5, hole: small ? w * 0.3 : h * 0.16, reach: small ? w * 1.5 : Math.max(w, h) * 0.75, sq: 0.62, turn: (rtl ? 1 : -1) * (0.16 - t * 0.32), twist: 0, dx: 0, dy: 0, ink: 0.16 }, 1);
+    if (seen(wall)) {
+      var r = wall.getBoundingClientRect();
+      wall.style.setProperty('--wy', ((r.top + r.height / 2) / innerHeight - 0.5) * (innerWidth > 860 ? 44 : 20) + 'px');
     }
-    if (seen(path)) {
-      var m = marks.getBoundingClientRect();
-      var q = innerWidth > 860 ? clamp(through(path) * 1.12) : clamp((innerHeight * 0.72 - m.top) / m.height);
-      path.style.setProperty('--p', q);
-      all('li', marks).forEach(function (li, j, set) { li.style.setProperty('--on', ease((q * set.length - j + 0.35) / 0.8)); });
-    }
-    if (seen(names)) {
-      var r = names.getBoundingClientRect(), k = (innerHeight - r.top) / (innerHeight + r.height);
-      lanes.forEach(function (l, j) { l.style.setProperty('--x', (j ? -1 : 1) * (0.5 - k) * 340 + 'px'); });
-    }
-    if (!rowMoving && seen(rail)) { rowMoving = true; requestAnimationFrame(slide); }
   }
 
-  /* ---- Selected work: scrolling down moves the row of cards sideways, with a soft follow ---- */
-  function rowRoom() { return Math.max(0, row.offsetWidth - rail.clientWidth); }
-  function slide() {
-    var to = through(rail) * rowRoom();
-    if (!motion()) { rowMoving = false; return; }
-    rowAt += (to - rowAt) * 0.16;
-    if (Math.abs(to - rowAt) < 0.4) rowAt = to;
-    row.style.transform = 'translate3d(' + (rtl ? rowAt : -rowAt) + 'px,0,0)';
-    if (rowAt !== to) requestAnimationFrame(slide); else rowMoving = false;
+  /* ---- Case studies: the arrows move one card at a time and the count follows ---- */
+  var cards = all('.case'), turns = all('.turn button'), count = $('.turn b'), at = 0;
+  function gap(card) {   // how far a card is from the starting edge, positive = still ahead
+    var a = card.getBoundingClientRect(), b = rail.getBoundingClientRect(), edge = parseFloat(getComputedStyle(rail).scrollPaddingLeft) || 0;
+    return rtl ? b.right - edge - a.right : a.left - b.left - edge;
   }
+  function place() {
+    var room = rail.scrollWidth - rail.clientWidth, x = Math.abs(rail.scrollLeft), best = 1e9;
+    cards.forEach(function (c, i) { var d = Math.abs(gap(c)); if (d < best) { best = d; at = i; } });
+    if (x > room - 4) at = cards.length - 1;
+    count.textContent = at + 1;
+    turns[0].disabled = x < 4; turns[1].disabled = x > room - 4;
+  }
+  turns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var to = cards[Math.max(0, Math.min(cards.length - 1, at + Number(b.dataset.turn)))];
+      rail.scrollBy({ left: (rtl ? -1 : 1) * gap(to), behavior: calm.matches ? 'auto' : 'smooth' });
+    });
+  });
+  var placing = false;
+  rail.addEventListener('scroll', function () { if (!placing) { placing = true; requestAnimationFrame(function () { placing = false; place(); }); } }, { passive: true });
+
   var queued = false;
   function queue() { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; onScroll(); }); } }
 
@@ -135,7 +141,7 @@
   var enter = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); enter.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -12% 0px' });
-  all('.tally dl div,.ledger li').forEach(function (el) { enter.observe(el); });
+  all('.tally dl div').forEach(function (el) { enter.observe(el); });
 
   /* ---- The logo at the foot: two squares swap places twice and part, then every letter
      starts as one square and stretches, stroke after stroke, until the name is written ---- */
@@ -220,8 +226,8 @@
   /* ---- Start ---- */
   function setup() {
     root.classList.toggle('motion', !calm.matches && innerHeight >= 480);
-    if (motion()) rail.style.setProperty('--rail', innerHeight + rowRoom() + 'px'); else row.style.transform = '';
-    if (!motion()) { if (sign) drawSign(DONE); cols.forEach(function (c) { c.style.transform = ''; }); path.style.removeProperty('--p'); all('li', marks).forEach(function (li) { li.style.removeProperty('--on'); }); }
+    if (!motion()) { if (sign) drawSign(DONE); wall.style.removeProperty('--wy'); }
+    place();
     drawHero(performance.now()); onScroll();
   }
   function tick(now) {
@@ -252,7 +258,7 @@
       if (!busy) { busy = true; last = performance.now() - 16; requestAnimationFrame(trail); }
     }, { passive: true });
     document.addEventListener('pointerover', function (e) {
-      ring.classList.toggle('over', !!(e.target.closest && e.target.closest('a,button,.col li,.case')));
+      ring.classList.toggle('over', !!(e.target.closest && e.target.closest('a,button')));
     });
     root.addEventListener('mouseleave', function () { show(false); });
   })();
