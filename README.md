@@ -47,7 +47,7 @@ All paths are relative, so the site works at a GitHub Pages project address and 
 - **Logos:** two columns move in opposite directions as the visitor scrolls.
 - **Selected work:** the section holds still while scrolling moves the project cards sideways.
 - **Numbers:** the dotted lines draw as each row comes into view.
-- **Name:** the name at the foot of the page is drawn by small squares in about a second.
+- **Name:** the name at the foot of the page is written by squares: two squares swap and part, then each letter starts as one square and stretches into its strokes. `LETTERS` in `main.js` holds the order.
 
 Visitors who turn off motion on their device, whose screen is too short, or who have no JavaScript get a complete static version.
 

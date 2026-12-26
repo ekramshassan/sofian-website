@@ -137,22 +137,31 @@
   }, { rootMargin: '0px 0px -12% 0px' });
   all('.tally dl div,.ledger li').forEach(function (el) { enter.observe(el); });
 
-  /* ---- The logo at the foot: two squares flip, scatter, then draw the name ---- */
+  /* ---- The logo at the foot: two squares swap places twice and part, then every letter
+     starts as one square and stretches, stroke after stroke, until the name is written ---- */
   var sign = document.querySelector('.sign'), signOn = false, signFrom = 0;
-  // Each stroke: x, y, width, height, the side it grows from, start and length in seconds.
-  // They are cut by the logo's own outline, so the finished name is always the exact logo.
-  var STROKES = [
-    [1254, 280, 66, 181, 't', 0, .28], [423, 392, 897, 69, 'r', .18, .95], [1138, 280, 65, 181, 'b', .36, .26], [1024, 280, 66, 181, 'b', .48, .26],
-    [852, 280, 71, 181, 'b', .62, .24], [739, 280, 184, 70, 'r', .8, .22], [739, 280, 71, 181, 't', .94, .22], [586, 280, 65, 181, 'b', .96, .26], [423, 171, 61, 290, 'b', 1.08, .34],
-    [311, 280, 70, 288, 't', .1, .34], [181, 501, 200, 67, 'r', .4, .28], [181, 280, 71, 288, 'b', .62, .36],
-    [1241, 609, 72, 179, 'b', .05, .26], [1125, 609, 188, 70, 'r', .27, .22], [1125, 609, 73, 179, 't', .44, .24], [703, 721, 610, 67, 'r', .5, .7], [970, 608, 65, 180, 'b', .84, .26], [808, 609, 70, 179, 'b', .96, .26], [703, 609, 175, 68, 'r', 1.16, .22],
-    [589, 608, 66, 180, 't', .15, .28], [422, 720, 233, 68, 'r', .38, .28], [422, 501, 66, 287, 'b', .6, .32], [422, 720, 66, 164, 't', .62, .24], [191, 822, 297, 62, 'r', .8, .3], [191, 614, 70, 270, 'b', 1.04, .34]
+  // One entry per letter, right to left: when it starts, how its square arrives, then its strokes in writing order.
+  // A stroke is x, y, width, height and the side it grows from. The first one begins as a square; each next one
+  // comes out of the end of the one before. The logo's own outline trims them, so the finished name is the exact logo.
+  var LETTERS = [
+    [.00, 'fly', [1254, 280, 66, 181, 't'], [1024, 392, 296, 69, 'r'], [1138, 280, 65, 181, 'b'], [1024, 280, 66, 181, 'b']], // seen
+    [.05, 'pop', [852, 280, 71, 181, 't'], [739, 392, 300, 69, 'r', 1], [739, 280, 71, 181, 'b'], [739, 280, 184, 70, 'l']],    // fa
+    [.16, 'slide', [586, 280, 65, 181, 't'], [586, 392, 160, 69, 'l']],                                                        // ya
+    [.05, 'blink', [423, 171, 61, 290, 't'], [423, 392, 170, 69, 'l']],                                                        // alef
+    [.06, 'pop', [311, 280, 70, 288, 't'], [181, 501, 200, 67, 'r'], [181, 280, 71, 288, 'b']],                                // noon
+    [.03, 'blink', [1241, 609, 72, 179, 't'], [1030, 721, 283, 67, 'r'], [1125, 609, 73, 179, 'b'], [1125, 609, 188, 70, 'l']], // qaf
+    [.14, 'pop', [970, 608, 65, 180, 't'], [870, 721, 165, 67, 'r']],                                                          // noon
+    [.04, 'slide', [703, 721, 175, 67, 'l'], [808, 609, 70, 179, 'b'], [703, 609, 175, 68, 'r']],                              // dal
+    [.12, 'pop', [589, 608, 66, 180, 't'], [480, 720, 175, 68, 'r']],                                                          // ya
+    [.01, 'blink', [422, 501, 66, 383, 't'], [191, 822, 297, 62, 'r'], [191, 614, 70, 270, 'b']]                               // lam
   ];
-  var SEEDS = [[1254, 280], [313, 280], [1247, 722], [589, 608]];
-  var DOTS = [[805, 194, 53], [553, 497, 53], [639, 497, 53], [974, 508, 54], [1170, 508, 54], [1252, 508, 54], [533, 824, 53], [611, 824, 53]];
-  var SPLIT = .5, DRAW = .9, DONE = 2.2, PACE = 2; // PACE 2 plays the 2.2 second score in 1.1 seconds
-  function ease(t) { t = Math.max(0, Math.min(1, t)); return t * t * t * (t * (t * 6 - 15) + 10); }
-  function glide(t) { return .5 - Math.cos(Math.PI * Math.max(0, Math.min(1, t))) / 2; }
+  // The dots slide out of the letter they belong to: x, y, size, and how far away they start
+  var DOTS = [[553, 497, 53, -96], [639, 497, 53, -96], [974, 508, 54, 106], [1170, 508, 54, 106], [1252, 508, 54, 106], [533, 824, 53, -96], [611, 824, 53, -96], [805, 194, 53, 90]];
+  // Seconds: first swap ends, second swap ends, the squares have parted, length of a stroke, everything written
+  var SWAP1 = .24, SWAP2 = .4, PART = .54, STROKE = .22, DONE = 1.28;
+  function unit(t) { return Math.max(0, Math.min(1, t)); }
+  function snap(t) { t = unit(t); return t < .5 ? Math.pow(2, 14 * t - 7) / 2 - .0039 * (1 - 2 * t) : 1 - Math.pow(2, 7 - 14 * t) / 2 + .0039 * (2 * t - 1); }
+  function reach(t) { return 1 - Math.pow(1 - Math.pow(unit(t), 1.5), 4); }
   function mixn(a, b, k) { return a + (b - a) * k; }
   if (sign) {
     var NS = 'http://www.w3.org/2000/svg', whole = sign.querySelector('.whole');
@@ -160,36 +169,44 @@
     var box = function (n, x, y, w, h) { n.setAttribute('x', x); n.setAttribute('y', y); n.setAttribute('width', Math.max(0, w)); n.setAttribute('height', Math.max(0, h)); };
     var clip = make('clipPath', sign), cut = make('path', clip); clip.id = 'name-cut';
     cut.setAttribute('d', whole.firstChild.getAttribute('d')); cut.setAttribute('clip-rule', 'evenodd');
-    var parts = make('g', sign), drawn = make('g', parts); drawn.setAttribute('clip-path', 'url(#name-cut)');
-    var bars = STROKES.map(function () { return make('rect', drawn, '#f5f1ea'); });
-    var dots = DOTS.map(function () { return make('rect', parts, '#f5f1ea'); });
-    var seeds = SEEDS.map(function () { return make('rect', parts, '#f5f1ea'); });
-    var spark = make('rect', parts, '#6095f5');
+    var parts = make('g', sign), drawn = make('g', parts);
+    var strokes = LETTERS.map(function (l) { return l.slice(2).map(function () { return make('rect', drawn, '#f5f1ea'); }); });
+    var dots = DOTS.map(function () { return make('rect', drawn, '#f5f1ea'); });
+    var flyer = make('rect', parts, '#f5f1ea'), spark = make('rect', parts, '#6095f5');
     var drawSign = function (t) {
       var end = t >= DONE;
       whole.style.display = end ? '' : 'none'; parts.style.display = end ? 'none' : '';
       if (end) return;
-      // the pair: one flowing flip while it shrinks, already leaving as it ends
-      var f = ease((t - .05) / .7), s = mixn(190, 66, f), side = 1 - 2 * f, go = ease((t - SPLIT) / (DRAW - SPLIT + .1));
-      var ax = 750 - s / 2 + side * s / 2, bx = 750 - s / 2 - side * s / 2;
-      box(spark, mixn(bx, 249, go), mixn(528 - s, 194, go), mixn(s, 53, go), mixn(s, 53, go));
-      seeds.forEach(function (n, i) {
-        var k = ease((t - SPLIT - i * .02) / (DRAW - SPLIT - .02));
-        n.style.display = t < DRAW + .24 ? '' : 'none';
-        box(n, mixn(ax, SEEDS[i][0], k), mixn(528, SEEDS[i][1], k), s, s);
-      });
-      STROKES.forEach(function (q, i) {
-        var up = q[4] === 't' || q[4] === 'b', k = glide((t - DRAW - q[5] * .68) / (q[6] * .74)), w = up ? q[2] : q[2] * k, h = up ? q[3] * k : q[3];
-        box(bars[i], q[4] === 'r' ? q[0] + q[2] - w : q[0], q[4] === 'b' ? q[1] + q[3] - h : q[1], w, h);
+      // the pair, always touching at one corner: across, then up and down, then apart
+      var a = snap(t / SWAP1), b = snap((t - SWAP1 + .03) / (SWAP2 - SWAP1)), c = reach((t - SWAP2) / (PART - SWAP2 + .06));
+      var s = mixn(210, 112, snap(t / SWAP1 - .06)), x = 750, y = 528;
+      box(spark, mixn(mixn(x, x - s, a), 249, c), mixn(mixn(y - s, y, b), 194, c), mixn(s, 53, c), mixn(s, 53, c));
+      box(flyer, mixn(mixn(x - s, x, a), 1254, c), mixn(mixn(y, y - s, b), 280, c), mixn(s, 66, c), mixn(s, 66, c));
+      flyer.style.display = t < PART + .06 ? '' : 'none';
+      LETTERS.forEach(function (l, i) {
+        var from = l[1] === 'fly' ? PART + .06 : SWAP2 + .07 + l[0], u = t - from;
+        for (var n = 2; n < l.length; n++) {
+          var q = l[n], r = strokes[i][n - 2], first = n === 2, k = reach((u - (first ? .07 : .07 + (n - 2) * STROKE * .58)) / STROKE);
+          var up = q[4] === 't' || q[4] === 'b', least = first ? Math.min(q[2], q[3]) : 0, w = q[2], h = q[3], show = 1, dx = 0;
+          if (up) h = mixn(least, h, k); else w = mixn(least, w, k);
+          if (first) {
+            show = u < 0 ? 0 : 1;
+            if (l[1] === 'blink') show = u < 0 ? 0 : u < .03 ? 1 : u < .06 ? .25 : 1;
+            if (l[1] === 'slide' && u < .09) { var e = 1 - reach(u / .09); dx = 150 * e; if (!up || h < w * 1.2) w += 130 * e; }
+          }
+          if (dx) r.removeAttribute('clip-path'); else r.setAttribute('clip-path', 'url(#name-cut)');
+          r.style.opacity = show && (w && h ? show : 0);
+          box(r, dx + (q[4] === 'r' ? q[0] + q[2] - w : q[0]), q[4] === 'b' ? q[1] + q[3] - h : q[1], w, h);
+        }
       });
       DOTS.forEach(function (q, i) {
-        var k = ease((t - DRAW - .62 - i * .04) / .38), d = q[2] * k;
-        box(dots[i], q[0] + (q[2] - d) / 2, q[1] + (q[2] - d) / 2, d, d);
+        var k = reach((t - DONE + .27 - i * .01) / .19);
+        dots[i].style.opacity = k ? 1 : 0; box(dots[i], q[0], q[1] + q[3] * (1 - k), q[2], q[2]);
       });
     };
     var runSign = function (now) {
       if (!signOn || !motion()) return;
-      var t = (now - signFrom) / 1000 * PACE; drawSign(t);
+      var t = (now - signFrom) / 1000; drawSign(t);
       if (t < DONE) requestAnimationFrame(runSign);
     };
     new IntersectionObserver(function (es) {
