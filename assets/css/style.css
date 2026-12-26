@@ -216,10 +216,7 @@ html[lang=en] .contact h2{line-height:.98;letter-spacing:-.05em}
 .ways dt{font:700 1.2rem var(--display)}
 .ways dd{color:var(--mute)}
 .ways a{color:var(--paper);border-bottom:2px solid var(--azure)}
-.sign{display:block;margin-top:clamp(1rem,3vw,3rem);-webkit-mask:linear-gradient(#000 88%,transparent);mask:linear-gradient(#000 88%,transparent)}
-.sign img{width:100%}
-.motion .sign img{filter:brightness(.12);transition:filter 1.6s .3s var(--ease)}
-.motion .sign.in img{filter:none}
+.sign{display:block;width:min(100% - 2*var(--gutter),108svh);margin:clamp(3rem,8vw,7rem) auto clamp(3rem,6vw,5rem);overflow:visible}
 .foot{display:flex;justify-content:space-between;gap:1rem;color:var(--mute);padding-block:1.5rem}
 .foot a:hover{color:var(--paper);text-decoration:underline var(--azure) 2px;text-underline-offset:.35em}
 
