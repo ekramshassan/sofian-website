@@ -77,11 +77,14 @@ html[lang=ar] h1{line-height:1.62;white-space:nowrap}
 .facts dd{color:var(--mute);font-size:.98rem}
 .hero-copy{z-index:1;position:relative}
 /* the chair stands off-centre, close to the headline; the file already holds its floor and contact shadow */
-.portrait{position:absolute;margin:0;bottom:0;left:70%;translate:-53% 0;height:min(calc(100svh - var(--header) + .25rem),64vw);aspect-ratio:1322/1372}
-[dir=rtl] .portrait{left:30%;translate:-47% 0}
+.portrait{position:absolute;margin:0;bottom:0;left:73%;translate:-42.2% 0;height:min(calc(100svh - var(--header) + .25rem),64vw);aspect-ratio:1872/1386}
+[dir=rtl] .portrait{left:27.5%;translate:-57.8% 0}
 /* on the Arabic page these two portraits turn to face the text */
 [dir=rtl] .portrait img,[dir=rtl] .who img{transform:scaleX(-1)}
 .portrait img{display:block;width:100%;height:100%}
+
+/* narrow desktops: the three facts stack so they stay clear of the papers */
+@media (min-width:861px) and (max-width:1320px){.facts{display:grid;grid-template-columns:auto;gap:.9rem}.portrait{left:77%}[dir=rtl] .portrait{left:23%}}
 
 /* ---------- Pointer: blue dot and trailing ring (main.js) ---------- */
 .dot,.ring{position:fixed;left:0;top:0;z-index:120;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .25s,scale .35s var(--ease),background .3s}
@@ -269,8 +272,8 @@ html[lang=en] .contact h2{line-height:.98;letter-spacing:-.05em}
   :root{--header:4.75rem}
   .mark{height:3rem}
   .hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;padding-top:var(--header)}
-  .portrait,[dir=rtl] .portrait{position:relative;left:auto;translate:-3% 0;grid-area:1/1;align-self:end;justify-self:center;height:min(58svh,120vw);margin-bottom:-1.5rem}
-  [dir=rtl] .portrait{translate:3% 0;height:min(54svh,120vw)}
+  .portrait,[dir=rtl] .portrait{position:relative;left:auto;translate:7.8% 0;grid-area:1/1;align-self:end;justify-self:center;height:min(56svh,116vw);margin-bottom:1.1rem}
+  [dir=rtl] .portrait{translate:-7.8% 0;height:min(51svh,116vw)}
   .hero-copy{grid-area:2/1;padding-block:0 2.25rem;position:relative}
   .role{margin-bottom:.6rem}
   h1{font-size:clamp(2.1rem,9.6vw,3.6rem)}

@@ -56,7 +56,7 @@
     draw(hero, {
       x: small ? 0.5 : (rtl ? 0.31 : 0.69), y: small ? 0.32 : 0.52,
       hole: small ? w * 0.34 : h * 0.3, reach: small ? w * 1.5 : w * 0.8, sq: 0.62,
-      turn: (rtl ? 1 : -1) * (0.16 + Math.sin(q * 0.12) * 0.03), twist: 0, dx: 0, dy: 0, ink: 0.26
+      turn: (rtl ? 1 : -1) * (0.16 + Math.sin(q * 0.12) * 0.03), twist: 0, dx: 0, dy: 0, ink: 0.18
     }, calm.matches ? 1 : clamp((now - born) / 1700));
   }
 
@@ -248,7 +248,7 @@
     addEventListener('pointermove', function (e) {
       if (e.pointerType !== 'mouse') { if (on) show(false); return; }
       x = e.clientX; y = e.clientY; at(dot, x, y);
-      if (!on) { rx = x; ry = y; show(true); }
+      if (!on) { if (!x && !y) return; rx = x; ry = y; show(true); }   // some browsers report 0,0 before the mouse has moved
       if (!busy) { busy = true; last = performance.now() - 16; requestAnimationFrame(trail); }
     }, { passive: true });
     document.addEventListener('pointerover', function (e) {
