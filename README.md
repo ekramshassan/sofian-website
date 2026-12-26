@@ -34,18 +34,19 @@ Text lives directly in the two HTML files. Change both when a fact changes.
 - **Portraits:** `sofian-hero`, `sofian-chess`, `sofian-suit` and `sofian-seat` in `assets/img/`. To replace one, export a cut-out WebP with a transparent background under the same name and update `width` and `height` in both pages.
 - **Contact details:** search for `CONTACT`. WhatsApp, email and LinkedIn are live links, and the city is plain text. Change the link, its label and its text together, in both pages.
 - **Numbers (all 0 for now):** search for `NUMBERS` for the numbers section, and for `NUMBER` for the large result on each project card. Change the 0 and the caption beside it, in both pages. Letters and signs work too, such as `+20` or `250K`.
-- **Projects:** each one is an `<article class="case">`. To add a screenshot, put a WebP about 1200 pixels wide in `assets/img/work/` and change the file name under the `SCREENSHOT` comment.
-- **Logos:** each one is an `<li>` in one of the two `.col` lists. Use a transparent WebP in white and grey.
-- **Brand names:** the running names are the two `.lane` lists.
+- **Case studies:** each one is an `<article class="case">` with objective, strategy, role and execution, and result. Strategy is left out where the source gives none. To add a screenshot, put a WebP about 1200 pixels wide in `assets/img/work/` and change the file name under the `SCREENSHOT` comment.
+- **Logos:** each one is an `<li>` in the `.wall` list, once. `--w` sets its width in the tile so all logos look equally strong. Use a transparent WebP in white and grey.
+- **Brand names:** the running `.lane` line holds only the brands that have no logo file yet. When a logo arrives, add it to `.wall` and remove the name here.
+- **CV:** save the file as `assets/sofian-kandil-cv.pdf` and follow the `CV` comment in the contact section of both pages.
 
 All paths are relative, so the site works at a GitHub Pages project address and on a custom domain.
 
 ## Motion
 
-- **Rings:** one family of thin concentric rounded rectangles, drawn on canvas in `main.js`. They sit in the hero and faintly behind the logos. `ink` sets how strong they are in each place.
-- **How I work:** the photo stays still while the five steps change and a ring of words turns with the scroll.
-- **Logos:** two columns move in opposite directions as the visitor scrolls.
-- **Selected work:** the section holds still while scrolling moves the project cards sideways.
+- **Rings:** one family of thin concentric rounded rectangles behind the first screen, drawn on canvas in `main.js`. `ink` sets how strong they are.
+- **How I work:** the photo stays still while the five steps change and a ring of words turns with the scroll. The five labels show progress and jump to a step. `.motion .method{height}` sets how long the section holds.
+- **Logos:** neighbouring columns drift slightly against each other as the page scrolls.
+- **Case studies:** the row scrolls sideways by touch, trackpad, keyboard or the two arrows. The page never locks.
 - **Numbers:** the dotted lines draw as each row comes into view.
 - **Name:** the name at the foot of the page is written by squares: two squares swap and part, then each letter starts as one square and stretches into its strokes. `LETTERS` in `main.js` holds the order.
 
@@ -55,6 +56,7 @@ Visitors who turn off motion on their device, whose screen is too short, or who 
 
 - [x] Portraits added
 - [x] Contact details added
+- [ ] CV file added
 - [ ] Better source files for the Hedef and VIP Football Club logos, if available
 - [ ] Name behind `calligraphy.webp` confirmed and added to its `alt` text
 - [ ] Spelling settled: Chef Ahmed Abdo or Abdou, Khotwa or Khutwa
