@@ -19,7 +19,7 @@ Bilingual one-page portfolio for Sofian Kandil, Marketing Manager. Plain HTML, C
 | `assets/img/sofian-now.webp`, `sofian-now-640.webp` | The front-facing portrait on the current role in Career Path, graded to a cool navy. Colour and light only, the face is as photographed. The grid, the squares, the dark fade and the words are CSS and HTML, not part of the picture |
 | `assets/campaigns/` | One real frame per campaign for Selected Campaigns, 4:5, in full size and 480 pixels wide. Taken from the public campaign films, cropped and lightly sharpened, nothing added or redrawn |
 | `assets/events/` | Real photos from Sofian's own LinkedIn posts for Events & Professional Engagements, in full size, 960 and 480 pixels wide. Cropped, one light tone step for the whole frame, and phone-mirrored selfies turned back so badges read correctly. Faces are never edited |
-| `assets/work/` | Client content samples (Edmonton Soccer Academy, Bosla Production, HEDEF), cut along the panels of the supplied captures. Nothing redrawn, recoloured or enlarged. A page admin's name, a chat button and video stills of children are left out |
+| `assets/work/` | Client content samples (Edmonton Soccer Academy, Bosla Production, HEDEF, SMART-IT, Prink House, Chef Ahmed Abdou), cut from the supplied captures and from the brands' public Facebook posts. Nothing redrawn, recoloured or enlarged. A page admin's name, a chat button and video stills of children are left out |
 | `assets/img/logo.svg`, `favicon.svg` | Sofian's wordmark, traced from the supplied image, and its last letter as the tab icon. The header holds the same wordmark inline |
 | `assets/img/share.jpg` | Preview image shown when the link is shared. Its address in both pages is absolute: change it with the domain |
 
