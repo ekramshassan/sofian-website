@@ -357,22 +357,16 @@ html[lang=en] .now h3{line-height:1;letter-spacing:-.04em}
 /* the portrait starts level with the first row and stays beside the list while it scrolls */
 .seat{grid-area:1/2;display:block;width:auto;max-width:100%;height:auto;max-height:calc(100svh - var(--header) - 2rem);justify-self:center;align-self:start;position:sticky;top:calc(var(--header) + 1rem)}
 .ledger{grid-area:1/1;border-top:1px solid var(--rule);counter-reset:row}
-.ledger li{position:relative;counter-increment:row;display:grid;grid-template-columns:clamp(2.4rem,4vw,3.75rem) minmax(0,1fr);align-items:baseline;align-content:start;row-gap:.3rem;padding-block:clamp(1.2rem,1.75vw,1.7rem);transition:padding .4s var(--ease)}
-.ledger li::before{content:counter(row,decimal-leading-zero);color:var(--steel);font-weight:600;font-variant-numeric:tabular-nums}
+.ledger li{position:relative;counter-increment:row;display:grid;grid-template-columns:clamp(2.4rem,4vw,3.75rem) minmax(0,1fr);align-items:baseline;align-content:start;row-gap:.3rem;padding-block:clamp(1.2rem,1.75vw,1.7rem)}
+.ledger li::before{content:counter(row,decimal-leading-zero);color:var(--steel);font-weight:600;font-variant-numeric:tabular-nums;transition:color .25s}
 .ledger li::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--rule)}
 .ledger h3{font-size:clamp(1.5rem,2.45vw,2.4rem);line-height:1.3;font-weight:700}
 .ledger p{grid-column:2;color:var(--mute);font-size:1.1rem;line-height:1.6;max-width:66ch;text-wrap:pretty}
 /* Arabic letters stand larger at the same size, and their dots need clear air above the description */
 [dir=rtl] .ledger li{row-gap:.55rem}
 [dir=rtl] .ledger h3{font-size:clamp(1.5rem,2.15vw,2.2rem);line-height:1.4}
-/* each separator draws as its row comes into view, like the lines over the figures */
-.motion .ledger li::after{clip-path:inset(0 100% 0 0);transition:clip-path 1.2s .1s var(--ease)}
-[dir=rtl].motion .ledger li::after{clip-path:inset(0 0 0 100%)}
-.motion .ledger li.in::after,[dir=rtl].motion .ledger li.in::after{clip-path:inset(0)}
-@media (hover:hover) and (min-width:861px){
-  .ledger li:hover{padding-inline-start:1.5rem;background:linear-gradient(var(--azure),var(--azure)) no-repeat 0 50%/4px 60%}
-  [dir=rtl] .ledger li:hover{background-position:100% 50%}
-}
+/* the separators are always there and the rows never move: under the mouse only the number lights up */
+@media (hover:hover){.ledger li:hover::before{color:var(--azure)}}
 
 /* ---------- Events: an uneven journal spread. The first event leads on the wide side, the second stands tall beside it,
    the third lies under the first. The pattern repeats every three, so a new event only needs a new <li> ---------- */
@@ -410,9 +404,9 @@ html[lang=en] .event h3{letter-spacing:-.025em}
 .event:nth-child(3n) .event-text{grid-column:2;grid-row:1;align-self:center}
 .event.paper .shot:first-child{aspect-ratio:720/470}   /* a document is always shown whole */
 @media (hover:hover){.shot:hover::after{border-color:var(--azure)}.shot:hover img{scale:1.04}}
-/* the photos wait with the lights down and light up one at a time: under the mouse, under the keyboard, or, on touch
+/* the photos wait slightly dimmed and light up one at a time: under the mouse, under the keyboard, or, on touch
    screens, as they pass the middle of the screen (main.js adds .lit). --dark is how far down the lights are */
-.events{--dark:brightness(.3) saturate(.45)}
+.events{--dark:brightness(.86) saturate(.93)}
 @media (hover:hover){.shot:not(:hover,:focus-visible) img{filter:var(--dark)}}
 @media (hover:none){.js .shot:not(.lit,:focus-visible) img{filter:var(--dark)}}
 
