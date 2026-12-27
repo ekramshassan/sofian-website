@@ -14,7 +14,7 @@ Bilingual one-page portfolio for Sofian Kandil, Marketing Manager. Plain HTML, C
 | `assets/js/main.js` | Menu and scroll motion. The page is complete without it |
 | `assets/fonts/` | Alexandria and IBM Plex Sans Arabic, with their open licences |
 | `assets/img/work/` | One rendered still life per project (illustrations, not client campaign material) |
-| `assets/img/logos/` | Client logos cut out from the supplied JPEGs in one white and grey treatment |
+| `assets/img/logos/` | Client logos cut out from the supplied JPEGs and the client's portfolio in one white and grey treatment |
 | `assets/img/sofian-hero.webp`, `sofian-chess.webp`, `sofian-seat.webp`, `sofian-suit.webp` | Sofian cut out from the supplied photos: first screen, From Objective to Impact, What I Bring, and the contact section, where the suit photo stands on a royal panel (`.greet`) and is mirrored on the English page so he faces the words. Tone matched, with floor and contact shadows inside the file; in the first screen the papers run on to the outer edge of the screen, built from the photo's own papers; the sweater photo carries its own quiet floor light; the chess photo runs edge to edge behind From Objective to Impact with a dark blue grade, and turns with the other portraits on the Arabic page. Features are never changed; edits are light and colour only |
 | `assets/img/sofian-now.webp`, `sofian-now-640.webp` | The front-facing portrait on the current role in Career Path, graded to a cool navy. Colour and light only, the face is as photographed. The grid, the squares, the dark fade and the words are CSS and HTML, not part of the picture |
 | `assets/campaigns/` | One real frame per campaign for Selected Campaigns, 4:5, in full size and 480 pixels wide. Taken from the public campaign films, cropped and lightly sharpened, nothing added or redrawn |
@@ -84,7 +84,7 @@ Visitors who turn off motion on their device, whose screen is too short, or who 
 - [ ] Event photos approved, including the people who appear beside Sofian, and a clean scan of the training certificate in place of the screen photo
 - [ ] Client permission to show the content samples in `assets/work/`
 - [ ] CV file added
-- [ ] Better source files for the Hedef and VIP Football Club logos, if available
+- [ ] Better source files for the Hedef, VIP Football Club, UNIVAL, El-Matba3a, Yosr Fashion and Divisions Lab logos, if available
 - [ ] Name behind `calligraphy.webp` confirmed and added to its `alt` text
 - [ ] Spelling settled: Chef Ahmed Abdo or Abdou, Khotwa or Khutwa
 - [x] Arabic spelling of the client's name settled by the logo
