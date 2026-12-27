@@ -526,7 +526,7 @@ html[lang=en] .event h3{letter-spacing:-.025em}
 }
 .event.broad .shot:first-child img{object-position:50% 20%}
 /* ---------- The Strategic Mindset: words on one side, one tall photo running to the edge of the screen, two smaller ones
-   stepping in front of it. Under them a strip of board: the knight stands over each capability in turn ---------- */
+   stepping in front of it. Under them a rendered board: a carved knight steps along four blue squares, one over each capability ---------- */
 .mind{padding-block:clamp(1rem,2vw,2rem) var(--space);scroll-margin-top:calc(var(--header) + 1.5rem);overflow-x:clip}
 .mind-top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(1rem,1.7vw,1.75rem);row-gap:clamp(2.5rem,4vw,4rem)}
 .mind-copy{grid-column:1/8;grid-row:1;padding-top:clamp(1rem,4vw,4rem)}
@@ -551,21 +551,20 @@ html[lang=en] .mind .tag{letter-spacing:.14em;font-size:.95rem}
 .mind .shot img{transition:scale 1.1s var(--ease),filter .6s}
 .mind .shot:focus-visible::before,.mind .shot.lit::before{opacity:0}
 @media (hover:hover){.mind .shot:hover::before{opacity:0}}
-.moves{margin-top:clamp(3rem,6vw,6rem)}
-.squares{position:relative;aspect-ratio:8/2;background:repeating-conic-gradient(rgb(96 149 245/.075) 0 25%,#0000 0 50%) 0 0/25% 100%}
-.squares>svg:first-child{position:absolute;inset:0;width:100%;height:100%}
-[dir=rtl] .squares{transform:scaleX(-1)}
-.cell{fill:var(--deep);transition:opacity .7s}
-.way{fill:none;stroke:var(--azure);stroke-width:2px;stroke-dasharray:2 7;stroke-linecap:round;vector-effect:non-scaling-stroke;transition:opacity 1s .25s}
-/* first the two squares across, then the one up or down */
-.knight{position:absolute;width:6.25%;height:auto;left:calc((var(--c,6) + .5)*12.5%);top:calc((var(--r,0) + .5)*50%);translate:-50% -50%;fill:var(--paper);transition:left .8s cubic-bezier(.6,0,.2,1),top .45s cubic-bezier(.6,0,.2,1) .8s}
-.moves ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(1.25rem,2vw,2rem)}
+.moves{margin-top:clamp(1.5rem,3vw,3rem)}
+/* one rendered scene, wider than the text: its first lit square starts where the text starts, and each further one stands
+   over its own column. The edges melt into the page */
+.board{position:relative;width:133.7%;margin-inline-start:-22.38%;aspect-ratio:1800/630;-webkit-mask:linear-gradient(#0000,#000 22%,#000 74%,#0000),linear-gradient(90deg,#0000 2%,#000 14%,#000 88%,#0000 99%);-webkit-mask-composite:source-in;mask:linear-gradient(#0000,#000 22%,#000 74%,#0000),linear-gradient(90deg,#0000 2%,#000 14%,#000 88%,#0000 99%);mask-composite:intersect}
+[dir=rtl] .board{transform:scaleX(-1)}
+.board img,.board canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.board img{object-position:80% 50%}
+.board.run img{visibility:hidden}
+.moves ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;margin-top:clamp(-3.5rem,-3vw,-1rem)}
 .moves li{padding-inline-end:1.25rem}
+.moves h3 span{display:block;white-space:nowrap}
 .moves h3{font-size:clamp(1.25rem,2vw,2rem);line-height:1.2;transition:opacity .6s}
 [dir=rtl] .moves h3{line-height:1.5}
-.motion .moves li:not(.on) h3{opacity:.5}
-.motion .cell:not(.on){opacity:0}
-.motion .way:not(.on){opacity:0}
+.motion .moves li:not(.on) h3{opacity:.4}
 .motion .mind .rise{transition:opacity .9s var(--ease),translate .9s var(--ease);transition-delay:var(--wait,0s)}
 .motion .mind .rise:not(.in){opacity:0;translate:0 2.25rem}
 .motion .mind .shot.rise{transition-duration:1.2s}
@@ -577,7 +576,10 @@ html[lang=en] .mind .tag{letter-spacing:.14em;font-size:.95rem}
   .mind .tall{grid-column:1/4;grid-row:3;margin-top:-42%;translate:0 0}
   .mind .credit{grid-row:5;margin:-.75rem 0 0}
 }
-@media (max-width:600px){.moves ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem 1rem}.knight{width:7.5%}}
+@media (max-width:600px){.moves ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem 1rem;margin-top:-.75rem}
+  /* the picture keeps its size and follows the knight instead of shrinking */
+  .board{width:auto;margin-inline:calc(-1*var(--gutter));aspect-ratio:1/.86}
+}
 
 /* the photo viewer: the photos stand in one row that snaps, so a swipe, the arrows and the keys all move the same thing */
 .viewer{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--paper);overflow:clip;opacity:0;transition:opacity .28s,display .28s allow-discrete,overlay .28s allow-discrete}

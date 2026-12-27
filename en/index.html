@@ -17,9 +17,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/alexandria-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/style.css?v=2c45fbb715">
+<link rel="stylesheet" href="../assets/css/style.css?v=2532ab2fe0">
 <script>document.documentElement.classList.add('js')</script>
-<script src="../assets/js/main.js?v=fb2a95c494" defer></script>
+<script src="../assets/js/main.js?v=c6f8c99435" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -410,17 +410,18 @@
         <p class="credit">Photos from Sofian’s own LinkedIn posts: the FIDE Preparation of Teachers course, May 2025, and a chess workshop he gave to university students.</p>
       </div>
     </div>
-    <!-- the knight goes two squares across and one up or down, as on a real board, and stands over each capability in turn -->
+    <!-- a carved knight crosses the board along the four blue squares, each a real knight's move from the last, and stands over each capability in turn. The picture is the last
+         frame, for no JavaScript and reduced motion; main.js plays the frames in assets/chess/move/ on the canvas -->
     <div class="moves">
-      <div class="squares" aria-hidden="true">
-        <svg viewBox="0 0 8 2" focusable="false"><path class="cell" d="M0 1h1v1H0z"/><path class="cell" d="M2 0h1v1H2z"/><path class="cell" d="M4 1h1v1H4z"/><path class="cell" d="M6 0h1v1H6z"/><path class="way" d="M.5 1.5h2v-1"/><path class="way" d="M2.5.5h2v1"/><path class="way" d="M4.5 1.5h2v-1"/></svg>
-        <svg class="knight" viewBox="0 0 12 14" focusable="false"><path d="M1.6 14v-1.6h8.8V14zM2.6 11.5V6.4L4.2 3.3L5.1 2.8L5.5.5L7 2.5L8.7 3.4L11.2 7.3L10.3 9L8.7 9.1L7.5 8.1L6.5 8.4L9.4 11.5zM6.8 4.4V5.4H7.8V4.4z" fill-rule="evenodd"/></svg>
+      <div class="board" aria-hidden="true" data-frames="../assets/chess/move/">
+        <img src="../assets/chess/move/98.webp" width="1800" height="630" alt="" loading="lazy" decoding="async">
+        <canvas></canvas>
       </div>
       <ul>
-        <li><h3>Strategic Foresight</h3></li>
-        <li><h3>Calculated Decision-Making</h3></li>
-        <li><h3>Competitive Thinking</h3></li>
-        <li><h3>Coaching &amp; Leadership</h3></li>
+        <li><h3><span>Strategic</span> <span>Foresight</span></h3></li>
+        <li><h3><span>Calculated</span> <span>Decision-Making</span></h3></li>
+        <li><h3><span>Competitive</span> <span>Thinking</span></h3></li>
+        <li><h3><span>Coaching</span> <span>&amp; Leadership</span></h3></li>
       </ul>
     </div>
   </div>

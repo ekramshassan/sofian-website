@@ -120,18 +120,43 @@
 
   var said = $('.said ul'), quotes = all('li', said);
 
-  /* ---- The Strategic Mindset: as the strip of board passes up the screen the knight makes three moves, one for each
-     further capability, and the small photo in front drifts slightly against the tall one ---- */
-  var mind = $('.mind'), board = $('.squares', mind), knight = $('.knight', mind), cells = all('.cell', mind), ways = all('.way', mind), skills = all('.moves li', mind), move = -1;
+  /* ---- The Strategic Mindset: a rendered knight steps along the four blue squares, one for each capability.
+     The scroll says how far it may go and the frames play at their own pace, so every move keeps its weight, forwards
+     and back. The tall photo above drifts slightly with the scroll ---- */
+  var mind = $('.mind'), board = $('.board', mind), scene = $('canvas', board), skills = all('.moves li', mind);
+  var FRAMES = 99, FIRST = 8, MOVE = 30, TOUCH = 24, POST = [0.212, 0.408, 0.595, 0.774];   // frame of the first rest, frames in a move, frame of a move where it lands, where it rests across the picture
+  var film = null, shown = 0, goal = 0, rolling = false, clock = 0, drawn = -1;
   function play() {
-    var b = board.getBoundingClientRect(), r = mind.getBoundingClientRect();
-    var i = Math.min(3, Math.floor(clamp((innerHeight * 0.7 - b.top) / (innerHeight * 0.52)) * 4));
+    var b = board.getBoundingClientRect(), r = mind.getBoundingClientRect(), v = b.top / innerHeight;
     mind.style.setProperty('--lift', (clamp(-r.top / innerHeight * 0.5 + 0.5) - 0.5) * -48 + 'px');
-    if (i === move) return;
-    move = i;
-    knight.style.setProperty('--c', i * 2); knight.style.setProperty('--r', i % 2 ? 0 : 1);
-    cells.concat(skills).forEach(function (e, k) { e.classList.toggle('on', k % 4 <= i); });
-    ways.forEach(function (e, k) { e.classList.toggle('on', k < i); });
+    goal = v > 0.66 ? 0 : FIRST + MOVE * (v > 0.46 ? 0 : v > 0.28 ? 1 : v > 0.1 ? 2 : 3);
+    if (!film && b.top < innerHeight * 2.5 && b.bottom > -innerHeight) {
+      board.classList.add('run');
+      film = [];
+      for (var i = 0; i < FRAMES; i++) { film[i] = new Image(); film[i].src = board.dataset.frames + i + '.webp'; }
+      film[0].onload = function () { drawn = -1; turnTo(); };
+      film[0].onerror = function () { board.classList.remove('run'); };
+    }
+    if (!rolling && film && shown !== goal) { rolling = true; clock = performance.now(); requestAnimationFrame(roll); }
+  }
+  function roll(now) {
+    if (!motion()) { rolling = false; return; }
+    var far = Math.abs(goal - shown), step = Math.min(now - clock, 60) / 1000 * (far > MOVE + 6 ? 40 : 27);
+    clock = now;
+    var next = goal > shown ? Math.min(goal, shown + step) : Math.max(goal, shown - step), f = film[Math.round(next)];
+    if (f.complete && f.naturalWidth) { shown = next; turnTo(); }   // a frame still on its way is waited for
+    if (shown !== goal) requestAnimationFrame(roll); else rolling = false;
+  }
+  function turnTo() {
+    var f = Math.round(shown), pic = film && film[f];
+    skills.forEach(function (e, k) { e.classList.toggle('on', shown >= (k ? FIRST + (k - 1) * MOVE + TOUCH : 2)); });
+    if (!pic || !pic.naturalWidth || f === drawn) return;
+    var d = Math.min(devicePixelRatio || 1, 2), w = Math.round(scene.clientWidth * d), h = Math.round(scene.clientHeight * d);
+    if (scene.width !== w || scene.height !== h) { scene.width = w; scene.height = h; }
+    var W = pic.naturalWidth, H = pic.naturalHeight, sw = Math.min(W, H * w / h);
+    var g = Math.max(0, shown - FIRST) / MOVE, i = Math.min(2, Math.floor(g)), x = mix(POST[i], POST[i + 1], ease(g - i)) * W;
+    scene.getContext('2d').drawImage(pic, Math.max(0, Math.min(W - sw, x - sw / 2)), 0, sw, H, 0, 0, w, h);
+    drawn = f;
   }
 
   /* ---- Case studies: the arrows move one card at a time and the count follows ---- */
@@ -415,7 +440,8 @@
   /* ---- Start ---- */
   function setup() {
     root.classList.toggle('motion', !calm.matches && innerHeight >= 480);
-    if (!motion()) { if (sign) drawSign(DONE); wall.style.removeProperty('--wy'); vow.style.removeProperty('--p'); knight.removeAttribute('style'); mind.style.removeProperty('--lift'); move = -1; }
+    if (!motion()) { if (sign) drawSign(DONE); wall.style.removeProperty('--wy'); vow.style.removeProperty('--p'); board.classList.remove('run'); mind.style.removeProperty('--lift'); film = null; shown = 0; }
+    drawn = -1; if (film) turnTo();
     place();
     drawHero(performance.now()); onScroll();
   }
