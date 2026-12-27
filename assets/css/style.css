@@ -161,6 +161,10 @@ html[lang=en].motion .steps p{max-width:17em}
 /* ---------- Brands: every logo once in one grid, then the names that have no logo file in one running line ---------- */
 .brands{padding-block:var(--space) calc(var(--space)*.8);overflow:clip}
 .wall{position:relative;z-index:2}
+/* thin squares behind the logos; the canvas is one screen high and stays put while the logos pass over it */
+.brands,.brands>:not(.behind){position:relative}
+.behind{position:absolute;inset:0;pointer-events:none}
+.behind .rings{position:sticky;inset:0 auto auto 0;display:block;height:100vh;-webkit-mask:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
 .wall{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(.7rem,1.1vw,1.1rem)}
 /* neighbouring columns drift a little against each other as the page scrolls; main.js sets --wy */
 .wall li{aspect-ratio:1.22;background:var(--card);border:1px solid var(--rule);border-radius:1.25rem;display:grid;place-items:center;translate:0 var(--wy,0);transition:border-color .3s,background .3s,box-shadow .3s}
