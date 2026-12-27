@@ -60,6 +60,85 @@
     }, calm.matches ? 1 : clamp((now - born) / 1700));
   }
 
+  /* ---- The paper airplane: it leaves his hand with the scroll, glides down beside the headline and passes behind the logos ----
+     It is the airplane from the photo itself. The path is measured from the page, so it differs between the two languages and
+     between screens: x runs from the outer edge towards the headline (the layer is mirrored on the Arabic page).
+     A row of WAY is one moment: share of the scroll, share of the way towards the headline, then past it towards the logos,
+     height on the screen, then nose down, bank and turn in degrees, and size */
+  var WAY = [
+    [0, 0, 0, null, 0, 0, 0, 1],
+    [0.05, 0.42, 0, null, 1, 6, -5, 1.02],
+    [0.14, 0.86, 0, 0.17, 12, 26, -16, 1.1],
+    [0.3, 1, 0, 0.26, 32, -10, 12, 1.26],
+    [0.48, 1, 0.12, 0.38, 40, -30, 24, 1.4],
+    [0.66, 1, 0.42, 0.49, 28, 12, -10, 1.34],
+    [0.83, 1, 0.72, 0.55, 14, 26, -20, 1.22],
+    [1, 1, 1, 0.56, 4, 8, -8, 1.05]
+  ];
+  var flight = $('.flight'), plane = $('.plane'), grip = $('.thumb'), shade = $('.shade'), figure = $('.portrait'), pieces = all('.portrait img,.flight img');
+  var route = null, texts = [], air = 0, flying = false, flownAt = 0;
+  function layRoute() {
+    route = null;
+    if (!motion()) return;
+    var W = root.clientWidth, H = innerHeight, f = figure.getBoundingClientRect(), w = wall.getBoundingClientRect(), up = scrollY, k = f.height / 1386;
+    var side = function (r) { return rtl ? W - r.right : r.left; }, far = function (r) { return rtl ? W - r.left : r.right; };
+    var words = function (el) { var g = document.createRange(); g.selectNodeContents(el); return g.getBoundingClientRect(); };
+    texts = all('.hero .role,.hero h1 > *,.hero .go,.facts div,.brands h2,.brands .sec-head p').map(function (el) {
+      var r = words(el); return [side(r), r.top + up, far(r), r.bottom + up];
+    });
+    var half = 86 * k, x0 = side(f) + 684 * k, y0 = f.top + up + 131 * k, small = upright.matches;
+    var edge = Math.max.apply(0, texts.slice(0, -2).map(function (t) { return t[2]; }));
+    var xText = small ? Math.max(half * 1.3, x0 - W * 0.07) : Math.min(x0 - half * 1.2, edge + half * 1.3 + 12);
+    var xEnd = side(w) + w.width * (small ? 0.16 : 0.14), row = $('li', wall).offsetHeight;
+    var end = w.top + up + row * (small ? 2.6 : 2.1) - H * 0.56, low = head.offsetHeight + half * 0.75;
+    var keys = WAY.map(function (m) {
+      var at = m[0] * end;
+      return [m[0], mix(mix(x0, xText, m[1]), xEnd, m[2]), m[3] === null ? Math.max(y0, at && at + low) : at + Math.max(m[3] * H, low), m[4], m[5], m[6], m[7] * (small && m[0] > 0.1 ? 1.2 : 1)];
+    });
+    route = { keys: keys, slopes: slopes(keys), end: end, k: k, x: x0, y: y0 };
+    flight.style.height = w.bottom + up + 'px';
+    [plane, grip, shade].forEach(function (i) { i.style.width = 196 * k + 'px'; });
+    grip.style.transform = shade.style.transform = 'translate(' + (x0 - 96 * k) + 'px,' + (y0 - 55 * k) + 'px)';
+  }
+  function slopes(keys) {   // a smooth curve through the moments that never swings past them
+    var n = keys.length;
+    return keys.map(function (m, i) {
+      return m.map(function (v, c) {
+        if (!c || !i || i === n - 1) return 0;
+        var a = (v - keys[i - 1][c]) / (m[0] - keys[i - 1][0]), b = (keys[i + 1][c] - v) / (keys[i + 1][0] - m[0]);
+        return a * b <= 0 ? 0 : 2 * a * b / (a + b);
+      });
+    });
+  }
+  function moment(p) {
+    var K = route.keys, i = 0;
+    while (i < K.length - 2 && p > K[i + 1][0]) i++;
+    var a = K[i], b = K[i + 1], h = b[0] - a[0], t = (p - a[0]) / h, u = t * t * (3 - 2 * t);
+    return a.map(function (v, c) { return mix(v, b[c], u) + h * t * (1 - t) * ((1 - t) * route.slopes[i][c] - t * route.slopes[i + 1][c]); });
+  }
+  function fly(now) {
+    var ready = route && pieces.every(function (i) { return i.complete && i.naturalWidth; });
+    var to = ready ? clamp(scrollY / route.end) : 0;
+    air = ready ? air + (to - air) * (1 - Math.exp(-Math.min(now - flownAt, 50) / 90)) : 0;
+    if (Math.abs(to - air) < 0.0004) air = to;
+    flownAt = now;
+    root.classList.toggle('aloft', air > 0);
+    if (air > 0) {
+      var m = moment(air), k = route.k, x = m[1], y = m[2], gone = Math.hypot(route.x - x, route.y - y) / k, near = 0, r = 86 * k * m[6];
+      texts.forEach(function (t) {   // under words it falls into shade, so they stay easy to read
+        var d = Math.max(t[0] - x, x - t[2], 0) / r, e = Math.max(t[1] - y, y - t[3], 0) / (r * 0.75);
+        near = Math.max(near, ease(1.7 - Math.hypot(d, e)));
+      });
+      plane.style.transform = 'translate(' + (x - 96 * k).toFixed(2) + 'px,' + (y - 55 * k).toFixed(2) + 'px) perspective(' + (900 * k).toFixed(0) + 'px) rotateZ(' + (-m[3]).toFixed(2) + 'deg) rotateX(' + m[4].toFixed(2) + 'deg) rotateY(' + m[5].toFixed(2) + 'deg) scale(' + m[6].toFixed(3) + ')';
+      plane.style.opacity = (1 - ease((air - 0.86) / 0.14)).toFixed(3);
+      plane.style.filter = near > 0.01 ? 'brightness(' + (1 - 0.55 * near).toFixed(3) + ')' : '';
+      grip.style.visibility = gone < 110 ? 'visible' : 'hidden';
+      shade.style.opacity = clamp(1 - gone / 22).toFixed(3);
+    }
+    if (air !== to && motion()) requestAnimationFrame(fly); else flying = false;
+  }
+  function launch() { if (!flying) { flying = true; flownAt = performance.now() - 16; requestAnimationFrame(fly); } }
+
   /* ---- Method: five steps over one photo, a ring of words turns with the scroll ---- */
   var method = $('.method'), steps = all('.steps li'), bars = all('.bars button'), orbit = $('.orbit textPath'), words = all('.orbit tspan'), stage = -1, turnAt = 0, turning = false;
   function turn() {
@@ -85,6 +164,7 @@
   function onScroll() {
     head.classList.toggle('solid', scrollY > 40);
     if (!motion()) return;
+    if (route && (air > 0 || scrollY > 0) && !(air === 1 && scrollY >= route.end)) launch();
     if (seen(method)) {
       var p = through(method) * steps.length, i = Math.min(steps.length - 1, Math.floor(p)), f = p - i;
       bars.forEach(function (b, k) { b.style.setProperty('--p', k < i ? 1 : k === i ? clamp(f) : 0); });
@@ -442,7 +522,7 @@
     root.classList.toggle('motion', !calm.matches && innerHeight >= 480);
     if (!motion()) { if (sign) drawSign(DONE); wall.style.removeProperty('--wy'); vow.style.removeProperty('--p'); board.classList.remove('run'); mind.style.removeProperty('--lift'); film = null; shown = 0; }
     drawn = -1; if (film) turnTo();
-    place();
+    place(); layRoute(); launch();
     drawHero(performance.now()); onScroll();
   }
   function tick(now) {
@@ -481,5 +561,7 @@
   requestAnimationFrame(tick);
   addEventListener('scroll', queue, { passive: true });
   addEventListener('resize', setup);
+  pieces.forEach(function (i) { if (!i.complete) i.addEventListener('load', launch); });
+  new ResizeObserver(function () { layRoute(); launch(); }).observe(hero.parentNode);   // the hero grows when the fonts arrive
   calm.addEventListener('change', function () { setup(); requestAnimationFrame(tick); });
 })();
