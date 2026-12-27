@@ -26,6 +26,7 @@
      x, y   centre, as a share of the canvas      hole, reach  inner and outer half-width
      sq     height against width                  turn         rotation of the set
      twist  extra rotation, inner to outer ring   dx, dy       drift of the outer rings
+     flow   steps travelled outwards: each ring grows into the place of the next, and a new one opens in the middle
      ink    opacity, the same for every ring                                              */
   function draw(cv, s, grow) {
     var w = cv.clientWidth, h = cv.clientHeight, d = Math.min(devicePixelRatio || 1, 2);
@@ -33,31 +34,41 @@
     var c = cv.getContext('2d');
     c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, w, h);
     c.strokeStyle = '#6095f5'; c.lineWidth = 0.8;
-    var count = w < 700 ? 14 : 20;
+    var count = w < 700 ? 14 : 20, step = s.flow - Math.floor(s.flow);
     for (var i = 0; i < count; i++) {
-      var t = i / (count - 1), g = ease(grow * 1.6 - t * 0.6);
+      var t = (i + step) / (count - 1), g = ease(grow * 1.6 - t * 0.6);
       if (g <= 0) continue;
       var a = mix(s.hole, s.reach, t) * g, b = a * s.sq, r = Math.min(a, b) * 0.3;
       c.save();
       c.translate(w * s.x + s.dx * t * s.reach, h * s.y + s.dy * t * s.reach);
       c.rotate(s.turn + s.twist * t);
-      c.globalAlpha = s.ink * g;
+      c.globalAlpha = s.ink * g * (i ? i === count - 1 ? 1 - step : 1 : step);
       c.beginPath(); c.roundRect(-a, -b, 2 * a, 2 * b, r); c.stroke();
       c.restore();
     }
   }
   function blend(a, b, t) { var o = {}; for (var k in a) o[k] = mix(a[k], b[k], t); return o; }
 
-  /* ---- Hero ---- */
-  var hero = $('[data-rings=hero]'), born = 0;
+  /* ---- Hero, and the same squares behind the logos: both open outwards and turn with the scroll ---- */
+  var hero = $('[data-rings=hero]'), logos = $('[data-rings=logos]'), born = 0, glide = scrollY, glideAt = 0, drawnAt = null;
   function drawHero(now) {
     var w = hero.clientWidth, h = hero.clientHeight, small = w < 860;
     var q = calm.matches ? 0 : now / 1000;
     draw(hero, {
       x: small ? 0.5 : (rtl ? 0.31 : 0.69), y: small ? 0.32 : 0.52,
       hole: small ? w * 0.34 : h * 0.3, reach: small ? w * 1.5 : w * 0.8, sq: 0.62,
-      turn: (rtl ? 1 : -1) * (0.16 + Math.sin(q * 0.12) * 0.03), twist: 0, dx: 0, dy: 0, ink: 0.18
+      turn: (rtl ? 1 : -1) * (0.16 + Math.sin(q * 0.12) * 0.03 + travel() * 0.45), twist: 0, dx: 0, dy: 0, flow: travel() * 6, ink: 0.18
     }, calm.matches ? 1 : clamp((now - born) / 1700));
+  }
+  function travel() { return motion() ? glide / innerHeight : 0; }   // screens scrolled, a touch behind the hand
+  function drawLogos() {
+    if (drawnAt === glide) return;   // still page, nothing to redraw
+    drawnAt = glide;
+    var w = logos.clientWidth, small = w < 860;
+    draw(logos, {
+      x: 0.5, y: 0.5, hole: w * (small ? 0.12 : 0.06), reach: w * (small ? 1.5 : 0.85), sq: small ? 1 : 0.62,
+      turn: (rtl ? -1 : 1) * (0.1 + travel() * 0.3), twist: 0, dx: 0, dy: 0, flow: travel() * 5, ink: 0.42
+    }, 1);
   }
 
   /* ---- The paper airplane: it leaves his hand with the scroll, swells towards the reader, turns over and shrinks away behind the logos ----
@@ -588,11 +599,15 @@
     if (!motion()) { if (sign) drawSign(DONE); wall.style.removeProperty('--wy'); vow.style.removeProperty('--p'); board.classList.remove('run'); mind.style.removeProperty('--lift'); film = null; shown = 0; }
     drawn = -1; if (film) turnTo();
     place(); layRoute(); launch();
-    drawHero(performance.now()); onScroll();
+    drawnAt = null; drawHero(performance.now()); drawLogos(); onScroll();
   }
   function tick(now) {
     if (calm.matches) return;
+    glide += (scrollY - glide) * (1 - Math.exp(-Math.min(now - glideAt, 50) / 110));
+    if (Math.abs(scrollY - glide) < 0.3) glide = scrollY;
+    glideAt = now;
     if (seen(hero)) drawHero(now);
+    if (seen(logos)) drawLogos();
     requestAnimationFrame(tick);
   }
   born = performance.now();
