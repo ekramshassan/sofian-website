@@ -464,7 +464,7 @@ html[lang=en] .now h3{font-size:9.7cqw;line-height:1.1;letter-spacing:-.04em;mar
   .vow ul::after,[dir=rtl] .vow ul::after{transform-origin:top;scale:1 var(--p)}
   .vow li{padding:0;padding-inline-start:2rem}.vow li::before{top:.65rem}
 }
-@media (max-width:600px){.vow{padding:1.9rem 1.4rem}.vow .autograph{inset-inline-end:.9rem;bottom:.6rem;width:8rem;opacity:.26}.vow h3{font-size:1.4rem}.vow p{font-size:1.15rem}}
+@media (max-width:600px){.vow{padding:1.9rem 1.4rem 3.6rem}.vow .autograph{inset-inline-end:.9rem;bottom:.6rem;width:8rem;opacity:.26}.vow h3{font-size:1.4rem}.vow p{font-size:1.15rem}}
 
 /* ---------- Client words: cards that tilt one way, then the other, and overlap a little. A card on its own gets a blue sheet behind it ---------- */
 .said{padding-block:0 calc(var(--space) + 1rem);scroll-margin-top:calc(var(--header) + 1.5rem);overflow-x:clip}
