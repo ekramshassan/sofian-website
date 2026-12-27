@@ -78,7 +78,7 @@ html[lang=ar] h1{line-height:1.62;white-space:nowrap}
 .facts{display:flex;flex-wrap:wrap;gap:1.25rem clamp(1.5rem,3vw,3rem);margin-top:clamp(1.75rem,3.2vw,2.9rem)}
 .facts dt{font:700 1.15rem/1.5 var(--display)}
 .facts dd{color:var(--mute);font-size:.98rem}
-.hero-copy{position:relative}.hero-copy>*{position:relative;z-index:2}   /* the words stand in front of the flying paper airplane */
+.hero-copy{position:relative}
 /* the approved photo, large and low, well clear of the headline. Sofian and the chair always show whole; the pile at the outer edge may run off the screen */
 .portrait{position:absolute;margin:0;bottom:-3.75rem;left:68.5%;translate:-42.2% 0;height:min(calc(100svh - var(--header) - .35rem),60vw);aspect-ratio:1872/1386}
 [dir=rtl] .portrait{left:30.5%;translate:-57.8% 0}
@@ -87,15 +87,15 @@ html[lang=ar] h1{line-height:1.62;white-space:nowrap}
 .portrait .whole{display:block;width:100%;height:100%}
 
 /* The paper airplane leaves his hand with the scroll (main.js). At rest the approved photo shows as it is. Once the airplane
-   is in the air (.aloft) the photo is cut where it was held, .hand completes the fingertips, and .plane flies on its own layer:
-   in front of him and under the words (z-index 1), then behind the logos (2). The four files share one box on the photo */
+   is in the air (.aloft) the photo is cut where it was held, .hand completes the fingertips, and the canvas in .flight draws the
+   flight: over him and the words, towards the reader (z-index 1), then behind the logos (2). The four files share one box on the photo */
 main{position:relative}
 .portrait .hand,.flight{display:none}
 .portrait .hand{position:absolute;left:31.41%;top:5.483%;width:10.47%}
 .flight{position:absolute;z-index:1;left:0;top:0;width:100%;overflow:clip;pointer-events:none}
-[dir=rtl] .flight{transform:scaleX(-1)}
-.flight img{position:absolute;left:0;top:0;height:auto;max-width:none}
-.flight .plane{transform-origin:49.5% 44.5%;will-change:transform}
+html:not([dir=rtl]) .flight{transform:scaleX(-1)}
+.flight canvas{position:absolute;left:0;top:0;will-change:transform}
+.flight img{display:none}   /* read by the canvas for the first instant, while the fingers let go */
 .aloft .hand,.aloft .flight{display:block}
 .aloft .whole{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,31.68% 6.13%,31.68% 6.57%,37.29% 12.41%,37.61% 12.41%,39.74% 10.25%,40.97% 10.82%,41.35% 10.82%,41.35% 10.32%,40.76% 9.24%,41.24% 8.37%,41.24% 7.94%,31.68% 6.13%,0 0)}
 @media print{.portrait .hand,.flight{display:none!important}.portrait .whole{clip-path:none!important}}
@@ -160,10 +160,10 @@ html[lang=en].motion .steps p{max-width:17em}
 
 /* ---------- Brands: every logo once in one grid, then the names that have no logo file in one running line ---------- */
 .brands{padding-block:var(--space) calc(var(--space)*.8);overflow:clip}
-.brands .sec-head>*,.wall{position:relative;z-index:2}
+.wall{position:relative;z-index:2}
 .wall{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(.7rem,1.1vw,1.1rem)}
 /* neighbouring columns drift a little against each other as the page scrolls; main.js sets --wy */
-.wall li{aspect-ratio:1.22;background:rgb(26 26 29/.55);border:1px solid var(--rule);border-radius:1.25rem;display:grid;place-items:center;translate:0 var(--wy,0);transition:border-color .3s,background .3s,box-shadow .3s}
+.wall li{aspect-ratio:1.22;background:var(--card);border:1px solid var(--rule);border-radius:1.25rem;display:grid;place-items:center;translate:0 var(--wy,0);transition:border-color .3s,background .3s,box-shadow .3s}
 .wall li:nth-child(even){translate:0 calc(-1*var(--wy,0px))}
 .wall img{width:var(--w);height:auto;filter:brightness(var(--lift,1.28));transition:filter .3s}
 .wall img[src*=samaa]{--lift:1.06}   /* its bird is drawn in a lighter grey on the sun: more would wash it out */
