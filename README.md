@@ -49,7 +49,7 @@ Text lives directly in the two HTML files. Change both when a fact changes.
 
 - **Portraits:** `sofian-hero`, `sofian-chess`, `sofian-suit` and `sofian-seat` in `assets/img/`. To replace one, export a cut-out WebP with a transparent background under the same name and update `width` and `height` in both pages.
 - **Contact details:** search for `CONTACT`. WhatsApp (two numbers; the button opens the first), email and LinkedIn are live links. No location is shown, at the client's request. Change the link, its label and its text together, in both pages.
-- **Numbers (all 0 for now):** search for `NUMBERS` for the numbers section, and for `NUMBER` for the large result on each project card. Change the 0 and the caption beside it, in both pages. Letters and signs work too, such as `+20` or `250K`.
+- **Numbers:** search for `NUMBERS` for the numbers section, which holds real figures only: brands, years since 2019, the number of case studies, and three figures from the international student campaign (keep them the same as in that case study). Raise the years and the case study count by hand. Search for `NUMBER` for the large result on each project card, still 0 until a real one is supplied. Change a figure and the caption beside it in both pages. Letters and signs work too, such as `+20` or `250K`.
 - **Case studies:** each one is an `<article class="case">`: a wall of work (`.hang`) with its label underneath. The order is set by hand (the chef, then Bosla, then the rest). Projects with real pictures carry `data-gallery`; the pieces hang at one height, whole, and open in the viewer. To give a project its pictures, put them in `assets/work/`, replace its `.cover` illustration with `<a class="pic">` links, and set `--rs` to the sum of their width/height ratios and `--gaps` to the pictures minus one. Strategy is left out where the source gives none.
 - **Case study told by figures:** `<article class="case told">` has no pictures. Its three panels hold the figures, and the squares under them count (720, 1 and 9), so redraw the squares if a figure changes. The client's name, the spend and the profit are left out on purpose.
 - **HEDEF case study:** built from the three designs supplied for it. The aim and the messages are what the designs say, and the role is the one confirmed for its campaign. It has no `NUMBER` because no result was given.
@@ -97,7 +97,9 @@ Visitors who turn off motion on their device, whose screen is too short, or who 
 - [ ] Spelling settled: Khotwa or Khutwa (Chef Ahmed Abdou is settled, as in his logo)
 - [x] Arabic spelling of the client's name settled by the logo
 - [ ] Brand names confirmed
-- [ ] Every 0 in the numbers section and on the project cards replaced with a real figure the client can support, or the row removed
+- [x] Numbers section holds real figures
+- [ ] Campaign figures (720, 19.99, 9) confirmed by the client
+- [ ] Every 0 on the project cards replaced with a real figure the client can support, or the row removed
 - [ ] Client approval of the content, including the three promises in What to Expect from Me
 - [ ] `<meta name="robots" content="noindex">` removed from both pages
 - [ ] Canonical and `hreflang` tags added, and the share image address updated, once the final address is known
