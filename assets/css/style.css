@@ -322,6 +322,7 @@ html[lang=en] .say{line-height:1.35;letter-spacing:-.015em}
 .six .ico{grid-row:1/3;align-self:center}
 .swot{row-gap:1rem;padding-top:1.1rem;border-top:3px solid var(--royal)}
 [dir=rtl] .swot{direction:ltr}   /* the four letters read S, W, O, T, as the word does */
+.swot li{text-align:center}
 .swot i{display:block;color:var(--royal);font:800 clamp(3.2rem,5.2vw,5rem)/1 var(--display);margin-bottom:.4rem}
 /* page 3: two pillars, each with a real post, and what they lead to */
 .pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
