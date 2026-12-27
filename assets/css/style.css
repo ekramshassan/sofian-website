@@ -511,6 +511,60 @@ html[lang=en] .event h3{letter-spacing:-.025em}
 @media (hover:hover){.shot:not(:hover,:focus-visible) img{filter:var(--dark)}}
 @media (hover:none){.js .shot:not(.lit,:focus-visible) img{filter:var(--dark)}}
 
+/* ---------- The Strategic Mindset: words on one side, one tall photo running to the edge of the screen, two smaller ones
+   stepping in front of it. Under them a strip of board: the knight stands over each capability in turn ---------- */
+.mind{padding-block:clamp(1rem,2vw,2rem) var(--space);scroll-margin-top:calc(var(--header) + 1.5rem);overflow-x:clip}
+.mind-top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(1rem,1.7vw,1.75rem);row-gap:clamp(2.5rem,4vw,4rem)}
+.mind-copy{grid-column:1/8;grid-row:1;padding-top:clamp(1rem,4vw,4rem)}
+.mind .tag{color:var(--azure);font-weight:600;font-size:1.05rem}
+html[lang=en] .mind .tag{letter-spacing:.14em;font-size:.95rem}
+.mind .tag::before{content:"";display:inline-block;width:.6rem;height:.6rem;background:var(--azure);vertical-align:.05em;margin-inline-end:.9rem}
+.mind h2{font-size:clamp(2.5rem,5.7vw,6.1rem);margin-block:.35em .3em}
+.mind h2 span{display:block}
+.mind .sub{font:600 clamp(1.3rem,2vw,2.05rem)/1.4 var(--display);color:var(--paper)}
+.mind .lead-in{color:var(--mute);font-size:1.12rem;max-width:35rem;margin-block:1.1rem .5rem;text-wrap:pretty}
+.mind-photos{display:contents}
+.mind .shot{border-radius:1.25rem}
+.mind .shot img{object-position:50% 50%}
+.mind .lead{--edge:calc(-1*max(var(--gutter),(100vw - 104rem)/2 + var(--gutter)));grid-column:8/-1;grid-row:1/3;aspect-ratio:800/1197;align-self:start;margin-inline-end:var(--edge);border-start-end-radius:0;border-end-end-radius:0}
+.mind .wide{grid-column:1/6;grid-row:2;aspect-ratio:4/3;align-self:end}
+.mind .tall{grid-column:6/9;grid-row:2;aspect-ratio:4/5;align-self:end;z-index:1;outline:clamp(.5rem,.8vw,.8rem) solid var(--bg);translate:0 var(--lift,0)}
+.mind .tall img{object-position:50% 32%}
+.mind .credit{grid-column:1/-1;margin:-1.4rem 0 0;max-width:62ch}
+/* lights down in the navy of the site; under the mouse, or at the middle of a touch screen, the photo gets its own colours back */
+.mind{--dark:brightness(.42) saturate(.5)}
+.mind .shot::before{content:"";position:absolute;z-index:1;inset:0;background:#23438f;mix-blend-mode:color;opacity:.55;transition:opacity .6s;pointer-events:none}
+.mind .shot img{transition:scale 1.1s var(--ease),filter .6s}
+.mind .shot:focus-visible::before,.mind .shot.lit::before{opacity:0}
+@media (hover:hover){.mind .shot:hover::before{opacity:0}}
+.moves{margin-top:clamp(3rem,6vw,6rem)}
+.squares{position:relative;aspect-ratio:8/2;background:repeating-conic-gradient(rgb(96 149 245/.075) 0 25%,#0000 0 50%) 0 0/25% 100%}
+.squares>svg:first-child{position:absolute;inset:0;width:100%;height:100%}
+[dir=rtl] .squares{transform:scaleX(-1)}
+.cell{fill:var(--deep);transition:opacity .7s}
+.way{fill:none;stroke:var(--azure);stroke-width:2px;stroke-dasharray:2 7;stroke-linecap:round;vector-effect:non-scaling-stroke;transition:opacity 1s .25s}
+/* first the two squares across, then the one up or down */
+.knight{position:absolute;width:6.25%;height:auto;left:calc((var(--c,6) + .5)*12.5%);top:calc((var(--r,0) + .5)*50%);translate:-50% -50%;fill:var(--paper);transition:left .8s cubic-bezier(.6,0,.2,1),top .45s cubic-bezier(.6,0,.2,1) .8s}
+.moves ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(1.25rem,2vw,2rem)}
+.moves li{padding-inline-end:1.25rem}
+.moves h3{font-size:clamp(1.25rem,2vw,2rem);line-height:1.2;transition:opacity .6s}
+[dir=rtl] .moves h3{line-height:1.5}
+.motion .moves li:not(.on) h3{opacity:.5}
+.motion .cell:not(.on){opacity:0}
+.motion .way:not(.on){opacity:0}
+.motion .mind .rise{transition:opacity .9s var(--ease),translate .9s var(--ease);transition-delay:var(--wait,0s)}
+.motion .mind .rise:not(.in){opacity:0;translate:0 2.25rem}
+.motion .mind .shot.rise{transition-duration:1.2s}
+@media (max-width:860px){
+  .mind-top{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:1.75rem}
+  .mind-copy{grid-column:1/-1;padding-top:0}
+  .mind .lead{grid-column:1/-1;grid-row:2;margin-inline:calc(var(--gutter)*1.5) calc(-1*var(--gutter))}
+  .mind .wide{grid-column:1/-1;grid-row:4;align-self:start}
+  .mind .tall{grid-column:1/4;grid-row:3;margin-top:-42%;translate:0 0}
+  .mind .credit{grid-row:5;margin:-.75rem 0 0}
+}
+@media (max-width:600px){.moves ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem 1rem}.knight{width:7.5%}}
+
 /* the photo viewer: the photos stand in one row that snaps, so a swipe, the arrows and the keys all move the same thing */
 .viewer{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--paper);overflow:clip;opacity:0;transition:opacity .28s,display .28s allow-discrete,overlay .28s allow-discrete}
 .viewer[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;opacity:1}
