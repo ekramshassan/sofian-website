@@ -422,6 +422,7 @@ html[lang=en] .now h3{font-size:9.7cqw;line-height:1.1;letter-spacing:-.04em;mar
 .said{padding-block:0 calc(var(--space) + 1rem);scroll-margin-top:calc(var(--header) + 1.5rem);overflow-x:clip}
 .said .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(2.5rem,4vw,4.5rem);align-items:center}
 .said .sec-head{display:block;margin:0}
+.said h2 span{display:block}
 .said .sec-head p{margin-top:1rem;padding:0}
 .said li{--sheet:var(--paper);--ink:var(--bg);--soft:#4a4c55;--pill:var(--white);position:relative;rotate:-3deg}
 .said li:nth-child(even){--sheet:var(--deep);--ink:var(--white);--soft:var(--white);rotate:3deg}
