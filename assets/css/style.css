@@ -95,9 +95,9 @@ html[lang=ar] h1{line-height:1.62;white-space:nowrap}
 main{position:relative}
 .portrait .hand,.flight{display:none}
 .portrait .hand{position:absolute;left:31.41%;top:5.483%;width:10.47%}
-.flight{position:absolute;z-index:1;left:0;top:0;width:100%;overflow:clip;pointer-events:none}
+.flight{direction:ltr;position:absolute;z-index:1;left:0;top:0;width:100%;overflow:clip;pointer-events:none}
 html:not([dir=rtl]) .flight{transform:scaleX(-1)}
-.flight canvas{position:absolute;left:0;top:0;will-change:transform}
+.flight canvas{position:absolute;left:0;top:0;display:block;margin:0 auto 0 0;will-change:transform}
 .flight img{display:none}   /* read by the canvas for the first instant, while the fingers let go */
 .aloft .hand,.aloft .flight{display:block}
 .aloft .whole{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,31.68% 6.13%,31.68% 6.57%,37.29% 12.41%,37.61% 12.41%,39.74% 10.25%,40.97% 10.82%,41.35% 10.82%,41.35% 10.32%,40.76% 9.24%,41.24% 8.37%,41.24% 7.94%,31.68% 6.13%,0 0)}
