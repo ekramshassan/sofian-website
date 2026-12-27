@@ -32,7 +32,7 @@ Then open `http://localhost:8000/`. The English page is at `/en/`.
 Text lives directly in the two HTML files. Change both when a fact changes.
 
 - **Portraits:** `sofian-hero`, `sofian-chess`, `sofian-suit` and `sofian-seat` in `assets/img/`. To replace one, export a cut-out WebP with a transparent background under the same name and update `width` and `height` in both pages.
-- **Contact details:** search for `CONTACT`. WhatsApp (two numbers; the button opens the first), email and LinkedIn are live links, and the city is plain text. Change the link, its label and its text together, in both pages.
+- **Contact details:** search for `CONTACT`. WhatsApp (two numbers; the button opens the first), email and LinkedIn are live links. No location is shown, at the client's request. Change the link, its label and its text together, in both pages.
 - **Numbers (all 0 for now):** search for `NUMBERS` for the numbers section, and for `NUMBER` for the large result on each project card. Change the 0 and the caption beside it, in both pages. Letters and signs work too, such as `+20` or `250K`.
 - **Case studies:** each one is an `<article class="case">` with objective, strategy, role and execution, and result. Strategy is left out where the source gives none. To add a screenshot, put a WebP about 1200 pixels wide in `assets/img/work/` and change the file name under the `SCREENSHOT` comment.
 - **Logos:** each one is an `<li>` in the `.wall` list, once. `--w` sets its width in the tile so all logos look equally strong. Use a transparent WebP in white and grey.
