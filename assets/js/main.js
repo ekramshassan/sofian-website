@@ -474,7 +474,7 @@
   light(); touch.addEventListener('change', light); narrow.addEventListener('change', light);
 
   /* ---- Highlight the current section in the menu ---- */
-  var links = all('.nav a[href^="#"]');
+  var links = all('.nav a[href^="#"],.head .pill');
   var spy = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       if (e.isIntersecting) links.forEach(function (a) {
@@ -506,8 +506,8 @@
         var m = meters.filter(function (x) { return x.el === e.target; })[0];
         if (!e.isIntersecting || !m || m.done || m.on) return;
         m.on = true; meter.unobserve(m.el);
-        var now = performance.now(), from = Math.max(now, due), span = m.end < 10 ? 1300 : 2000;
-        due = from + 130;   // figures that arrive together start one after the other
+        var now = performance.now(), from = Math.max(now, due), span = m.end < 10 ? 800 : 1200;
+        due = from + 80;   // figures that arrive together start one after the other
         requestAnimationFrame(function step(t) {
           if (m.done) return;
           var k = clamp((t - from) / span);
@@ -529,7 +529,7 @@
     calm.addEventListener('change', finish);
   }
 
-  all('.mind h2 span,.mind .tag,.mind .sub,.mind .lead-in,.mind .post,.mind .shot').forEach(function (el, k) { el.classList.add('rise'); if (k < 6) el.style.setProperty('--wait', k * 0.09 + 's'); enter.observe(el); });
+  all('.mind h2 span,.mind .tag,.mind .sub,.mind .lead-in,.mind .post,.mind .shot').forEach(function (el, k) { el.classList.add('rise'); if (k < 6) el.style.setProperty('--wait', k * 0.05 + 's'); enter.observe(el); });
 
   /* ---- The logo at the foot: two squares swap places twice and part, then every letter
      starts as one square and stretches, stroke after stroke, until the name is written ---- */
