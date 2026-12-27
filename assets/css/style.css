@@ -194,6 +194,61 @@ html:not(.js) .turn{display:none}
 .figure strong{display:block;color:var(--volt);font:800 clamp(4.5rem,8.4vw,8.25rem)/.95 var(--display);letter-spacing:-.045em;white-space:nowrap}
 .figure span{display:block;font-size:1.1rem;margin-top:.5rem}
 
+/* ---------- Campaigns: three frames from the real films, each opens its details (main.js) ---------- */
+.ads{padding-block:0 var(--space)}
+.ads .sec-head{margin-bottom:clamp(1.75rem,3.4vw,3rem)}
+.ad-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.ad{position:relative;display:grid;grid-template-rows:auto 1fr;background:var(--card);border:1px solid var(--rule);border-radius:clamp(1.5rem,2.4vw,2.25rem);overflow:clip;transition:border-color .3s}
+.ad-img{grid-area:1/1;position:relative;aspect-ratio:4/5;overflow:clip}
+.ad-img img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:scale .7s var(--ease)}
+.ad-img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(10 10 11/.95),rgb(10 10 11/.8) 18%,rgb(10 10 11/.3) 38%,transparent 56%)}
+.play{width:3.25rem;fill:rgb(10 10 11/.55);stroke:var(--white);stroke-width:1.5;transition:fill .3s,stroke .3s}
+.play path{fill:var(--white);stroke:none}
+.ad-img .play{position:absolute;z-index:1;top:1.4rem;right:1.4rem}   /* on the right in both languages: the left corner of a frame can hold the brand's own logo */
+.ad-name{grid-area:1/1;align-self:end;z-index:1;padding:0 clamp(1.25rem,1.9vw,1.9rem) 1.35rem}
+.ad-name .field{color:var(--paper)}
+.ad h3{font-size:clamp(1.7rem,2.5vw,2.4rem);line-height:1.3}
+.ad h3 :lang(en){letter-spacing:-.02em}
+.ad-text{display:flex;flex-direction:column;justify-content:space-between;gap:1.1rem;padding:1.35rem clamp(1.25rem,1.9vw,1.9rem) 1.6rem}
+.ad-text p{color:var(--mute);line-height:1.65}
+.ad-view{display:flex;align-items:center;gap:.6rem;font-weight:600}
+.ad-view svg{width:1.35rem;fill:none;stroke:var(--azure);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:translate .35s var(--ease)}
+[dir=rtl] .ad-view svg{transform:scaleX(-1)}
+.ad h3 a::after{content:"";position:absolute;inset:0;z-index:2}   /* the whole card opens the campaign */
+.ad:has(a:focus-visible){outline:2px solid var(--spark);outline-offset:4px}.ad h3 a:focus-visible{outline:0}
+@media (hover:hover){.ad:hover{border-color:var(--azure)}.ad:hover img{scale:1.04}.ad:hover .play,.film:hover .play{fill:var(--royal);stroke:var(--royal)}.ad:hover .ad-view svg{translate:.35rem 0}[dir=rtl] .ad:hover .ad-view svg{translate:-.35rem 0}}
+
+/* the details */
+.ad-box{--tall:calc(100dvh - 3rem);width:min(66rem,100vw - 2*var(--gutter));max-width:none;max-height:var(--tall);margin:auto;padding:0;border:1px solid var(--rule);border-radius:clamp(1.5rem,2.4vw,2.25rem);background:var(--card);color:var(--paper);overflow:clip;opacity:0;translate:0 1rem;transition:opacity .28s,translate .45s var(--ease),display .28s allow-discrete,overlay .28s allow-discrete}
+.ad-box[open]{display:grid;grid-template-columns:minmax(0,27rem) minmax(0,1fr);opacity:1;translate:0 0}
+.ad-box::backdrop{background:rgb(10 10 11/.88);opacity:0;transition:opacity .28s,display .28s allow-discrete,overlay .28s allow-discrete}
+.ad-box[open]::backdrop{opacity:1}
+@starting-style{.ad-box[open]{opacity:0;translate:0 1rem}.ad-box[open]::backdrop{opacity:0}}
+.ad-shot{position:relative;width:100%;min-height:min(33.75rem,var(--tall) - 2px);background:var(--bg)}
+.ad-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ad-shot img[src*=damas]{object-position:0 0}   /* keeps the logo in the corner of the frame whole */
+.film{position:absolute;inset:0;width:100%;display:flex;align-items:end;gap:.9rem;padding:1.5rem;border:0;background:linear-gradient(to top,rgb(10 10 11/.9),transparent 45%);color:var(--white);font:600 1.05rem/1.4 var(--text);text-align:start;cursor:pointer}
+.film small{display:block;font-weight:400;font-size:.88rem}
+.film:focus-visible{outline-offset:-6px;border-radius:1.5rem}
+.ad-shot iframe{position:absolute;inset:0;margin:auto;border:0;height:100%;aspect-ratio:9/16;max-width:100%}
+.ad-shot.wide iframe{width:100%;height:auto;aspect-ratio:16/9}
+.ad-shot.on>:not(iframe){visibility:hidden}
+.ad-more{max-height:calc(var(--tall) - 2px);overflow-y:auto;overscroll-behavior:contain;align-self:center;padding:clamp(1.5rem,3.2vw,3rem)}
+.ad-more h2{font-size:clamp(2rem,3.4vw,3rem);padding-inline-end:3rem;outline:0}
+.ad-title{font:600 1.35rem/1.5 var(--display);margin-top:.35rem}
+.ad-more>p:not(.acts,.ad-title){margin-top:1rem;font-size:1.08rem}
+.ad-more dl{margin-top:1.4rem}
+.ad-more dl div{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:.1rem 1.25rem;padding-block:.75rem;border-top:1px solid var(--rule)}
+.ad-more dt{color:var(--mute);font-size:.98rem;padding-top:.1em}
+.ad-more .acts{margin-top:1.4rem;gap:.75rem}
+.ad-more .go{font-size:1rem;padding-inline:1.5rem}
+.ad-more .pill{display:block;padding-block:.7rem}
+.shut{position:absolute;z-index:3;top:1.1rem;inset-inline-end:1.1rem;width:2.9rem;height:2.9rem;border-radius:50%;border:1.5px solid var(--paper);background:var(--card);color:var(--paper);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.shut:hover{background:var(--azure);border-color:var(--azure);color:var(--bg)}
+.shut svg{width:1.3rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+/* the page behind stands still while a campaign is open; --bar fills the place of the scrollbar */
+.held{overflow:hidden}.held body,.held .head{padding-right:var(--bar,0)}
+
 /* ---------- Numbers ---------- */
 .tally{padding-block:0 var(--space)}
 .tally .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:2.5rem clamp(2rem,5vw,6rem);align-items:start}
@@ -300,6 +355,24 @@ html[lang=en] .greet img{transform:scaleX(-1)}   /* the photo turns to his left;
   .close{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
   .contact h2{font-size:clamp(3rem,13vw,6rem)}html[lang=en] .contact h2{font-size:clamp(2.35rem,11.4vw,5.6rem)}
   .greet{grid-area:auto;justify-self:center;height:min(56svh,104vw);margin-top:1.5rem}
+}
+/* campaigns: on tablets each card lies down, picture beside text; on phones they stand again, one under the other */
+@media (min-width:601px) and (max-width:1000px){
+  .ad-row{grid-template-columns:minmax(0,1fr)}
+  .ad{grid-template:1fr auto/minmax(0,1fr) minmax(0,1.2fr)}
+  .ad-img{grid-area:1/1/3/2;aspect-ratio:1}.ad-img::after{content:none}
+  .ad-name{grid-area:1/2;padding:1.75rem 1.9rem 0}.ad-name .field{color:var(--azure)}
+  .ad-text{grid-area:2/2;padding:.9rem 1.9rem 1.9rem}
+  .ad-box[open]{grid-template-columns:repeat(2,minmax(0,1fr))}.ad-more dl div{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){.ad-row{grid-template-columns:minmax(0,1fr);gap:1.1rem}}
+@media (max-width:760px){
+  .ad-box{--tall:calc(100dvh - 2rem);width:calc(100vw - 2rem);overflow:hidden auto;overscroll-behavior:contain}
+  .ad-box[open]{grid-template-columns:minmax(0,1fr)}
+  .ad-shot{grid-area:1/1;min-height:0;height:min(44dvh,92vw)}.ad-shot.on.tall{height:72dvh}
+  .ad-more{max-height:none;overflow:visible;padding:1.4rem 1.35rem 1.6rem}.ad-more h2{padding:0}
+  .ad-more dl div{grid-template-columns:minmax(0,1fr)}.ad-more .acts{display:grid;text-align:center}.ad-more .go{padding-inline:1rem}
+  .shut{position:sticky;grid-area:1/1;justify-self:end;inset-inline-end:auto;top:.8rem;margin:.8rem}
 }
 @media (max-height:600px){.motion .orbit{display:none}}
 @media (max-width:520px){.tally dl{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -127,6 +127,34 @@
     var copy = l.firstElementChild.cloneNode(true); copy.setAttribute('aria-hidden', 'true'); l.appendChild(copy);
   });
 
+  /* ---- Campaigns: a card opens its details in a dialog. The browser keeps the focus inside, closes on Escape
+     and hands the focus back. Without this file, or with Ctrl held, the card is a plain link to the original post.
+     The film is Facebook's own player: nothing loads from Facebook before the play button is pressed ---- */
+  if (window.HTMLDialogElement) all('[data-ad]').forEach(function (a) {
+    var box = document.getElementById(a.dataset.ad), shot = $('.ad-shot', box), film = $('.film', box);
+    a.setAttribute('role', 'button'); a.setAttribute('aria-haspopup', 'dialog');
+    function open(e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      root.style.setProperty('--bar', innerWidth - root.clientWidth + 'px');
+      root.classList.add('held');
+      box.showModal(); $('h2', box).focus(); box.scrollTop = 0;
+    }
+    a.addEventListener('click', open);
+    a.addEventListener('keydown', function (e) { if (e.key === ' ') open(e); });
+    film.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.title = film.dataset.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+      f.src = 'https://www.facebook.com/plugins/video.php?show_text=false&autoplay=true&href=' + encodeURIComponent(film.dataset.film);
+      shot.appendChild(f); shot.classList.add('on'); f.focus();
+    });
+    box.addEventListener('click', function (e) { if (e.target === box || e.target.closest('[data-shut]')) box.close(); });
+    box.addEventListener('close', function () {
+      var f = $('iframe', shot); if (f) f.remove();   // closing stops the film
+      shot.classList.remove('on'); root.classList.remove('held'); a.focus({ preventScroll: true });
+    });
+  });
+
   /* ---- Highlight the current section in the menu ---- */
   var links = all('.nav a[href^="#"]');
   var spy = new IntersectionObserver(function (es) {
