@@ -305,7 +305,7 @@ html:not(.js) .turn{display:none}
 .reel{display:contents}
 .shot{position:relative;display:block;overflow:clip;border-radius:1rem;aspect-ratio:4/5;background:var(--card)}
 .shot::after{content:"";position:absolute;inset:0;border:1px solid rgb(245 241 234/.12);border-radius:inherit;transition:border-color .3s}
-.shot img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:scale .7s var(--ease)}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:scale .7s var(--ease),filter .45s}
 .shot:first-child{grid-column:1/-1;aspect-ratio:4/3;border-radius:clamp(1.5rem,2.4vw,2.25rem)}
 .shot:first-child img{object-position:50% 50%}
 .shots{position:absolute;bottom:1.1rem;inset-inline-end:1.1rem;padding:.3rem .95rem;border-radius:99px;background:rgb(10 10 11/.72);color:var(--white);font-size:.92rem;font-weight:600;line-height:1.6}
@@ -329,6 +329,11 @@ html[lang=en] .event h3{letter-spacing:-.025em}
 .event:nth-child(3n) .event-text{grid-column:2;grid-row:1;align-self:center}
 .event.paper .shot:first-child{aspect-ratio:720/470}   /* a document is always shown whole */
 @media (hover:hover){.shot:hover::after{border-color:var(--azure)}.shot:hover img{scale:1.04}}
+/* the photos wait with the lights down and light up one at a time: under the mouse, under the keyboard, or, on touch
+   screens, as they pass the middle of the screen (main.js adds .lit). --dark is how far down the lights are */
+.events{--dark:brightness(.3) saturate(.45)}
+@media (hover:hover){.shot:not(:hover,:focus-visible) img{filter:var(--dark)}}
+@media (hover:none){.js .shot:not(.lit,:focus-visible) img{filter:var(--dark)}}
 
 /* the photo viewer: the photos stand in one row that snaps, so a swipe, the arrows and the keys all move the same thing */
 .viewer{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--paper);overflow:clip;opacity:0;transition:opacity .28s,display .28s allow-discrete,overlay .28s allow-discrete}
