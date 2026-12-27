@@ -80,6 +80,10 @@
     [.32, 607, 145, 3.5, -40, .45], [.41, 709, 188, 3.28, -103, .08], [.49, 750, 266, 2.40, -162, -.38], [.57, 716, 319, 1.52, -210, -.38],
     [.65, 635, 342, .88, -257, -.25], [.73, 557, 342, .48, -320, -.12], [.81, 494, 335, .26, -355, -.08], [.90, 450, 326, .12, -365, -.04], [1, 430, 323, .025, -365, -.01]
   ];
+  /* On a phone the photo stands above the words, so the same moments get a path of their own there: x and y in shares of the screen. It sweeps
+     to the edge, crosses the whole width and comes back to the logos, smaller, over a longer scroll. While it is free it is pinned to the
+     screen, so the jumps of a finger's scroll do not shake it, and it never flies faster than the eye can follow, even after a flick */
+  var SLIM = [0, 0, [.66, .165], [.74, .205], [.71, .28], [.53, .35], [.30, .40], [.17, .475], [.23, .555]];
   var OFF = .065, BEHIND = 8, STAGE = 720 / 1872;   // time it leaves the hand, the row where it meets the logos, size of the photo on the stage
   var PAPER = [   // a folded dart: corners as nose, height, wing; colour of the sheet
     { v: [[1.13, 0, 0], [-.86, .07, -.78], [-.56, 0, -.065]], c: [211, 190, 161] },
@@ -94,7 +98,7 @@
   var flight = $('.flight'), sky = $('canvas', flight), pen = sky.getContext('2d'), figure = $('.portrait'), pieces = all('.portrait img,.flight img');
   var held = $('.held', flight), shade = $('.shade', flight), thumb = $('.thumb', flight);
   var HELD = { heading: -.382, depth: -.561, roll: 56.5, x: 4, y: -8.9 };   // the pose that covers the airplane of the photo, so the exchange in his hand is not seen
-  var route = null, air = 0, flying = false, flownAt = 0;
+  var route = null, air = 0, pace = 0, tall = 0, across = 0, flying = false, flownAt = 0;
 
   function rise(a, b, p) { return ease((p - a) / (b - a)); }
   function dot3(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
@@ -113,7 +117,7 @@
       return (2 * ttt - 3 * tt + 1) * v + (ttt - 2 * tt + t) * m + (3 * tt - 2 * ttt) * w + (ttt - tt) * n;
     });
   }
-  function scrolled(p) { return .35 * (p - OFF) / (1 - OFF) + .65 * rise(OFF, .84, p); }   // share of the scroll at a time of the flight
+  function scrolled(p) { var even = upright.matches ? .7 : .35; return even * (p - OFF) / (1 - OFF) + (1 - even) * rise(OFF, .84, p); }   // share of the scroll at a time of the flight
   function timeAt(share) {   // and back
     var a = OFF, b = 1;
     for (var i = 0; i < 18; i++) { var m = (a + b) / 2; if (scrolled(m) < share) a = m; else b = m; }
@@ -123,15 +127,21 @@
   function layRoute() {
     route = null;
     if (!motion()) return;
-    var W = root.clientWidth, H = innerHeight, up = scrollY, f = figure.getBoundingClientRect(), w = wall.getBoundingClientRect(), row = $('li', wall).offsetHeight;
+    var slim = upright.matches, W = root.clientWidth;
+    if (!slim || W !== across || Math.abs(innerHeight - tall) > tall * .25) { across = W; tall = innerHeight; }   // the address bar of a phone comes and goes: the path stays
+    var H = tall, up = scrollY, f = figure.getBoundingClientRect(), w = wall.getBoundingClientRect(), row = $('li', wall).offsetHeight;
     var k = f.height / 1386, g = k / STAGE, x0 = (rtl ? f.right : W - f.left) - 684 * k, y0 = f.top + up + 131 * k, top = w.top + up;
-    var wide = (W * (upright.matches ? .74 : .78) - x0) / 407, end = top + row * .53 - H * .54, size = 36 * g;
+    var wide = (W * (upright.matches ? .74 : .78) - x0) / 407, end = top + row * .53 - H * (slim ? .42 : .54), size = 36 * g;
     var meet = top - end * scrolled(FLIGHT[BEHIND][0]);
     var cols = getComputedStyle(wall).gridTemplateColumns.split(' ').length, tile = w.width / cols, left = rtl ? w.left : W - w.right;
     var goal = left + (Math.floor((x0 + 87 * wide - left) / tile) + .5) * tile, from = x0 + (FLIGHT[BEHIND][1] - 343) * wide;   // it ends behind the middle of a logo
+    if (slim) { goal = left + tile * (Math.floor(cols / 2) + .5); from = goal - tile * .8; }
     var rows = FLIGHT.map(function (m, i) {
       var r = m.slice(), y = m[2];
-      if (i < BEHIND) {
+      if (slim && r[3] > 1) r[3] = 1 + (r[3] - 1) * .42;
+      if (slim && i > 1 && i < BEHIND) {
+        r[1] = SLIM[i][0] * W; r[2] = Math.max(SLIM[i][1] * H, head.offsetHeight + size * r[3] * .7);
+      } else if (i < BEHIND) {
         r[1] = x0 + (m[1] - 343) * wide;
         r[2] = y0 + (y - 179) * (y < 179 ? g : (meet - y0) / (342 - 179));
         if (i > 1) r[2] = Math.max(r[2], head.offsetHeight + size * m[3] * .88);   // clear of the bar at the top
@@ -141,10 +151,12 @@
       }
       return r;
     });
-    route = { rows: rows, end: end, k: k, g: g, x: x0, y: y0, size: size, half: Math.ceil(size * 3.5 * 1.7) };
+    route = { rows: rows, course: slim ? rows : FLIGHT, slim: slim, end: end, k: k, g: g, x: x0, y: y0, size: size, half: Math.ceil(size * 3.5 * 1.7) };
     flight.style.height = w.bottom + up + 'px';
+    sky.style.position = slim ? 'sticky' : '';
     route.dots = Math.min(devicePixelRatio || 1, 2);
-    sky.width = sky.height = 2 * route.half * route.dots;
+    var side = 2 * route.half * route.dots;
+    if (sky.width !== side) sky.width = sky.height = side;
     sky.style.width = sky.style.height = 2 * route.half + 'px';
   }
 
@@ -155,7 +167,7 @@
     pen.drawImage(img, -96, -55, 196, 110); pen.restore();
   }
   function drawPlane(p, at, scroll) {
-    var a = sample(FLIGHT, p + .003), b = sample(FLIGHT, Math.max(p - .003, 0)), size = route.size * at[3], gone = Math.hypot(at[1] - route.x, scroll + at[2] - route.y) / route.k;
+    var a = sample(route.course, p + .003), b = sample(route.course, Math.max(p - .003, 0)), size = route.size * at[3], gone = Math.hypot(at[1] - route.x, scroll + at[2] - route.y) / route.k;
     var grip = 1 - rise(.072, .14, p), k = route.k, heading = mix(Math.atan2(a[2] - b[2], a[1] - b[1]), HELD.heading, grip);
     // the nose follows the path; banking is a roll around the line from nose to tail
     var f = unit3([Math.cos(heading), Math.sin(heading), mix(at[5], HELD.depth, grip)]), s = unit3(cross([0, 0, 1], f)), n = unit3(cross(f, s)), roll = mix(at[4], HELD.roll, grip) * Math.PI / 180;
@@ -197,17 +209,28 @@
       layer(shade, hx, hy, clamp(1 - gone / 22)); layer(thumb, hx, hy, 1);
     }
   }
+  function chase(to, dt) {   // phones: a soft spring behind the finger, with a top speed
+    var top = to === 1 && scrollY > route.end + tall * .6 ? 2.6 : .62;   // shares a second; quicker once the reader has left the logos behind
+    for (var n = Math.ceil(dt / .008), h = dt / n; n--;) {
+      pace = Math.max(-top, Math.min(top, pace + (100 * (to - air) - 20 * pace) * h));
+      air = clamp(air + pace * h);
+    }
+    if (Math.abs(to - air) < .0004 && Math.abs(pace) < .02) { air = to; pace = 0; }
+  }
   function fly(now) {
     var ready = route && pieces.every(function (i) { return i.complete && i.naturalWidth; });
     var to = ready ? clamp(scrollY / route.end) : 0;
-    air = ready ? air + (to - air) * (1 - Math.exp(-Math.min(now - flownAt, 50) / 90)) : 0;
-    if (Math.abs(to - air) < .0004) air = to;
+    if (ready && route.slim) chase(to, clamp((now - flownAt) / 50) * .05 + .001);
+    else air = ready ? air + (to - air) * (1 - Math.exp(-Math.min(now - flownAt, 50) / 90)) : 0;
+    if (!(ready && route.slim) && Math.abs(to - air) < .0004) air = to;
     flownAt = now;
     root.classList.toggle('aloft', air > 0);
     sky.style.visibility = air < 1 ? 'visible' : 'hidden';
     if (air > 0 && air < 1) {
       var p = timeAt(air), at = sample(route.rows, p), scroll = air * route.end;
-      drawPlane(p, at, scroll);
+      var free = route.slim ? rise(.066, .115, p) * (1 - rise(.60, .74, p)) : 0;   // on a phone: 0 = on the page, with his hand or the logos; 1 = on the screen
+      if (route.slim) { scroll = (scroll - scrollY) * (1 - free); drawPlane(p, at, scroll + scrollY); }
+      else drawPlane(p, at, scroll);
       sky.style.transform = 'translate(' + (at[1] - route.half).toFixed(2) + 'px,' + (at[2] + scroll - route.half).toFixed(2) + 'px)';
     }
     if (air !== to && motion()) requestAnimationFrame(fly); else flying = false;
