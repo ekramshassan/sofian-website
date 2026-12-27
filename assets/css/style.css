@@ -59,10 +59,13 @@ html:not(.js) .rings,html:not(.js) .orbit{display:none}
 .nav a:not(.pill){background:linear-gradient(var(--azure),var(--azure)) no-repeat 50% calc(100% - .3rem)/0 3px;transition:background-size .3s var(--ease)}
 .nav a:not(.pill):hover,.nav a[aria-current]:not(.pill){background-size:100% 3px}
 .pill{border:1.5px solid var(--paper);border-radius:99px;padding:.5rem 1.35rem;font-weight:600;font-size:.98rem;transition:.2s}
+.pill[aria-current]{border-color:var(--azure);color:var(--azure)}
 .pill:hover{background:var(--azure);border-color:var(--azure);color:var(--bg)}
 .go{display:inline-block;background:var(--royal);color:var(--white);border-radius:99px;padding:.8rem 2rem;font:700 1.08rem/1.5 var(--display);transition:background .25s,color .25s}
 .go:hover{background:var(--paper);color:var(--bg)}
 .menu{display:none;font:600 .98rem var(--text);color:inherit;background:none;border:1.5px solid var(--paper);border-radius:99px;padding:.5rem 1.2rem;min-height:2.75rem;cursor:pointer}
+
+@media (min-width:1001px){.js .nav a[href="#contact"]{display:none}}   /* the round button beside the menu opens the same section */
 
 /* ---------- Hero ---------- */
 .hero{position:relative;min-height:100svh;overflow:clip}
@@ -77,7 +80,7 @@ html[lang=ar] h1{line-height:1.62;white-space:nowrap}
 .acts{display:flex;flex-wrap:wrap;gap:1rem;margin-top:clamp(1.5rem,2.6vw,2.4rem)}
 .facts{display:flex;flex-wrap:wrap;gap:1.25rem clamp(1.5rem,3vw,3rem);margin-top:clamp(1.75rem,3.2vw,2.9rem)}
 .facts dt{font:700 1.15rem/1.5 var(--display)}
-.facts dd{color:var(--mute);font-size:.98rem}
+.facts dd{color:var(--mute);font-size:1.08rem}
 .hero-copy{position:relative}
 /* the approved photo, large and low, well clear of the headline. Sofian and the chair always show whole; the pile at the outer edge may run off the screen */
 .portrait{position:absolute;margin:0;bottom:-3.75rem;left:68.5%;translate:-42.2% 0;height:min(calc(100svh - var(--header) - .35rem),60vw);aspect-ratio:1872/1386}
@@ -130,7 +133,7 @@ html:not([dir=rtl]) .flight{transform:scaleX(-1)}
 .steps h3{font-size:clamp(3.2rem,7.4vw,8.5rem);line-height:1.25}
 html[lang=en] .steps h3{letter-spacing:-.045em;line-height:1}
 .steps p{font-size:clamp(1.1rem,1.7vw,1.5rem);margin-top:.35em}
-.motion .method{height:290vh}   /* 100vh of stage, then 38vh of scroll for each of the five stages */
+.motion .method{height:240vh}   /* 100vh of stage, then 28vh of scroll for each of the five stages: enough to read, short enough not to hold the page */
 .motion .method .stage{position:sticky;top:0;height:100vh;height:100svh}
 html:not(.motion) .logos .rings{display:none}
 /* one group beside him: the title, then the ring with the stage inside it, all on one middle line. The words are sized from the ring (cqi), so they always fit it */
@@ -145,15 +148,15 @@ html:not(.motion) .logos .rings{display:none}
 .orbit .on{fill:var(--azure);fill-opacity:1}
 .motion .steps{padding:0;gap:0}
 .motion .player{position:absolute;margin:0;inset:var(--header) 0 0;width:100%;height:calc(100% - var(--header));object-fit:cover;object-position:0 100%}
-.motion .steps li{grid-area:1/1;align-self:center;opacity:0;transform:translateY(1.1rem);visibility:hidden;transition:opacity .15s,transform 0s .15s,visibility 0s .15s}
+.motion .steps li{grid-area:1/1;align-self:center;opacity:0;transform:translateY(1.1rem);visibility:hidden;transition:opacity .11s,transform 0s .11s,visibility 0s .11s}
 /* one stage leaves before the next arrives, so two titles are never on screen together, in either direction or at any speed */
-.motion .steps li.on{opacity:1;transform:none;visibility:visible;transition:opacity .3s .16s,transform .5s .16s var(--ease),visibility 0s .16s}
-.motion .steps p{font-size:clamp(.85rem,4.2cqi,1.5rem);max-width:21em;margin-inline:auto;text-wrap:balance}
+.motion .steps li.on{opacity:1;transform:none;visibility:visible;transition:opacity .25s .12s,transform .4s .12s var(--ease),visibility 0s .12s}
+.motion .steps p{font-size:clamp(1rem,4.6cqi,1.6rem);max-width:21em;margin-inline:auto;text-wrap:balance}
 .motion .steps h3{font-size:14.5cqi}
 [dir=rtl].motion .steps h3{font-size:10.6cqi;white-space:nowrap}   /* the longest Arabic title stays inside the ring */
 html[lang=en].motion .steps p{max-width:17em}
 .motion .bars{display:flex;gap:.75rem;justify-content:center;position:absolute;bottom:1.75rem;inset-inline:50vw 0;padding-inline:var(--gutter)}
-.bars button{display:flex;flex-direction:column;flex:1 1 0;max-width:7.5rem;padding:.5rem 0 .35rem;text-align:center;border:0;background:none;color:var(--mute);font:600 .92rem/1.5 var(--text);cursor:pointer;transition:color .2s}
+.bars button{display:flex;flex-direction:column;flex:1 1 0;max-width:7.5rem;padding:.5rem 0 .35rem;text-align:center;border:0;background:none;color:var(--mute);font:600 1.02rem/1.5 var(--text);cursor:pointer;white-space:nowrap;transition:color .2s}
 .bars button:hover{color:var(--paper)}.bars [aria-current]{color:var(--azure)}
 .bars i{height:4px;margin-bottom:.7rem;border-radius:4px;background:linear-gradient(var(--azure),var(--azure)) no-repeat 0/calc(var(--p,0)*100%) 100%,#4a4a51}
 [dir=rtl] .bars i{background-position:100% 0}
@@ -192,7 +195,7 @@ html:not(.motion) .lane ul[aria-hidden]{display:none}
 /* ---------- Work ---------- */
 .work{padding-block:var(--space)}
 .sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem 3rem;margin-bottom:clamp(2.5rem,5vw,4.5rem)}
-.sec-head p{color:var(--mute);font-size:1.2rem;padding-bottom:.6em;text-wrap:balance}
+.sec-head p{color:var(--mute);font-size:1.3rem;padding-bottom:.6em;text-wrap:balance}
 /* a row that scrolls sideways by touch, trackpad, keyboard or the two arrows. The page itself never locks */
 .work .sec-head{margin-bottom:clamp(1.5rem,2.4vw,2.25rem);align-items:center;gap:.5rem 2rem}.work .sec-head p{flex:1 1 0;min-width:7rem;padding:0}
 .turn{display:flex;align-items:center;gap:1rem}
@@ -227,11 +230,11 @@ html:not(.js) .turn{display:none}
 .field{color:var(--azure);font-weight:600}
 .case h3{font-size:clamp(1.6rem,2.3vw,2.2rem);line-height:1.16;letter-spacing:-.03em;margin-top:.25em}
 .study{display:flex;gap:1.5rem}.study>div{flex:1 1 0;min-width:0}.study>div:last-child{flex-grow:1.5}
-.study dt{color:var(--mute);font-size:.95rem;line-height:1.6;margin-bottom:.35rem}
-.study dd{font-size:1.02rem;line-height:1.6;text-wrap:pretty}
+.study dt{color:var(--mute);font-size:1.05rem;line-height:1.6;margin-bottom:.35rem}
+.study dd{font-size:1.12rem;line-height:1.6;text-wrap:pretty}
 .study li+li{margin-top:.1rem}
 .figure strong{display:block;color:var(--volt);font:800 clamp(3.6rem,5.4vw,5.25rem)/.9 var(--display);letter-spacing:-.045em;white-space:nowrap}
-.figure span{display:block;font-size:.98rem;margin-top:.5rem}
+.figure span{display:block;font-size:1.08rem;margin-top:.5rem}
 
 /* ---------- Campaigns: three frames from the real films, each opens its details (main.js) ---------- */
 .ads{padding-block:0 var(--space)}
@@ -249,7 +252,7 @@ html:not(.js) .turn{display:none}
 .ad h3{font-size:clamp(1.7rem,2.5vw,2.4rem);line-height:1.3}
 .ad h3 :lang(en){letter-spacing:-.02em}
 .ad-text{display:flex;flex-direction:column;justify-content:space-between;gap:1.1rem;padding:1.35rem clamp(1.25rem,1.9vw,1.9rem) 1.6rem}
-.ad-text p{color:var(--mute);line-height:1.65}
+.ad-text p{color:var(--mute);font-size:1.16rem;line-height:1.65}
 .ad-view{display:flex;align-items:center;gap:.6rem;font-weight:600}
 .ad-view svg{width:1.35rem;fill:none;stroke:var(--azure);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:translate .35s var(--ease)}
 [dir=rtl] .ad-view svg{transform:scaleX(-1)}
@@ -267,7 +270,7 @@ html:not(.js) .turn{display:none}
 .ad-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ad-shot img[src*=damas]{object-position:0 0}   /* keeps the logo in the corner of the frame whole */
 .film{position:absolute;inset:0;width:100%;display:flex;align-items:end;gap:.9rem;padding:1.5rem;border:0;background:linear-gradient(to top,rgb(10 10 11/.9),transparent 45%);color:var(--white);font:600 1.05rem/1.4 var(--text);text-align:start;cursor:pointer}
-.film small{display:block;font-weight:400;font-size:.88rem}
+.film small{display:block;font-weight:400;font-size:1rem}
 .film:focus-visible{outline-offset:-6px;border-radius:1.5rem}
 .ad-shot iframe{position:absolute;inset:0;margin:auto;border:0;height:100%;aspect-ratio:9/16;max-width:100%}
 .ad-shot.wide iframe{width:100%;height:auto;aspect-ratio:16/9}
@@ -275,10 +278,10 @@ html:not(.js) .turn{display:none}
 .ad-more{max-height:calc(var(--tall) - 2px);overflow-y:auto;overscroll-behavior:contain;align-self:center;padding:clamp(1.5rem,3.2vw,3rem)}
 .ad-more h2{font-size:clamp(2rem,3.4vw,3rem);padding-inline-end:3rem;outline:0}
 .ad-title{font:600 1.35rem/1.5 var(--display);margin-top:.35rem}
-.ad-more>p:not(.acts,.ad-title){margin-top:1rem;font-size:1.08rem}
+.ad-more>p:not(.acts,.ad-title){margin-top:1rem;font-size:1.16rem}
 .ad-more dl{margin-top:1.4rem}
 .ad-more dl div{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:.1rem 1.25rem;padding-block:.75rem;border-top:1px solid var(--rule)}
-.ad-more dt{color:var(--mute);font-size:.98rem;padding-top:.1em}
+.ad-more dt{color:var(--mute);font-size:1.06rem;padding-top:.1em}
 .ad-more .acts{margin-top:1.4rem;gap:.75rem}
 .ad-more .go{font-size:1rem;padding-inline:1.5rem}
 .ad-more .pill{display:block;padding-block:.7rem}
@@ -290,12 +293,12 @@ html:not(.js) .turn{display:none}
 
 /* ---------- Content samples: whole pictures in one row, equal in height, each opens in the viewer ---------- */
 .ad-more .samples{padding-top:.9rem;border-top:1px solid var(--rule)}
-.samples-h{color:var(--mute);font-size:.98rem;line-height:1.6;margin-bottom:.6rem}
+.samples-h{color:var(--mute);font-size:1.06rem;line-height:1.6;margin-bottom:.6rem}
 .pics{display:flex;gap:.6rem;max-width:30rem}
 .pic{position:relative;display:block;flex:var(--r) 1 0;aspect-ratio:var(--r);border-radius:.6rem;overflow:clip}
 .pic::after{content:"";position:absolute;inset:0;border:1px solid rgb(245 241 234/.16);border-radius:inherit;transition:border-color .3s}
 .pic img{width:100%;height:100%;object-fit:cover}
-.credit{color:var(--mute);font-size:.9rem;line-height:1.6;margin-top:.7rem;text-wrap:pretty}
+.credit{color:var(--mute);font-size:1.02rem;line-height:1.65;margin-top:.7rem;text-wrap:pretty}
 .pic[hidden]{display:none}
 .hang .pic{border-radius:1rem}.hang .shots{inset:1rem 1rem auto auto}
 @media (hover:hover){.pic:hover::after{border-color:var(--azure);border-width:2px}}
@@ -317,8 +320,8 @@ html[lang=en] .tab{letter-spacing:-.025em}
 .say{font:600 clamp(1.2rem,1.7vw,1.6rem)/1.5 var(--display);max-width:34em;margin-block:.35rem clamp(1.5rem,2.4vw,2.25rem);text-wrap:balance}
 html[lang=en] .say{line-height:1.35;letter-spacing:-.015em}
 .page b{font:700 1.15rem/1.4 var(--display)}
-.page b+span{color:#55565c;line-height:1.5}
-.page .credit{color:#55565c;margin-top:clamp(1.2rem,2vw,1.75rem)}
+.page b+span{color:#4a4b51;font-size:1.16rem;line-height:1.5}
+.page .credit{color:#4a4b51;margin-top:clamp(1.2rem,2vw,1.75rem)}
 @media (min-width:861px){
   .js .file{grid-template-columns:minmax(0,.8fr) minmax(0,2fr);grid-template-rows:repeat(4,auto) 1fr;gap:0 clamp(2rem,4vw,4.5rem)}
   .js .tab{grid-column:1}
@@ -379,19 +382,19 @@ html[lang=en] .say{line-height:1.35;letter-spacing:-.015em}
 .now h3{font-size:11cqw;font-weight:800;line-height:1.35;margin-top:.1em}
 html[lang=en] .now h3{font-size:9.7cqw;line-height:1.1;letter-spacing:-.04em;margin-top:.25em}
 .now div p:last-child{margin-top:.7rem;line-height:1.6;max-width:30em;text-wrap:pretty}
-/* the list is one close block that sits low and ends level with the card. It opens with the current role, larger than the earlier ones */
-.path{display:grid;align-content:end}
-.path li,.qual{display:grid;grid-template-columns:10.25rem minmax(0,1fr);gap:.1rem 1.25rem;font-size:1rem}
-@media (max-width:1000px){.path li,.qual{grid-template-columns:minmax(0,1fr)}}
-.path li{align-content:start;padding-block:.95rem;border-bottom:1px solid var(--rule)}
-.path .when{color:var(--mute);line-height:1.75}
-.path h3{font-size:clamp(1.12rem,1.35vw,1.25rem);line-height:1.35}
+/* the list starts level with the top of the card and ends level with its foot, its rows sharing the height. It opens with the current role, larger than the earlier ones */
+.path{display:grid;grid-template-rows:auto}
+.path li,.qual{display:grid;grid-template-columns:11.5rem minmax(0,1fr);gap:.1rem 1.25rem;font-size:1.1rem}
+@media (max-width:1200px){.path li,.qual{grid-template-columns:minmax(0,1fr)}}
+.path li{align-content:center;padding-block:1rem;border-bottom:1px solid var(--rule)}
+.path .when{color:var(--mute);font-size:1.05rem;line-height:1.75;white-space:nowrap}
+.path h3{font-size:clamp(1.2rem,1.5vw,1.4rem);line-height:1.35}
 [dir=rtl] .path h3{line-height:1.45}
-.path .top{padding-block:.2rem 1.6rem}.path .top .when{color:var(--paper);font-weight:600;line-height:clamp(1.75rem,3.2vw,3rem)}
+.path .top{align-content:start;padding-block:.2rem 1.6rem}.path .top .when{color:var(--paper);font-weight:600;line-height:clamp(1.75rem,3.2vw,3rem)}
 .path .top h3{font-size:clamp(1.5rem,2.5vw,2.35rem);line-height:1.3}.path .top .org{font-size:1.25rem;margin-top:.25rem}
 .org{color:var(--azure);font-weight:600}
 .now .org{margin-top:.3rem;color:#a9c4ff;font-size:clamp(1.25rem,1.7vw,1.55rem);line-height:1.45}
-.path .org+p{color:var(--mute);line-height:1.55;margin-top:.15rem;text-wrap:pretty}
+.path .org+p{color:var(--mute);line-height:1.65;margin-top:.25rem;text-wrap:pretty}
 .qual{grid-column:2;padding-top:.95rem}
 .qual dt{color:var(--mute)}.qual dd{font-weight:600}
 
@@ -405,11 +408,11 @@ html[lang=en] .now h3{font-size:9.7cqw;line-height:1.1;letter-spacing:-.04em;mar
 .tally dl div::after{content:"";position:absolute;inset:0 0 auto;border-top:3px dotted #4a4a50}
 .tally dd{order:-1;color:var(--volt);font:800 clamp(3.4rem,6vw,5.75rem)/1 var(--display);letter-spacing:-.03em}
 .tally dt{font-size:1.15rem;font-weight:600;line-height:1.5;margin-top:.7rem}
-.tally .note{order:1;color:var(--mute);font:400 .98rem/1.6 var(--text);letter-spacing:0;margin-top:.15rem}
+.tally .note{order:1;color:var(--mute);font:400 1.08rem/1.6 var(--text);letter-spacing:0;margin-top:.15rem}
 /* while a number counts, each real digit keeps its place unseen and the turning one is drawn over it */
 .digit{display:inline-block;position:relative;color:transparent}
 .digit::before{content:attr(data-n);position:absolute;inset:0 -.5em;text-align:center;color:var(--volt)}
-.motion .tally dl div::after{clip-path:inset(-2px 100% -2px 0);transition:clip-path 1.2s .1s var(--ease)}
+.motion .tally dl div::after{clip-path:inset(-2px 100% -2px 0);transition:clip-path .8s var(--ease)}
 [dir=rtl].motion .tally dl div::after{clip-path:inset(-2px 0 -2px 100%)}
 .motion .tally dl div.in::after,[dir=rtl].motion .tally dl div.in::after{clip-path:inset(-2px 0)}
 
@@ -421,16 +424,16 @@ html[lang=en] .now h3{font-size:9.7cqw;line-height:1.1;letter-spacing:-.04em;mar
 /* the photo melts into the page black towards the floor: a fade laid over it, the file stays as supplied */
 .seat{grid-area:1/2;isolation:isolate;container-type:inline-size;width:min(100%,(100svh - var(--header) - 2rem)*1062/1597);aspect-ratio:1062/1597;justify-self:center;align-self:start;position:sticky;top:calc(var(--header) + 1rem)}
 .seat img{--melt:linear-gradient(to top,rgb(0 0 0/.16) 3%,rgb(0 0 0/.36) 9%,rgb(0 0 0/.6) 17%,rgb(0 0 0/.83) 26%,rgb(0 0 0/.96) 34%,#000 41%);-webkit-mask-image:var(--melt);mask-image:var(--melt);display:block;width:100%;height:100%}
-/* the squares of the Career portrait, on the same six-column grid: --x and --y count cells, --s is the side. The first three stand behind him, the rest in front, clear of the face and hands */
-.seat i{--s:1;position:absolute;z-index:-1;left:calc(var(--x)*100cqw/6);top:calc(var(--y)*100cqw/6);width:calc(var(--s)*100cqw/6);height:calc(var(--s)*100cqw/6);background:var(--c);opacity:.5}
+/* the squares of the Career portrait, on the same six-column grid: --x and --y count cells, --s is the side. The first three stand behind him; only one small, faint one stands in front, by the foot */
+.seat i{--s:1;position:absolute;z-index:-1;left:calc(var(--x)*100cqw/6);top:calc(var(--y)*100cqw/6);width:calc(var(--s)*100cqw/6);height:calc(var(--s)*100cqw/6);background:var(--c);opacity:.35}
 .seat i:first-child{opacity:1}   /* the large one behind the shoulder keeps its full colour */
-.seat img~i{z-index:1;opacity:.3}
+.seat img~i{z-index:1;opacity:.18}
 .ledger{grid-area:1/1;border-top:1px solid var(--rule);counter-reset:row}
 .ledger li{position:relative;counter-increment:row;display:grid;grid-template-columns:clamp(2.4rem,4vw,3.75rem) minmax(0,1fr);align-items:baseline;align-content:start;row-gap:.3rem;padding-block:clamp(1.2rem,1.75vw,1.7rem)}
 .ledger li::before{content:counter(row,decimal-leading-zero);color:var(--steel);font-weight:600;font-variant-numeric:tabular-nums;transition:color .25s}
 .ledger li::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--rule)}
 .ledger h3{font-size:clamp(1.5rem,2.45vw,2.4rem);line-height:1.3;font-weight:700}
-.ledger p{grid-column:2;color:var(--mute);font-size:1.1rem;line-height:1.6;max-width:66ch;text-wrap:pretty}
+.ledger p{grid-column:2;color:var(--mute);font-size:1.2rem;line-height:1.65;max-width:66ch;text-wrap:pretty}
 /* Arabic letters stand larger at the same size, and their dots need clear air above the description */
 [dir=rtl] .ledger li{row-gap:.55rem}
 [dir=rtl] .ledger h3{font-size:clamp(1.5rem,2.15vw,2.2rem);line-height:1.4}
@@ -449,11 +452,11 @@ html[lang=en] .now h3{font-size:9.7cqw;line-height:1.1;letter-spacing:-.04em;mar
 .vow li::before{content:"";position:absolute;z-index:1;top:0;inset-inline-start:0;width:7px;height:7px;background:var(--spark);box-shadow:0 0 0 5px var(--deep);transition:background .4s,scale .5s var(--ease)}
 .vow h3{font-size:clamp(1.5rem,2.6vw,2.6rem);line-height:1.15;margin-bottom:.9rem}
 [dir=rtl] .vow h3{line-height:1.45;margin-bottom:.6rem}
-.vow p{font-size:1.12rem;line-height:1.6;max-width:30ch;text-wrap:balance}
+.vow p{font-size:1.24rem;line-height:1.65;max-width:30ch;text-wrap:balance}
 .vow h3,.vow p{transition:opacity .5s}
 .vow .autograph{position:absolute;z-index:-1;inset-inline-end:clamp(1.75rem,4vw,4rem);bottom:clamp(1.25rem,2vw,1.9rem);width:clamp(12rem,16vw,14.5rem);height:auto;fill:var(--paper);opacity:.32;clip-path:inset(-5% calc(102% - var(--p)*104%) -5% -2%);transition:clip-path .5s ease-out}
 .motion .vow li:not(.on)::before{background:#8c9abf;scale:.75}
-.motion .vow li:not(.on) :is(h3,p){opacity:.62}
+.motion .vow li:not(.on) :is(h3,p){opacity:.78}
 @media (max-width:860px){
   .vow{padding:2.25rem 1.75rem}
   .vow ul{grid-template-columns:minmax(0,1fr);row-gap:2.75rem}
@@ -461,12 +464,12 @@ html[lang=en] .now h3{font-size:9.7cqw;line-height:1.1;letter-spacing:-.04em;mar
   .vow ul::after,[dir=rtl] .vow ul::after{transform-origin:top;scale:1 var(--p)}
   .vow li{padding:0;padding-inline-start:2rem}.vow li::before{top:.65rem}
 }
-@media (max-width:600px){.vow{padding:1.9rem 1.4rem}.vow .autograph{inset-inline-end:.9rem;bottom:.6rem;width:8rem;opacity:.26}.vow h3{font-size:1.4rem}.vow p{font-size:1.05rem}}
+@media (max-width:600px){.vow{padding:1.9rem 1.4rem 3.6rem}.vow .autograph{inset-inline-end:.9rem;bottom:.6rem;width:8rem;opacity:.26}.vow h3{font-size:1.4rem}.vow p{font-size:1.15rem}}
 
 /* ---------- Client words: cards that tilt one way, then the other, and overlap a little. A card on its own gets a blue sheet behind it ---------- */
 .said{padding-block:0 calc(var(--space) + 1rem);scroll-margin-top:calc(var(--header) + 1.5rem);overflow-x:clip}
 .said .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(2.5rem,4vw,4.5rem);align-items:center}
-.said .sec-head{display:block;margin:0}
+.said .sec-head{display:block;margin:0;align-self:start;position:sticky;top:calc(var(--header) + 2.5rem)}   /* the title stays beside the cards, so the menu link always lands on it */
 .said h2 span{display:block}
 .said .sec-head p{margin-top:1rem;padding:0}
 .said li{--sheet:var(--paper);--ink:var(--bg);--soft:#4a4c55;--pill:var(--white);position:relative;rotate:-3deg}
@@ -475,7 +478,7 @@ html[lang=en] .now h3{font-size:9.7cqw;line-height:1.1;letter-spacing:-.04em;mar
 /* the card under the mouse straightens and comes forward; on touch screens it is the one in the middle (main.js adds .lit).
    ::after keeps the corners of the tilted card inside the hover area, so the card doesn't flicker at its edges */
 @media (prefers-reduced-motion:no-preference){
-  .said li{z-index:0;transition:rotate .6s var(--ease),scale .6s var(--ease),z-index 0s .35s}
+  .said li{z-index:0;transition:rotate .45s var(--ease),scale .45s var(--ease),z-index 0s .25s}
   .said li:hover::after{content:"";position:absolute;z-index:-1;inset:-1.4rem -.8rem}
   .said ul li:is(:hover,.lit){z-index:2;rotate:0deg;scale:1.02;transition-delay:0s}
 }
@@ -485,13 +488,13 @@ html[lang=en] .now h3{font-size:9.7cqw;line-height:1.1;letter-spacing:-.04em;mar
 .said img{width:4.5rem;height:4.5rem;border-radius:50%;border:2px solid var(--ink)}
 .said b,.said figcaption span{display:block}
 .said b{font:700 1.3rem/1.45 var(--display)}
-.said figcaption span{color:var(--soft);line-height:1.45;text-wrap:balance}
+.said figcaption span{color:var(--soft);font-size:1.12rem;line-height:1.5;text-wrap:balance}
 .said a{background:var(--pill);color:var(--bg);font-weight:600;border-radius:99px;padding:.6rem 1.15rem;box-shadow:0 .3rem .9rem rgb(0 0 0/.16);transition:background .2s,color .2s}
 @media (hover:hover){.said a:hover{background:var(--bg);color:var(--white)}}
-/* A client who keeps name and picture private: neutral shapes under a blur, nothing real behind them */
-.said .veil{display:block;overflow:hidden}
-.said figcaption>.veil{width:4.5rem;height:4.5rem;border-radius:50%;border:2px solid var(--ink);background:#8d96ad}
-.said figcaption>.veil::before{content:"";display:block;height:100%;background:radial-gradient(circle at 50% 38%,#e3e6ee 0 21%,#0000 22%),radial-gradient(ellipse at 50% 104%,#e3e6ee 0 41%,#0000 42%);filter:blur(4px)}
+/* A client who keeps name and picture private: a plain neutral figure and the words "name withheld" */
+.said figcaption>.veil{width:4.5rem;height:4.5rem;border-radius:50%;border:2px solid var(--ink);background:#8d96ad;display:block;overflow:hidden}
+.said .withheld{font-size:1.15rem;font-weight:600}
+.said figcaption>.veil::before{content:"";display:block;height:100%;background:radial-gradient(circle at 50% 38%,#e3e6ee 0 21%,#0000 22%),radial-gradient(ellipse at 50% 104%,#e3e6ee 0 41%,#0000 42%)}
 .said figcaption div .veil{width:9.5rem;max-width:100%;height:1.9rem;overflow:visible}
 .said figcaption div .veil::before{content:"";display:block;height:1.05rem;translate:0 .35rem;border-radius:.5rem;background:linear-gradient(90deg,currentColor 0 38%,#0000 38% 44%,currentColor 44%);opacity:.6;filter:blur(5px)}
 .said blockquote{margin:clamp(1.2rem,2vw,1.8rem) 0 0}
@@ -499,9 +502,11 @@ html[lang=en] .now h3{font-size:9.7cqw;line-height:1.1;letter-spacing:-.04em;mar
 [lang=en] .said blockquote p:not(.orig){font-size:clamp(1.2rem,1.55vw,1.48rem)}
 .said li:only-child blockquote p{font-size:clamp(1.55rem,2.7vw,2.6rem);line-height:1.25}
 [dir=rtl] .said blockquote p,[dir=rtl] .said li:only-child blockquote p{line-height:1.6}
-.said blockquote .orig,.said li:only-child blockquote .orig{font:400 1.05rem/1.7 var(--text);text-align:start;margin-top:.8rem;color:var(--soft)}
-@media (max-width:860px){.said .wrap{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:600px){.said blockquote p{text-align:start}.said figcaption{grid-template-columns:auto minmax(0,1fr)}.said a{grid-column:1/-1;justify-self:start;padding-block:.5rem}.said img,.said figcaption>.veil{width:3.75rem;height:3.75rem}.said .orig bdi{display:block}.said li{rotate:-2deg}.said li:nth-child(even){rotate:2deg}.said li:only-child::before{rotate:4.5deg}}
+.said blockquote .orig,.said li:only-child blockquote .orig{font:400 1.12rem/1.75 var(--text);text-align:start;margin-top:.8rem;color:var(--soft)}
+.said .orig bdi{display:block}   /* the Arabic original keeps its own line and its own right-hand edge */
+@media (min-width:861px) and (max-width:1200px){.said blockquote p{text-align:start}}   /* narrow cards: justified lines would open gaps between the words */
+@media (max-width:860px){.said .wrap{grid-template-columns:minmax(0,1fr)}.said .sec-head{position:static}}
+@media (max-width:600px){.said blockquote p{text-align:start}.said figcaption{grid-template-columns:auto minmax(0,1fr)}.said a{grid-column:1/-1;justify-self:start;padding-block:.5rem}.said img,.said figcaption>.veil{width:3.75rem;height:3.75rem}.said li{rotate:-2deg}.said li:nth-child(even){rotate:2deg}.said li:only-child::before{rotate:4.5deg}}
 
 /* ---------- Events: an uneven journal spread. The first event leads on the wide side, the second stands tall beside it,
    the third lies under the first. The pattern repeats every three, so a new event only needs a new <li> ---------- */
@@ -518,13 +523,13 @@ html[lang=en] .now h3{font-size:9.7cqw;line-height:1.1;letter-spacing:-.04em;mar
 .shot img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:scale .7s var(--ease),filter .45s}
 .shot:first-child{grid-column:1/-1;aspect-ratio:4/3;border-radius:clamp(1.5rem,2.4vw,2.25rem)}
 .shot:first-child img{object-position:50% 50%}
-.shots{position:absolute;bottom:1.1rem;inset-inline-end:1.1rem;padding:.3rem .95rem;border-radius:99px;background:rgb(10 10 11/.72);color:var(--white);font-size:.92rem;font-weight:600;line-height:1.6}
+.shots{position:absolute;bottom:1.1rem;inset-inline-end:1.1rem;padding:.3rem .95rem;border-radius:99px;background:rgb(10 10 11/.72);color:var(--white);font-size:1rem;font-weight:600;line-height:1.6}
 .event-text{grid-column:1;grid-row:2;align-self:start}
 .event h3{font-size:clamp(1.5rem,2.3vw,2.2rem);line-height:1.2;margin-block:.3rem .7rem}
 .nb{white-space:nowrap}
 html[lang=en] .event h3{letter-spacing:-.025em}
 [dir=rtl] .event h3{line-height:1.45}
-.event-text>p:not(.field){color:var(--mute);line-height:1.65;max-width:56ch;text-wrap:pretty}
+.event-text>p:not(.field){color:var(--mute);font-size:1.16rem;line-height:1.7;max-width:56ch;text-wrap:pretty}
 .post{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;padding-block:.7rem;margin-top:.35rem;transition:color .25s}
 .post svg{width:1.2rem;fill:none;stroke:var(--azure);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:translate .35s var(--ease)}
 .post:hover{color:var(--azure)}.post:hover svg{translate:.15rem -.15rem}
@@ -539,9 +544,9 @@ html[lang=en] .event h3{letter-spacing:-.025em}
 .event:nth-child(3n) .event-text{grid-column:2;grid-row:1;align-self:center}
 .event.paper .shot:first-child{aspect-ratio:720/470}   /* a document is always shown whole */
 @media (hover:hover){.shot:hover::after{border-color:var(--azure)}.shot:hover img{scale:1.04}}
-/* the photos wait with the lights down and light up one at a time: under the mouse, under the keyboard, or, on touch
+/* the photos wait a little dimmed, every detail readable, and light up one at a time: under the mouse, under the keyboard, or, on touch
    screens, as they pass the middle of the screen (main.js adds .lit). --dark is how far down the lights are */
-.events{--dark:brightness(.3) saturate(.45)}
+.events{--dark:brightness(.68) saturate(.82)}
 @media (hover:hover){.shot:not(:hover,:focus-visible) img{filter:var(--dark)}}
 @media (hover:none){.js .shot:not(.lit,:focus-visible) img{filter:var(--dark)}}
 
@@ -558,12 +563,12 @@ html[lang=en] .event h3{letter-spacing:-.025em}
 .mind-top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(1rem,1.7vw,1.75rem);row-gap:clamp(2.5rem,4vw,4rem)}
 .mind-copy{grid-column:1/8;grid-row:1;padding-top:clamp(1rem,4vw,4rem)}
 .mind .tag{color:var(--azure);font-weight:600;font-size:1.05rem}
-html[lang=en] .mind .tag{letter-spacing:.14em;font-size:.95rem}
+html[lang=en] .mind .tag{letter-spacing:.12em;font-size:1.02rem}
 .mind .tag::before{content:"";display:inline-block;width:.6rem;height:.6rem;background:var(--azure);vertical-align:.05em;margin-inline-end:.9rem}
 .mind h2{font-size:clamp(2.5rem,5.7vw,6.1rem);margin-block:.35em .3em}
 .mind h2 span{display:block}
 .mind .sub{font:600 clamp(1.3rem,2vw,2.05rem)/1.4 var(--display);color:var(--paper)}
-.mind .lead-in{color:var(--mute);font-size:1.12rem;max-width:35rem;margin-block:1.1rem .5rem;text-wrap:pretty}
+.mind .lead-in{color:var(--mute);font-size:1.22rem;line-height:1.75;max-width:37rem;margin-block:1.1rem .5rem;text-wrap:pretty}
 .mind-photos{display:contents}
 .mind .shot{border-radius:1.25rem}
 .mind .shot img{object-position:50% 50%}
@@ -573,8 +578,8 @@ html[lang=en] .mind .tag{letter-spacing:.14em;font-size:.95rem}
 .mind .tall img{object-position:50% 32%}
 .mind .credit{grid-column:1/-1;margin:-1.4rem 0 0;max-width:62ch}
 /* lights down in the navy of the site; under the mouse, or at the middle of a touch screen, the photo gets its own colours back */
-.mind{--dark:brightness(.42) saturate(.5)}
-.mind .shot::before{content:"";position:absolute;z-index:1;inset:0;background:#23438f;mix-blend-mode:color;opacity:.55;transition:opacity .6s;pointer-events:none}
+.mind{--dark:brightness(.68) saturate(.75)}
+.mind .shot::before{content:"";position:absolute;z-index:1;inset:0;background:#23438f;mix-blend-mode:color;opacity:.32;transition:opacity .6s;pointer-events:none}
 .mind .shot img{transition:scale 1.1s var(--ease),filter .6s}
 .mind .shot:focus-visible::before,.mind .shot.lit::before{opacity:0}
 @media (hover:hover){.mind .shot:hover::before{opacity:0}}
@@ -592,10 +597,10 @@ html[lang=en] .mind .tag{letter-spacing:.14em;font-size:.95rem}
 .moves h3 span{display:block;white-space:nowrap}
 .moves h3{font-size:clamp(1.25rem,2vw,2rem);line-height:1.2;transition:opacity .6s}
 [dir=rtl] .moves h3{line-height:1.5}
-.motion .moves li:not(.on) h3{opacity:.4}
-.motion .mind .rise{transition:opacity .9s var(--ease),translate .9s var(--ease);transition-delay:var(--wait,0s)}
-.motion .mind .rise:not(.in){opacity:0;translate:0 2.25rem}
-.motion .mind .shot.rise{transition-duration:1.2s}
+.motion .moves li:not(.on) h3{opacity:.6}
+.motion .mind .rise{transition:opacity .6s var(--ease),translate .6s var(--ease);transition-delay:var(--wait,0s)}
+.motion .mind .rise:not(.in){opacity:0;translate:0 1.25rem}
+.motion .mind .shot.rise{transition-duration:.75s}
 @media (max-width:860px){
   .mind-top{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:1.75rem}
   .mind-copy{grid-column:1/-1;padding-top:0}
@@ -620,7 +625,7 @@ html[lang=en] .mind .tag{letter-spacing:.14em;font-size:.95rem}
 .track img{max-width:100%;max-height:100%;min-height:0;width:auto;height:auto;object-fit:contain;border-radius:1rem}
 .viewer-bar{display:flex;align-items:center;gap:.35rem clamp(1rem,2.6vw,2.5rem);padding:.6rem var(--gutter) 1.25rem}
 .viewer-title{font:600 1.1rem/1.5 var(--display);outline:0;margin-inline-end:auto}
-.viewer-title small{display:block;color:var(--mute);font:400 .92rem/1.6 var(--text)}
+.viewer-title small{display:block;color:var(--mute);font:400 1.02rem/1.6 var(--text)}
 .viewer .post{margin:0}.viewer .post[hidden]{display:none}
 .viewer .turn button{width:3rem;height:3rem}
 .viewer.one .turn{display:none}
@@ -659,7 +664,7 @@ html[lang=en] .greet img{transform:scaleX(-1)}   /* the photo turns to his left;
 @media (max-width:1000px){
   .menu{display:block}.pill{display:none}
   .nav{position:absolute;inset:var(--header) 0 auto;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-block:1px solid var(--rule);padding:.5rem var(--gutter) 1rem;display:none}
-  .nav.open{display:flex}
+  .nav.open{display:flex;max-height:calc(100dvh - var(--header));overflow-y:auto;overscroll-behavior:contain}
   .nav a{font:700 1.4rem var(--display);padding-block:.95rem;border-bottom:1px solid var(--rule)}
   .nav a:last-child{border:0}
   html:not(.js) .nav{display:flex;position:static}html:not(.js) .menu{display:none}html:not(.js) .head{position:static}html:not(.js) .head .wrap{height:auto;flex-wrap:wrap}
@@ -678,10 +683,10 @@ html[lang=en] .greet img{transform:scaleX(-1)}   /* the photo turns to his left;
   .hero-copy::after{content:"";position:absolute;z-index:-1;inset:-1.15rem calc(-1*var(--gutter)) 0;background:linear-gradient(var(--bg),rgb(10 10 11/.4) 60%,transparent);opacity:var(--calm);pointer-events:none}
   .role{margin-bottom:.6rem}
   h1{font-size:clamp(2.1rem,9.6vw,3.6rem)}
-  .facts{display:grid;grid-template-columns:repeat(3,auto);gap:1rem;margin-top:1.4rem}.facts dt{font-size:1rem}.facts dd{font-size:.88rem}
+  .facts{display:grid;grid-template-columns:repeat(3,minmax(0,auto));gap:1rem;margin-top:1.4rem}.facts dt{font-size:1rem}.facts dd{font-size:.96rem;line-height:1.55}
   .wall{grid-template-columns:repeat(3,1fr)}.wall li{border-radius:1rem}
   .wall li:nth-child(n){translate:0 var(--wy,0)}.wall li:nth-child(3n+2){translate:0 calc(-1*var(--wy,0px))}
-  .wall .sum strong{font-size:1rem}.wall .sum{font-size:.85rem}
+  .wall .sum strong{font-size:1rem}.wall .sum{font-size:.95rem}
   .also{display:block}.also p{margin-bottom:.6rem}
   .tally .wrap{grid-template-columns:minmax(0,1fr)}
   .work .sec-head p{flex-basis:100%}.turn{margin-inline-start:0}.turn button{width:3rem;height:3rem}
@@ -748,7 +753,7 @@ html[lang=en] .greet img{transform:scaleX(-1)}   /* the photo turns to his left;
   .label{grid-template-columns:minmax(0,1fr) auto;gap:1.1rem 1.25rem;margin-top:1.25rem}
   .study{grid-column:1/-1;display:block;order:1}
   .study>div{padding-block:.8rem;border-top:1px solid var(--rule)}.study dt{margin:0}
-  .figure{text-align:end}.figure span{font-size:.85rem}
+  .figure{text-align:end}.figure span{font-size:.96rem}
 }
 @media (min-width:601px) and (max-width:1180px){.label{grid-template-columns:minmax(0,1fr) auto}.study{grid-column:1/-1;order:1}}
 /* strategy and career on small screens: the index becomes a list that opens in place, and the current role stands above the road to it */
@@ -767,7 +772,8 @@ html[lang=en] .greet img{transform:scaleX(-1)}   /* the photo turns to his left;
   .career-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:1.75rem}
   .now{grid-row:auto}.qual{grid-column:auto;padding-top:0}.path .top{display:none}   /* the card stands right above the list here, so the current role is not said twice in a row */
 }
-@media (max-width:1000px){.bars button{flex:1 1 auto;font-size:.8rem}.motion .bars{gap:.5rem}}
+@media (max-width:1200px){.bars button{font-size:.94rem}}
+@media (max-width:1000px){.bars button{flex:1 1 auto;font-size:.88rem}.motion .bars{gap:.5rem}}
 /* method: on upright screens he fills the width, so the title and the stage stand under his face as one centred group */
 @media (max-aspect-ratio:13/10){
   .motion .orbit{display:none}
@@ -780,10 +786,13 @@ html[lang=en] .greet img{transform:scaleX(-1)}   /* the photo turns to his left;
   .motion .round{display:block;width:100%;aspect-ratio:auto}
   .motion .steps li{align-self:start}
   .motion .steps p{font-size:clamp(1.1rem,1.7vw,1.5rem)}
-  .motion .bars{inset-inline:0;gap:.4rem;bottom:1.25rem}.bars button{flex:1 1 auto;font-size:.8rem;padding-bottom:.5rem}
+  .motion .bars{inset-inline:0;gap:.4rem;bottom:1.25rem}.bars button{flex:1 1 auto;font-size:.88rem;padding-bottom:.5rem}
   .steps h3,.motion .steps h3{font-size:clamp(2.9rem,15vw,5.5rem)}[dir=rtl] .steps h3,[dir=rtl].motion .steps h3{font-size:clamp(2.2rem,11.8vw,5.5rem)}
 }
 @media (max-height:600px){.motion .orbit{display:none}}
+/* the narrowest phones */
+@media (max-width:379px){.facts{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:.6rem}.moves h3{font-size:1.08rem}.moves li{padding-inline-end:0}}
+@media (max-width:359px){.wall .sum{font-size:.78rem}.wall .sum strong{font-size:.78rem}.moves h3{font-size:.98rem}.ways div{flex-wrap:wrap}.ways dd{font-size:1.05rem}.tally dd:not(.note){font-size:2.9rem;white-space:nowrap}}
 @media (max-width:520px){.tally dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-height:620px) and (min-width:861px){h1{font-size:clamp(2.2rem,4.4vw,3.6rem)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
