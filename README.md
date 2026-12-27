@@ -22,6 +22,17 @@ Bilingual one-page portfolio for Sofian Kandil, Marketing Manager. Plain HTML, C
 | `assets/img/logo.svg`, `favicon.svg` | Sofian's wordmark, traced from the supplied image, and its last letter as the tab icon. The header holds the same wordmark inline |
 | `assets/img/share.jpg` | Preview image shown when the link is shared. Its address in both pages is absolute: change it with the domain |
 
+## After changing style.css or main.js
+
+Both pages ask for these files with a version taken from the file's content (`style.css?v=…`), so visitors never get a new page with an old stylesheet. After any change to either file, run this from the repository root and commit the pages with it:
+
+```sh
+for f in css/style.css js/main.js; do
+  v=$(sha256sum "assets/$f" | cut -c1-10)
+  sed -i -E "s#(assets/$f)(\?v=[0-9a-f]+)?\"#\1?v=$v\"#" index.html en/index.html
+done
+```
+
 ## Run locally
 
 ```sh
@@ -57,7 +68,7 @@ All paths are relative, so the site works at a GitHub Pages project address and 
 - **Logos:** neighbouring columns drift slightly against each other as the page scrolls.
 - **Case studies:** the row scrolls sideways by touch, trackpad, keyboard or the two arrows. The page never locks.
 - **Campaigns:** details open in the browser's own `<dialog>` with a short fade. Facebook's official player loads only after the play button is pressed, and closing removes it. Without JavaScript a card links straight to the original post.
-- **Events:** the photos stay dimmed and light up under the mouse or the keyboard; on touch screens the ones at the middle of the screen light up. `--dark` in `style.css` sets how dim they are. A photo opens in a full-screen viewer that moves by swipe, arrows or the keyboard, and closes with Escape. Nothing plays by itself. Without JavaScript the photo opens as a file. The content samples use the same viewer.
+- **Events:** the photos stay slightly dimmed and light up under the mouse or the keyboard; on touch screens the ones at the middle of the screen light up. `--dark` in `style.css` sets how dim they are. A photo opens in a full-screen viewer that moves by swipe, arrows or the keyboard, and closes with Escape. Nothing plays by itself. Without JavaScript the photo opens as a file. The content samples use the same viewer.
 - **Numbers:** the dotted lines draw as each row comes into view.
 - **Capabilities:** the separators draw the same way, and the portrait stays beside the list while it scrolls on wide screens.
 - **Name:** the name at the foot of the page is written by squares: two squares swap and part, then each letter starts as one square and stretches into its strokes. `LETTERS` in `main.js` holds the order.
