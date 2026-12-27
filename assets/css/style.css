@@ -304,18 +304,24 @@ html[lang=en] .say{line-height:1.35;letter-spacing:-.015em}
   .js .page .credit{margin-top:auto;padding-top:1.5rem}
   .narrow,.lines{flex:1;display:flex;flex-direction:column}.narrow li,.lines li{flex:1;align-content:center;align-items:center}.narrow li:last-child{flex-grow:1.5}
 }
-/* page 1: every title starts at the edge of the heading and every question at a second edge. The narrowing is told by size alone, down to the content */
+/* one line icon stands before every name on the three method pages. The Arabic names are drawn out with kashida (gen.py), so they end on one line too */
+.ico{width:1.9rem;height:1.9rem;margin-inline:-.12rem;fill:none;stroke:var(--royal);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.kash{user-select:none}
+.plain{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* pages 1 and 4: icon and name at the edge of the heading, the question at the far edge */
 .narrow{--out:clamp(.7rem,1.7vw,1.5rem)}
-.narrow li,.lines li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:baseline;gap:0 1.5rem;border-top:1px solid #cfc9bd}
+.narrow li,.lines li{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 clamp(.8rem,1.2vw,1.15rem);border-top:1px solid #cfc9bd}
 .narrow li{padding-block:.8rem}
-.narrow li:nth-child(2) b{font-size:1.35rem}.narrow li:nth-child(3) b{font-size:1.6rem}.narrow li:nth-child(4) b{font-size:clamp(1.8rem,2.7vw,2.5rem);font-weight:800}
+.narrow b,.lines b{font-size:clamp(1.35rem,1.9vw,1.75rem)}
 /* the blue row reaches out past both edges by its own padding, so the words inside it stay on them */
 .narrow li:nth-child(4){margin:.4rem calc(-1*var(--out)) 0;padding:1.3rem var(--out);border:0;border-radius:1rem;background:var(--royal);color:var(--white)}
-.narrow li:nth-child(4) span{color:var(--white)}
+.narrow li:nth-child(4) span{color:var(--white)}.narrow li:nth-child(4) .ico{stroke:var(--white)}
 /* page 2: the six criteria, then SWOT at the size of a headline. Both stand on the same four columns */
 .six,.swot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 1.75rem}
-.six li{grid-column:span 2;display:flex;flex-direction:column;padding-block:.65rem .75rem;border-top:1px solid #cfc9bd}
+.six li{position:relative;grid-column:span 2;display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;gap:0 clamp(.8rem,1.2vw,1.15rem);padding-block:.65rem .75rem;border-top:1px solid #cfc9bd}
+.six .ico{grid-row:1/3;align-self:center}
 .swot{row-gap:1rem;padding-top:1.1rem;border-top:3px solid var(--royal)}
+[dir=rtl] .swot{direction:ltr}   /* the four letters read S, W, O, T, as the word does */
 .swot i{display:block;color:var(--royal);font:800 clamp(3.2rem,5.2vw,5rem)/1 var(--display);margin-bottom:.4rem}
 /* page 3: two pillars, each with a real post, and what they lead to */
 .pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
@@ -327,7 +333,6 @@ html[lang=en] .say{line-height:1.35;letter-spacing:-.015em}
 /* page 4: the lines of a report, without its figures */
 .lines li{padding-block:.72rem}
 .lines li:first-child{border-top:3px solid var(--royal)}
-.lines b{font-size:clamp(1.35rem,1.9vw,1.75rem)}
 
 /* ---------- Career: where he stands now leads; the road there reads beside it ---------- */
 .career{padding-block:0 var(--space)}
@@ -637,9 +642,9 @@ html[lang=en] .greet img{transform:scaleX(-1)}   /* the photo turns to his left;
   .career-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2rem}
 }
 @media (max-width:600px){
-  .six,.swot{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.1rem}.swot{row-gap:1rem}.six li{grid-column:auto}.six b{font-size:1.02rem}
+  .six,.swot{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.1rem}.swot{row-gap:1rem}.six li{grid-column:auto;grid-template-columns:minmax(0,1fr)}.six .ico{grid-row:auto;justify-self:start;margin-bottom:.35rem}.six b{font-size:1.02rem}
   .pillars{grid-template-columns:repeat(2,minmax(0,1fr))}.pillars .aim{grid-column:1/-1}
-  .narrow li,.lines li{grid-template-columns:minmax(0,1fr)}
+  .narrow li,.lines li{grid-template-columns:auto minmax(0,1fr)}.narrow .ico,.lines .ico{grid-row:1/3}.narrow b+span,.lines b+span{grid-column:2}
   .career-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:1.75rem}
   .now{grid-row:auto}.qual{grid-column:auto;padding-top:0}.path .top{display:none}   /* the card stands right above the list here, so the current role is not said twice in a row */
 }
