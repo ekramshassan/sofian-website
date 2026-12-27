@@ -53,7 +53,7 @@ All paths are relative, so the site works at a GitHub Pages project address and 
 - **Logos:** neighbouring columns drift slightly against each other as the page scrolls.
 - **Case studies:** the row scrolls sideways by touch, trackpad, keyboard or the two arrows. The page never locks.
 - **Campaigns:** details open in the browser's own `<dialog>` with a short fade. Facebook's official player loads only after the play button is pressed, and closing removes it. Without JavaScript a card links straight to the original post.
-- **Events:** a photo opens in a full-screen viewer that moves by swipe, arrows or the keyboard, and closes with Escape. Nothing plays by itself. Without JavaScript the photo opens as a file.
+- **Events:** the photos stay dimmed and light up under the mouse or the keyboard; on touch screens the ones at the middle of the screen light up. `--dark` in `style.css` sets how dim they are. A photo opens in a full-screen viewer that moves by swipe, arrows or the keyboard, and closes with Escape. Nothing plays by itself. Without JavaScript the photo opens as a file.
 - **Numbers:** the dotted lines draw as each row comes into view.
 - **Capabilities:** the separators draw the same way, and the portrait stays beside the list while it scrolls on wide screens.
 - **Name:** the name at the foot of the page is written by squares: two squares swap and part, then each letter starts as one square and stretches into its strokes. `LETTERS` in `main.js` holds the order.

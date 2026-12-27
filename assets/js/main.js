@@ -209,6 +209,19 @@
     viewer.addEventListener('close', function () { root.classList.remove('held'); if (from) from.focus({ preventScroll: true }); });
   })();
 
+  /* ---- Events on touch screens: there is no mouse to light a photo, so the one in the middle of the screen lights up.
+     On phones the photos sit in a row to swipe, so there it is also the one in the middle of the row ---- */
+  var touch = matchMedia('(hover: none)'), narrow = matchMedia('(max-width: 600px)'), lamp;
+  function light() {
+    if (lamp) lamp.disconnect();
+    if (!touch.matches) return;
+    lamp = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle('lit', e.isIntersecting); });
+    }, { rootMargin: '-38% ' + (narrow.matches ? '-49%' : '0px') });
+    all('.shot').forEach(function (s) { lamp.observe(s); });
+  }
+  light(); touch.addEventListener('change', light); narrow.addEventListener('change', light);
+
   /* ---- Highlight the current section in the menu ---- */
   var links = all('.nav a[href^="#"]');
   var spy = new IntersectionObserver(function (es) {
