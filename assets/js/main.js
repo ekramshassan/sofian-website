@@ -289,6 +289,47 @@
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); enter.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -12% 0px' });
   all('.tally dl div').forEach(function (el) { enter.observe(el); });
+
+  /* ---- The numbers count up like a meter the first time they are seen, slow down and stop on the real figure ----
+     The page always holds the real figure: each digit stays in its place, unseen, and the turning digit is drawn over it
+     by the stylesheet. So nothing moves while it counts, and search engines and screen readers never get a half-way number. */
+  if (!calm.matches) {
+    var meters = [], due = 0;
+    var show = function (m, v) {
+      // whole units of the last place, so 19.99 counts as 1999; at least one digit before the point, blanks before that
+      var n = String(Math.round(v * m.end));
+      while (n.length <= m.places) n = '0' + n;
+      m.digits.forEach(function (d, i) { d.setAttribute('data-n', n.charAt(n.length - m.digits.length + i)); });
+    };
+    var settle = function (m) { m.done = true; m.el.textContent = m.text; meter.unobserve(m.el); };
+    var meter = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var m = meters.filter(function (x) { return x.el === e.target; })[0];
+        if (!e.isIntersecting || !m || m.done || m.on) return;
+        m.on = true; meter.unobserve(m.el);
+        var now = performance.now(), from = Math.max(now, due), span = m.end < 10 ? 1300 : 2000;
+        due = from + 130;   // figures that arrive together start one after the other
+        requestAnimationFrame(function step(t) {
+          if (m.done) return;
+          var k = clamp((t - from) / span);
+          if (k === 1) return settle(m);
+          show(m, 1 - Math.pow(1 - k, 3));
+          requestAnimationFrame(step);
+        });
+      });
+    }, { rootMargin: '0px 0px -14% 0px', threshold: 1 });
+    all('.tally bdi').forEach(function (el) {
+      var text = el.textContent, point = text.match(/\.(\d+)/);
+      var m = { el: el, text: text, end: +text.replace(/\D/g, ''), places: point ? point[1].length : 0 };
+      if (!m.end) return;
+      el.innerHTML = text.replace(/\d/g, '<span class="digit">$&</span>');
+      m.digits = all('.digit', el); show(m, 0); meters.push(m); meter.observe(el);
+    });
+    var finish = function () { meters.forEach(function (m) { if (!m.done) settle(m); }); };
+    addEventListener('beforeprint', finish);
+    calm.addEventListener('change', finish);
+  }
+
   all('.mind h2 span,.mind .tag,.mind .sub,.mind .lead-in,.mind .shot,.mind-note').forEach(function (el, k) { el.classList.add('rise'); if (k < 5) el.style.setProperty('--wait', k * 0.09 + 's'); enter.observe(el); });
 
   /* ---- The logo at the foot: two squares swap places twice and part, then every letter

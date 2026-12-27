@@ -381,6 +381,9 @@ html[lang=en] .now h3{font-size:9.7cqw;line-height:1.1;letter-spacing:-.04em;mar
 .tally dd{order:-1;color:var(--volt);font:800 clamp(3.4rem,6vw,5.75rem)/1 var(--display);letter-spacing:-.03em}
 .tally dt{font-size:1.15rem;font-weight:600;line-height:1.5;margin-top:.7rem}
 .tally .note{order:1;color:var(--mute);font:400 .98rem/1.6 var(--text);letter-spacing:0;margin-top:.15rem}
+/* while a number counts, each real digit keeps its place unseen and the turning one is drawn over it */
+.digit{display:inline-block;position:relative;color:transparent}
+.digit::before{content:attr(data-n);position:absolute;inset:0 -.5em;text-align:center;color:var(--volt)}
 .motion .tally dl div::after{clip-path:inset(-2px 100% -2px 0);transition:clip-path 1.2s .1s var(--ease)}
 [dir=rtl].motion .tally dl div::after{clip-path:inset(-2px 0 -2px 100%)}
 .motion .tally dl div.in::after,[dir=rtl].motion .tally dl div.in::after{clip-path:inset(-2px 0)}
