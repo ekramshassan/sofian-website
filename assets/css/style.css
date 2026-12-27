@@ -397,6 +397,26 @@ html[lang=en] .now h3{font-size:9.7cqw;line-height:1.1;letter-spacing:-.04em;mar
 /* the separators are always there and the rows never move: under the mouse only the number lights up */
 @media (hover:hover){.ledger li:hover::before{color:var(--azure)}}
 
+/* ---------- What to expect: three promises on one panel, signed with the wordmark ---------- */
+.expect{padding-block:0 var(--space);scroll-margin-top:calc(var(--header) + 1.5rem)}
+.expect .sec-head{margin-bottom:clamp(1.75rem,3.4vw,3rem)}
+.vow{background:var(--royal);color:var(--white);border-radius:1.5rem;padding:clamp(1.75rem,3.6vw,3.5rem)}
+.vow ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.vow li{padding-inline:clamp(1.25rem,2.6vw,2.75rem);border-inline-start:1px solid rgb(255 255 255/.35)}
+.vow li:first-child{padding-inline-start:0;border:0}.vow li:last-child{padding-inline-end:0}
+.vow h3{font-size:clamp(1.5rem,2.6vw,2.6rem);line-height:1.15;margin-bottom:.9rem}
+[dir=rtl] .vow h3{line-height:1.45;margin-bottom:.6rem}
+.vow p{font-size:1.12rem;line-height:1.6;max-width:34ch;text-wrap:pretty}
+.vow .mark{height:clamp(4rem,6vw,5.75rem);fill:var(--white);margin:clamp(2.5rem,5vw,4.5rem) 0 0;margin-inline-start:auto}
+.vow .mark .lit{fill:var(--spark)}
+@media (max-width:860px){
+  .vow ul{grid-template-columns:minmax(0,1fr)}
+  .vow li,.vow li:first-child,.vow li:last-child{padding:1.35rem 0;border:0;border-top:1px solid rgb(255 255 255/.35)}
+  .vow li:first-child{padding-top:0;border:0}
+  .vow p{max-width:none}
+  .vow .mark{margin-top:1.25rem}
+}
+
 /* ---------- Events: an uneven journal spread. The first event leads on the wide side, the second stands tall beside it,
    the third lies under the first. The pattern repeats every three, so a new event only needs a new <li> ---------- */
 .events{padding-block:0 var(--space)}
