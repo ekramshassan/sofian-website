@@ -436,13 +436,19 @@ html[lang=en] .now h3{font-size:9.7cqw;line-height:1.1;letter-spacing:-.04em;mar
 .said figcaption span{color:var(--soft);line-height:1.45;text-wrap:balance}
 .said a{background:var(--pill);color:var(--bg);font-weight:600;border-radius:99px;padding:.6rem 1.15rem;box-shadow:0 .3rem .9rem rgb(0 0 0/.16);transition:background .2s,color .2s}
 @media (hover:hover){.said a:hover{background:var(--bg);color:var(--white)}}
+/* A client who keeps name and picture private: neutral shapes under a blur, nothing real behind them */
+.said .veil{display:block;overflow:hidden}
+.said figcaption>.veil{width:4.5rem;height:4.5rem;border-radius:50%;border:2px solid var(--ink);background:#8d96ad}
+.said figcaption>.veil::before{content:"";display:block;height:100%;background:radial-gradient(circle at 50% 38%,#e3e6ee 0 21%,#0000 22%),radial-gradient(ellipse at 50% 104%,#e3e6ee 0 41%,#0000 42%);filter:blur(4px)}
+.said figcaption div .veil{width:9.5rem;max-width:100%;height:1.9rem;overflow:visible}
+.said figcaption div .veil::before{content:"";display:block;height:1.05rem;translate:0 .35rem;border-radius:.5rem;background:linear-gradient(90deg,currentColor 0 38%,#0000 38% 44%,currentColor 44%);opacity:.6;filter:blur(5px)}
 .said blockquote{margin:clamp(1.2rem,2vw,1.8rem) 0 0}
 .said blockquote p{font:600 clamp(1.25rem,1.75vw,1.65rem)/1.4 var(--display);text-wrap:balance}
 .said li:only-child blockquote p{font-size:clamp(1.55rem,2.7vw,2.6rem);line-height:1.25}
 [dir=rtl] .said blockquote p,[dir=rtl] .said li:only-child blockquote p{line-height:1.6}
 .said blockquote .orig,.said li:only-child blockquote .orig{font:400 1.05rem/1.7 var(--text);margin-top:.8rem;color:var(--soft)}
 @media (max-width:860px){.said .wrap{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:600px){.said figcaption{grid-template-columns:auto minmax(0,1fr)}.said a{grid-column:1/-1;justify-self:start;padding-block:.5rem}.said img{width:3.75rem;height:3.75rem}.said .orig bdi{display:block}.said li{rotate:-2deg}.said li:nth-child(even){rotate:2deg}.said li:only-child::before{rotate:4.5deg}}
+@media (max-width:600px){.said figcaption{grid-template-columns:auto minmax(0,1fr)}.said a{grid-column:1/-1;justify-self:start;padding-block:.5rem}.said img,.said figcaption>.veil{width:3.75rem;height:3.75rem}.said .orig bdi{display:block}.said li{rotate:-2deg}.said li:nth-child(even){rotate:2deg}.said li:only-child::before{rotate:4.5deg}}
 
 /* ---------- Events: an uneven journal spread. The first event leads on the wide side, the second stands tall beside it,
    the third lies under the first. The pattern repeats every three, so a new event only needs a new <li> ---------- */
