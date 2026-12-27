@@ -181,23 +181,22 @@ html:not(.js) .turn{display:none}
 .rail{--edge:max(var(--gutter),(100vw - 104rem)/2 + var(--gutter));overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--edge);scrollbar-width:none;padding-block:.25rem}
 .rail::-webkit-scrollbar{display:none}
 .rail:focus-visible{outline-offset:-4px}
-.cases{display:flex;gap:1.5rem;width:max-content;padding-inline:var(--edge)}
-.case{position:relative;flex:none;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(1.5rem,3vw,3.25rem);width:min(68rem,84vw);padding:clamp(1.4rem,2.6vw,2.5rem);background:var(--card);border:1px solid var(--rule);border-radius:clamp(1.5rem,2.4vw,2.25rem);overflow:clip}
-.case::before{content:"";position:absolute;inset:0;background:url("../img/card-lines.svg") no-repeat 100% 100%/62% auto}
-[dir=rtl] .case::before{transform:scaleX(-1)}
-.case-text,.case-end{position:relative}
+.cases{display:flex;gap:clamp(2.5rem,5vw,5rem);width:max-content;padding-inline:var(--edge)}
+/* each project is a stretch of gallery wall: the work hangs at one height, whole, with its label underneath.
+   --hang is that height; --rs is the pieces' widths added up, so the wall is exactly as wide as the work on it */
+.rail{--hang:min(25rem,48svh,(100vw - 2*var(--gutter))/3.12)}
+.case{flex:none;scroll-snap-align:start;width:calc(var(--hang)*var(--rs) + var(--gaps)*.75rem)}
+.hang{display:flex;gap:.75rem;height:var(--hang)}
+.cover{width:100%;height:100%;object-fit:cover;border-radius:1rem}
+.label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;gap:1.5rem clamp(1.5rem,2.6vw,2.75rem);margin-top:1.6rem}
 .field{color:var(--azure);font-weight:600}
-.case h3{font-size:clamp(1.7rem,2.9vw,2.75rem);line-height:1.16;letter-spacing:-.03em;margin-block:.3em .7em}
-.study>div{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:.25rem 1.25rem;padding-block:.8rem;border-top:1px solid var(--rule)}
-.study dt{color:var(--mute);font-size:.98rem;line-height:1.5;padding-top:.15em}
-.study dd{font-size:1.08rem;line-height:1.6}
-.study li+li{margin-top:.15rem}
-.case-end{display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem}
-.case-img{aspect-ratio:16/10;border-radius:1rem;overflow:clip}
-.case-img img{width:100%;height:100%;object-fit:cover;transition:scale .7s var(--ease)}
-.case:hover .case-img img{scale:1.04}
-.figure strong{display:block;color:var(--volt);font:800 clamp(4.5rem,8.4vw,8.25rem)/.95 var(--display);letter-spacing:-.045em;white-space:nowrap}
-.figure span{display:block;font-size:1.1rem;margin-top:.5rem}
+.case h3{font-size:clamp(1.6rem,2.3vw,2.2rem);line-height:1.16;letter-spacing:-.03em;margin-top:.25em}
+.study{display:flex;gap:1.5rem}.study>div{flex:1 1 0;min-width:0}.study>div:last-child{flex-grow:1.5}
+.study dt{color:var(--mute);font-size:.95rem;line-height:1.6;margin-bottom:.35rem}
+.study dd{font-size:1.02rem;line-height:1.6;text-wrap:pretty}
+.study li+li{margin-top:.1rem}
+.figure strong{display:block;color:var(--volt);font:800 clamp(3.6rem,5.4vw,5.25rem)/.9 var(--display);letter-spacing:-.045em;white-space:nowrap}
+.figure span{display:block;font-size:.98rem;margin-top:.5rem}
 
 /* ---------- Campaigns: three frames from the real films, each opens its details (main.js) ---------- */
 .ads{padding-block:0 var(--space)}
@@ -255,81 +254,86 @@ html:not(.js) .turn{display:none}
 .held{overflow:hidden}.held body,.held .head{padding-right:var(--bar,0)}
 
 /* ---------- Content samples: whole pictures in one row, equal in height, each opens in the viewer ---------- */
-.samples{padding-top:.9rem;border-top:1px solid var(--rule)}
+.ad-more .samples{padding-top:.9rem;border-top:1px solid var(--rule)}
 .samples-h{color:var(--mute);font-size:.98rem;line-height:1.6;margin-bottom:.6rem}
 .pics{display:flex;gap:.6rem;max-width:30rem}
 .pic{position:relative;display:block;flex:var(--r) 1 0;aspect-ratio:var(--r);border-radius:.6rem;overflow:clip}
 .pic::after{content:"";position:absolute;inset:0;border:1px solid rgb(245 241 234/.16);border-radius:inherit;transition:border-color .3s}
 .pic img{width:100%;height:100%;object-fit:cover}
 .credit{color:var(--mute);font-size:.9rem;line-height:1.6;margin-top:.7rem;text-wrap:pretty}
+.pic[hidden]{display:none}
+.hang .pic{border-radius:1rem}.hang .shots{inset:1rem 1rem auto auto}
 @media (hover:hover){.pic:hover::after{border-color:var(--azure);border-width:2px}}
-.case-text{display:flex;flex-direction:column}.case-text .samples{margin-top:auto}
 .ad-more .pics{max-width:11rem}
 
-/* ---------- Strategy: four models, each drawn as the thing it is: a narrowing question, a matrix, a set of pillars, a report sheet ---------- */
-.strategy{padding-block:0 var(--space)}
+/* ---------- Strategy: one working file. The titles are its index; the paper beside them is the page that is open ---------- */
 .ads,.strategy,.career,.events{scroll-margin-top:calc(var(--header) + 1.5rem)}   /* a direct link lands with the heading clear of the fixed header */
+.strategy{padding-block:0 var(--space)}
 .strategy .sec-head,.career .sec-head{margin-bottom:clamp(1.75rem,3.4vw,3rem)}
 .strategy .sec-head p{flex:0 1 36rem}html[lang=en] .strategy .sec-head p{flex-basis:31rem}
-.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
-.plan{display:flex;flex-direction:column;padding:clamp(1.4rem,2.6vw,2.5rem);background:var(--card);border:1px solid var(--rule);border-radius:clamp(1.5rem,2.4vw,2.25rem);overflow:clip}
-.plan h3{font-size:clamp(1.5rem,2.3vw,2.2rem);line-height:1.2;margin-block:.3rem .6rem}
-html[lang=en] .plan h3{letter-spacing:-.025em}
-[dir=rtl] .plan h3{line-height:1.45}
-.plan-say{color:var(--mute);line-height:1.65;max-width:52ch;text-wrap:pretty;margin-bottom:clamp(1.4rem,2.2vw,2rem)}
-.plan b{font:700 1.08rem/1.45 var(--display)}
-.plan b+span{color:var(--mute);font-size:.95rem;line-height:1.5}
-/* 1: each frame sits inside the wider question before it, down to the content itself */
-.nest{flex:1;display:grid}
-.nest ul,.nest li{display:grid}
-.nest li{grid-template-rows:auto 1fr;border:1px solid rgb(96 149 245/.45);border-radius:1.5rem;padding:0 .8rem .8rem}
-.nest li li{border-radius:1.15rem}.nest li li li{border-radius:.9rem}
-.nest p{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 1rem;padding:.85rem .5rem}
-.nest li li li li{background:var(--royal);border-color:var(--royal);border-radius:.7rem;padding-bottom:0;align-content:center;grid-template-rows:auto}
-.nest li li li li span{color:var(--white)}
-/* 2: the six headings of the comparison, then the four of the SWOT */
-.matrix{flex:1;display:grid;grid-template-rows:1fr auto;border:1px solid var(--rule);border-radius:1.25rem;overflow:clip}
-.matrix ul{display:grid;gap:1px;background:var(--rule)}
-.six{grid-template-columns:repeat(3,minmax(0,1fr))}
-.matrix li{background:var(--card);padding:1rem}
-.six li{display:flex;flex-direction:column;justify-content:center;gap:.2rem}
-.swot{grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule)}
-.swot li{background:#1a1a1d;font-size:.95rem;line-height:1.5}
-.swot i{display:block;color:var(--azure);font:800 clamp(2.2rem,3.6vw,3.4rem)/1.1 var(--display)}
-/* 3: two pillars, each with a real post, standing on what they are there for */
-.pillars{flex:1;display:flex;flex-direction:column}
-.pillars ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
-.plan h4{margin:0;font:600 .98rem/1.6 var(--text)}
-.plan .pillars h4{font:700 1.08rem/1.45 var(--display);margin-bottom:.6rem}
-.pillars li{display:flex;flex-direction:column;justify-content:space-between}
+.file{display:grid;gap:1.25rem}
+.tab{font-size:clamp(1.3rem,1.95vw,1.85rem);line-height:1.35}
+html[lang=en] .tab{letter-spacing:-.025em}
+.tab button{position:relative;width:100%;padding:1.15rem 0;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--mute);font:inherit;letter-spacing:inherit;text-align:start;cursor:pointer;transition:color .25s,padding .4s var(--ease)}
+.tab button::before{content:"";position:absolute;inset-block-start:50%;inset-inline-start:0;width:.6rem;height:.6rem;margin-top:-.3rem;background:var(--azure);opacity:0;scale:.2;transition:scale .3s var(--ease),opacity .2s}
+.tab button:hover{color:var(--paper)}
+.page{color:var(--bg);background:var(--paper);border-radius:clamp(1.25rem,2vw,1.75rem);padding:clamp(1.4rem,3vw,2.9rem)}
+.page .field{color:#2f4fc4}
+.say{font:600 clamp(1.2rem,1.7vw,1.6rem)/1.5 var(--display);max-width:34em;margin-block:.35rem clamp(1.5rem,2.4vw,2.25rem);text-wrap:balance}
+html[lang=en] .say{line-height:1.35;letter-spacing:-.015em}
+.page b{font:700 1.15rem/1.4 var(--display)}
+.page b+span{color:#55565c;line-height:1.5}
+.page .credit{color:#55565c;margin-top:clamp(1.2rem,2vw,1.75rem)}
+@media (min-width:861px){
+  .js .file{grid-template-columns:minmax(0,.8fr) minmax(0,2fr);grid-template-rows:repeat(4,auto) 1fr;gap:0 clamp(2rem,4vw,4.5rem)}
+  .js .tab{grid-column:1}
+  .js .tab [aria-expanded=true]{color:var(--paper);padding-inline-start:1.4rem}.js .tab [aria-expanded=true]::before{scale:1;opacity:1}
+  /* the four pages lie on one another, so the file keeps its size when a page turns */
+  .js .page{grid-area:1/2/-1/3;display:flex;flex-direction:column;visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s .3s}
+  .js .page.on{visibility:visible;opacity:1;transition:opacity .3s}
+  .js .page .credit{margin-top:auto;padding-top:1.5rem}
+  .narrow,.lines{flex:1;display:flex;flex-direction:column}.narrow li,.lines li{flex:1;align-content:center;align-items:center}.narrow li:last-child{flex-grow:1.5}
+}
+/* page 1: each question stands further in and larger than the one before, down to the content */
+.narrow li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 1.5rem;margin-inline-start:calc(var(--in)*clamp(.6rem,3vw,2.9rem));padding-block:.8rem;border-top:1px solid #cfc9bd}
+.narrow li:nth-child(1){--in:0}.narrow li:nth-child(2){--in:1}.narrow li:nth-child(3){--in:2}.narrow li:nth-child(4){--in:3;margin-top:.4rem;padding:1.3rem 1.4rem;border:0;border-radius:1rem;background:var(--royal);color:var(--white)}
+.narrow li:nth-child(2) b{font-size:1.35rem}.narrow li:nth-child(3) b{font-size:1.6rem}.narrow li:nth-child(4) b{font-size:clamp(1.8rem,2.7vw,2.5rem);font-weight:800}
+.narrow li:nth-child(4) span{color:var(--white)}
+/* page 2: the six criteria, then SWOT at the size of a headline */
+.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 1.75rem}
+.six li{display:flex;flex-direction:column;padding-block:.8rem 1rem;border-top:1px solid #cfc9bd}
+.swot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem 1.75rem;padding-top:1.3rem;border-top:3px solid var(--royal)}
+.swot i{display:block;color:var(--royal);font:800 clamp(3.4rem,6.2vw,6rem)/1 var(--display);margin-bottom:.4rem}
+/* page 3: two pillars, each with a real post, and what they lead to */
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.page h4{margin:0;font:700 1.15rem/1.4 var(--display)}
+.pillars li{display:flex;flex-direction:column;justify-content:space-between;gap:.7rem}
 .pillars .pic{flex:none;border-radius:1rem}
-.aim{flex:1;display:grid;place-content:center;margin-top:1rem;padding:.85rem 1rem;border-radius:1rem;background:var(--royal);color:var(--white);text-align:center;font:700 1.08rem/1.45 var(--display)}
-/* 4: a sheet of paper that rises out of the card */
-.sheet{flex:1;display:flex;flex-direction:column;margin:0 clamp(0rem,1.6vw,1.75rem) calc(-1*clamp(1.4rem,2.6vw,2.5rem));padding:clamp(1.2rem,2vw,1.9rem);background:var(--paper);color:var(--bg);border-radius:1rem 1rem 0 0}
-.sheet h4{padding-bottom:.7rem;border-bottom:3px solid var(--royal)}
-.sheet ul{flex:1;display:flex;flex-direction:column}
-.sheet li{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:0 1rem;padding-block:.7rem;border-bottom:1px solid #d3cec4}
-.sheet b{font-size:1.25rem}
-.sheet b+span,.sheet>p{color:#55565c}
-.sheet>p{font-size:.9rem;margin-top:.9rem}
+.pillars .aim{justify-content:end;padding:1.2rem;border-radius:1rem;background:var(--royal);color:var(--white)}
+.aim h4{font-size:clamp(1.25rem,2vw,1.8rem);line-height:1.35}
+/* page 4: the lines of a report, without its figures */
+.lines li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:baseline;gap:0 1.5rem;padding-block:.72rem;border-top:1px solid #cfc9bd}
+.lines li:first-child{border-top:3px solid var(--royal)}
+.lines b{font-size:clamp(1.35rem,1.9vw,1.75rem)}
 
-/* ---------- Career: one calm line, newest first ---------- */
+/* ---------- Career: where he stands now leads; the road there reads beside it ---------- */
 .career{padding-block:0 var(--space)}
-.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.path li{position:relative;padding-top:1.9rem;padding-inline-end:clamp(1.25rem,2.2vw,2.25rem)}
-.path li::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:#4a4a50}
-.path li::after{content:"";position:absolute;top:-.3rem;inset-inline-start:0;width:.65rem;height:.65rem;background:var(--azure)}   /* the square dot of the logo */
-.when{color:var(--azure);font-weight:600}
-.path h3{font-size:clamp(1.25rem,1.7vw,1.6rem);line-height:1.35;margin-block:.35rem .3rem}
+.career-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:1fr auto;gap:0 clamp(2rem,4.5vw,5rem)}
+.now{grid-row:1/3;position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:4rem;padding:clamp(1.5rem,2.8vw,2.6rem);border-radius:clamp(1.5rem,2.4vw,2.25rem);background:linear-gradient(200deg,var(--royal) 30%,#2c4bb8);color:var(--white)}
+.now .when{font:600 1.1rem/1.5 var(--text);color:var(--white)}
+.now .when::before{content:"";display:inline-block;width:.6rem;height:.6rem;margin-inline-end:.7rem;background:var(--white);vertical-align:.05em}
+.now h3{font-size:clamp(2.6rem,5vw,4.6rem);font-weight:800;line-height:1.3}
+html[lang=en] .now h3{line-height:1;letter-spacing:-.04em}
+.now div p:last-child{margin-top:1rem;font-size:1.15rem;line-height:1.65;max-width:30em;text-wrap:pretty}
+.path li{display:grid;grid-template-columns:minmax(0,11.5rem) minmax(0,1fr);gap:.2rem 1.5rem;padding-block:1.35rem;border-bottom:1px solid var(--rule)}
+.path li:first-child{padding-top:.2rem}
+.path .when{color:var(--mute);line-height:1.9}
+.path h3{font-size:clamp(1.25rem,1.7vw,1.55rem);line-height:1.35}
 [dir=rtl] .path h3{line-height:1.5}
-.path h3+p:last-child{margin-top:.5rem}
-.org{font-weight:600;margin-bottom:.5rem}
-.path p:last-child{color:var(--mute);line-height:1.65;text-wrap:pretty}
-.qual{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-top:clamp(2rem,3vw,2.75rem);padding-top:1.1rem;border-top:1px solid var(--rule)}
+.org{color:var(--azure);font-weight:600}
+.path li div>p:last-child{color:var(--mute);line-height:1.65;margin-top:.3rem;text-wrap:pretty}
+.qual{grid-column:2;display:grid;grid-template-columns:minmax(0,11.5rem) minmax(0,1fr);gap:.2rem 1.5rem;padding-top:1.35rem}
 .qual dt{color:var(--mute)}.qual dd{font-weight:600}
-.motion .path li::before{clip-path:inset(0 100% 0 0);transition:clip-path 1.2s .1s var(--ease)}
-[dir=rtl].motion .path li::before{clip-path:inset(0 0 0 100%)}
-.motion .path li.in::before,[dir=rtl].motion .path li.in::before{clip-path:inset(0)}
 
 /* ---------- Numbers ---------- */
 .tally{padding-block:0 var(--space)}
@@ -492,11 +496,6 @@ html[lang=en] .greet img{transform:scaleX(-1)}   /* the photo turns to his left;
   .wall .sum strong{font-size:1rem}.wall .sum{font-size:.85rem}
   .also{display:block}.also p{margin-bottom:.6rem}
   .tally .wrap{grid-template-columns:minmax(0,1fr)}
-  .cases{gap:.9rem}
-  .case{grid-template-columns:minmax(0,1fr);width:86vw;gap:1.25rem}
-  .study>div{grid-template-columns:minmax(0,1fr);padding-block:.8rem}
-  .case-end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:end;margin-top:auto;gap:1.1rem}
-  .case-img{order:1;aspect-ratio:4/3}.figure span{font-size:.98rem}
   .work .sec-head p{flex-basis:100%}.turn{margin-inline-start:0}.turn button{width:3rem;height:3rem}
   .bring{grid-template-columns:minmax(0,1fr);gap:0}
   .sec-head{gap:.75rem 2rem}
@@ -552,18 +551,33 @@ html[lang=en] .greet img{transform:scaleX(-1)}   /* the photo turns to his left;
   .ad-more dl div{grid-template-columns:minmax(0,1fr)}.ad-more .acts{display:grid;text-align:center}.ad-more .go{padding-inline:1rem}
   .shut{position:sticky;grid-area:1/1;justify-self:end;inset-inline-end:auto;top:.8rem;margin:.8rem}
 }
-/* strategy and career: one column on phones; the timeline turns upright on tablets too */
-@media (max-width:860px){
-  .path{grid-template-columns:minmax(0,1fr)}
-  .path li{padding:0 0 2rem;padding-inline-start:1.75rem}.path li:last-child{padding-bottom:0}
-  .path li::before{inset:.6rem auto -.6rem 0;width:1px;height:auto}[dir=rtl] .path li::before{inset:.6rem 0 -.6rem auto}
-  .path li:last-child::before{bottom:0}
-  .path li::after{top:.6rem;inset-inline-start:-.3rem}
-  .motion .path li::before,[dir=rtl].motion .path li::before{clip-path:inset(0 0 100%)}
+@media (max-width:600px){
+  /* on phones the lead piece takes the full width and the others share the row under it */
+  .cases{gap:1.75rem}.case{width:86vw}
+  .hang{height:auto;flex-wrap:wrap;gap:.6rem}.hang .pic:first-child{flex-basis:100%}
+  .cover{height:auto;aspect-ratio:1}
+  .label{grid-template-columns:minmax(0,1fr) auto;gap:1.1rem 1.25rem;margin-top:1.25rem}
+  .study{grid-column:1/-1;display:block;order:1}
+  .study>div{padding-block:.8rem;border-top:1px solid var(--rule)}.study dt{margin:0}
+  .figure{text-align:end}.figure span{font-size:.85rem}
 }
-@media (max-width:380px){.matrix li{padding-inline:.7rem}.swot li{font-size:.85rem}.nest li{padding-inline:.45rem}}
-@media (max-width:760px){.plans{grid-template-columns:minmax(0,1fr);gap:1.1rem}}
-@media (max-width:1100px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}.swot{grid-template-columns:repeat(2,minmax(0,1fr))}.swot li{padding-block:.7rem}.sheet li{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:601px) and (max-width:1180px){.label{grid-template-columns:minmax(0,1fr) auto}.study{grid-column:1/-1;order:1}}
+/* strategy and career on small screens: the index becomes a list that opens in place, and the current role stands above the road to it */
+@media (max-width:860px){
+  .js .file{gap:0}
+  .js .page{display:none;margin-block:.25rem 1.5rem}.js .page.on{display:block}
+  .js .tab button{padding-inline-end:2.5rem}.js .tab [aria-expanded=true]{color:var(--paper)}
+  .js .tab button::before{inset-inline:auto .3rem;scale:1;opacity:1;width:.7rem;height:.7rem;background:none;border:solid var(--azure);border-width:0 2px 2px 0;rotate:45deg;margin-top:-.55rem;transition:rotate .3s}
+  .js .tab [aria-expanded=true]::before{rotate:225deg;margin-top:-.15rem}
+  .career-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:1.75rem}
+  .now{grid-row:auto;gap:2.5rem}.qual{grid-column:auto;padding-top:0}
+}
+@media (max-width:600px){
+  .six,.swot{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.1rem}.swot{row-gap:1rem}.six b{font-size:1.02rem}
+  .pillars{grid-template-columns:repeat(2,minmax(0,1fr))}.pillars .aim{grid-column:1/-1}
+  .lines li{grid-template-columns:minmax(0,1fr)}
+  .path li,.qual{grid-template-columns:minmax(0,1fr)}
+}
 @media (max-height:600px){.motion .orbit{display:none}}
 @media (max-width:520px){.tally dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-height:620px) and (min-width:861px){h1{font-size:clamp(2.2rem,4.4vw,3.6rem)}}

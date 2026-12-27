@@ -160,6 +160,20 @@
     });
   });
 
+  /* ---- Strategy: each title opens its page of the file. On small screens the pages open in place, so the title
+     that was pressed is held where it is while the page above it closes ---- */
+  var tabs = all('.tab button');
+  tabs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var was = b.getBoundingClientRect().top;
+      tabs.forEach(function (o) {
+        o.setAttribute('aria-expanded', String(o === b));
+        document.getElementById(o.getAttribute('aria-controls')).classList.toggle('on', o === b);
+      });
+      scrollBy({ top: b.getBoundingClientRect().top - was, behavior: 'instant' });
+    });
+  });
+
   /* ---- Viewer: an event photo or a content sample opens with the other pictures of its group. They stand in one
      scrolling row, so a swipe is the browser's own; the arrows and the keys scroll the same row.
      Without this file, or with Ctrl held, the link opens the photo itself ---- */
@@ -242,7 +256,7 @@
   var enter = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); enter.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -12% 0px' });
-  all('.tally dl div,.ledger li,.path li').forEach(function (el) { enter.observe(el); });
+  all('.tally dl div,.ledger li').forEach(function (el) { enter.observe(el); });
 
   /* ---- The logo at the foot: two squares swap places twice and part, then every letter
      starts as one square and stretches, stroke after stroke, until the name is written ---- */
