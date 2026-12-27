@@ -521,39 +521,26 @@ html[lang=en] .event h3{letter-spacing:-.025em}
   .event.broad .event-text{grid-column:2;grid-row:1;align-self:center}
 }
 .event.broad .shot:first-child img{object-position:50% 20%}
-/* a picture under a capability */
-.proof{grid-column:2;margin-top:.9rem;max-width:29rem}
-.proof .shot:first-child{aspect-ratio:16/9;border-radius:1rem}
-.ledger .credit{font-size:.9rem;margin-top:.6rem}
-.proof{--dark:brightness(.42) saturate(.5)}
-
-/* ---------- The Strategic Mindset: one wide portrait edge to edge carries the words on its empty wall, and two smaller photos step
-   up over its table. Under them a strip of board: the knight stands over each capability in turn ---------- */
-.mind{padding-block:0 var(--space);scroll-margin-top:calc(var(--header) - 1.5rem);overflow-x:clip}
-.mind-top{position:relative;isolation:isolate;display:grid;align-items:center;min-height:min(56vw,64rem);padding-block:clamp(2.5rem,4.5vw,5rem) clamp(5rem,9vw,10rem);overflow:clip}
-.mind-top>.wrap{width:100%}
-.mind-copy{width:54%}
-.mind-face{position:absolute;z-index:-1;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 50%}
-/* the portrait looks towards the words: they stand on the left in English, on the right in Arabic */
-html[lang=en] .mind-face{transform:scaleX(-1)}
+/* ---------- The Strategic Mindset: words on one side, one tall photo running to the edge of the screen, two smaller ones
+   stepping in front of it. Under them a strip of board: the knight stands over each capability in turn ---------- */
+.mind{padding-block:clamp(1rem,2vw,2rem) var(--space);scroll-margin-top:calc(var(--header) + 1.5rem);overflow-x:clip}
+.mind-top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(1rem,1.7vw,1.75rem);row-gap:clamp(2.5rem,4vw,4rem)}
+.mind-copy{grid-column:1/8;grid-row:1;padding-top:clamp(1rem,4vw,4rem)}
 .mind .tag{color:var(--azure);font-weight:600;font-size:1.05rem}
 html[lang=en] .mind .tag{letter-spacing:.14em;font-size:.95rem}
 .mind .tag::before{content:"";display:inline-block;width:.6rem;height:.6rem;background:var(--azure);vertical-align:.05em;margin-inline-end:.9rem}
-.mind h2{font-size:clamp(2.5rem,5.5vw,6.1rem);margin-block:.3em .25em}
+.mind h2{font-size:clamp(2.5rem,5.7vw,6.1rem);margin-block:.35em .3em}
 .mind h2 span{display:block}
 .mind .sub{font:600 clamp(1.3rem,2vw,2.05rem)/1.4 var(--display);color:var(--paper)}
-.mind .lead-in{color:#c3c8d6;font-size:1.12rem;max-width:35rem;margin-top:1rem;text-wrap:pretty}
-.mind-photos{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(1rem,1.7vw,1.75rem);align-items:end;margin-top:calc(-1*clamp(3rem,6vw,7rem))}
-.mind .shot{border-radius:1.25rem;outline:clamp(.5rem,.8vw,.8rem) solid var(--bg)}
+.mind .lead-in{color:var(--mute);font-size:1.12rem;max-width:35rem;margin-block:1.1rem .5rem;text-wrap:pretty}
+.mind-photos{display:contents}
+.mind .shot{border-radius:1.25rem}
 .mind .shot img{object-position:50% 50%}
-.mind .wide{grid-column:1/6;aspect-ratio:4/3}
-.mind .tall{grid-column:6/9;aspect-ratio:4/5;translate:0 var(--lift,0)}
+.mind .lead{--edge:calc(-1*max(var(--gutter),(100vw - 104rem)/2 + var(--gutter)));grid-column:8/-1;grid-row:1/3;aspect-ratio:800/1197;align-self:start;margin-inline-end:var(--edge);border-start-end-radius:0;border-end-end-radius:0}
+.mind .wide{grid-column:1/6;grid-row:2;aspect-ratio:4/3;align-self:end}
+.mind .tall{grid-column:6/9;grid-row:2;aspect-ratio:4/5;align-self:end;z-index:1;outline:clamp(.5rem,.8vw,.8rem) solid var(--bg);translate:0 var(--lift,0)}
 .mind .tall img{object-position:50% 32%}
-.mind-note{grid-column:9/-1}
-.mind .credit{margin:0}
-.more{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;padding-block:.7rem;transition:color .25s}
-.more svg{width:1.2rem;fill:none;stroke:var(--azure);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.more:hover{color:var(--azure)}
+.mind .credit{grid-column:1/-1;margin:-1.4rem 0 0;max-width:62ch}
 /* lights down in the navy of the site; under the mouse, or at the middle of a touch screen, the photo gets its own colours back */
 .mind{--dark:brightness(.42) saturate(.5)}
 .mind .shot::before{content:"";position:absolute;z-index:1;inset:0;background:#23438f;mix-blend-mode:color;opacity:.55;transition:opacity .6s;pointer-events:none}
@@ -579,16 +566,13 @@ html[lang=en] .mind .tag{letter-spacing:.14em;font-size:.95rem}
 .motion .mind .rise:not(.in){opacity:0;translate:0 2.25rem}
 .motion .mind .shot.rise{transition-duration:1.2s}
 @media (max-width:860px){
-  .mind-top{display:flex;flex-direction:column;min-height:0;padding:0}
-  .mind-copy{width:auto}
-  .mind-face{order:1;position:static;height:auto;aspect-ratio:5/4;margin-top:1.75rem}
-  .mind .lead-in{color:var(--mute)}
-  .mind-photos{row-gap:1.25rem;margin-top:-2.5rem}
-  .mind .wide{grid-column:1/8;aspect-ratio:1}
-  .mind .tall{grid-column:8/-1;aspect-ratio:4/5.6;translate:0 0}
-  .mind-note{grid-column:1/-1}
+  .mind-top{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:1.75rem}
+  .mind-copy{grid-column:1/-1;padding-top:0}
+  .mind .lead{grid-column:1/-1;grid-row:2;margin-inline:calc(var(--gutter)*1.5) calc(-1*var(--gutter))}
+  .mind .wide{grid-column:1/-1;grid-row:4;align-self:start}
+  .mind .tall{grid-column:1/4;grid-row:3;margin-top:-42%;translate:0 0}
+  .mind .credit{grid-row:5;margin:-.75rem 0 0}
 }
-@media (max-width:600px){.mind-face{aspect-ratio:4/4.7}.mind-photos{margin-top:-1.1rem}}
 @media (max-width:600px){.moves ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem 1rem}.knight{width:7.5%}}
 
 /* the photo viewer: the photos stand in one row that snaps, so a swipe, the arrows and the keys all move the same thing */
