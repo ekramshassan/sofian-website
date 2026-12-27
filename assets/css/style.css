@@ -188,6 +188,16 @@ html:not(.js) .turn{display:none}
 .case{flex:none;scroll-snap-align:start;width:calc(var(--hang)*var(--rs) + var(--gaps)*.75rem)}
 .hang{display:flex;gap:.75rem;height:var(--hang)}
 .cover{width:100%;height:100%;object-fit:cover;border-radius:1rem}
+/* a campaign told by its figures: the numbers hang where the pictures would, and the squares under them count.
+   One for each conversation, one for the cost of a single one, nine for the students */
+.sums>div{--pad:clamp(1.05rem,1.8vw,1.6rem);flex:1 1 0;min-width:0;container-type:size;display:flex;flex-direction:column;border-radius:1rem;padding:var(--pad);background:var(--navy);--sq:var(--azure)}
+.sums>div:first-child{flex-grow:2.05;background:var(--royal);--sq:rgb(255 255 255/.6)}.sums>div:last-child{background:var(--paper);color:var(--bg);--sq:var(--royal)}
+.sums dd{order:-1;font:800 min(24cqw,20cqh)/1 var(--display);letter-spacing:-.05em}
+.sums>div:first-child dd{font-size:min(24cqw,32cqh)}
+.sums dt{margin-top:.5rem;font-size:clamp(.95rem,1.25vw,1.15rem);font-weight:600;line-height:1.45;text-wrap:balance}
+.sums svg{display:block;width:100%;min-height:0;margin-top:auto;fill:var(--sq)}
+.sums .many{flex:0 1 auto;padding-top:.9rem}.sums .few{height:42cqh}.sums>div:nth-child(2) .few{height:14cqh}
+.told .label{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}[dir=rtl] .told h3{letter-spacing:0;line-height:1.35}
 .label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;gap:1.5rem clamp(1.5rem,2.6vw,2.75rem);margin-top:1.6rem}
 .field{color:var(--azure);font-weight:600}
 .case h3{font-size:clamp(1.6rem,2.3vw,2.2rem);line-height:1.16;letter-spacing:-.03em;margin-top:.25em}
@@ -569,6 +579,7 @@ html[lang=en] .greet img{transform:scaleX(-1)}   /* the photo turns to his left;
   .cases{gap:1.75rem}.case{width:86vw}
   .hang{height:auto;flex-wrap:wrap;gap:.6rem}.hang .pic:first-child{flex-basis:100%}
   .cover{height:auto;aspect-ratio:1}
+  .sums>div{height:13rem}.sums>div:first-child{flex:1 0 100%;height:17rem}.sums dt{font-size:1rem}.sums dd{font-size:2.7rem}.told .label{grid-template-columns:minmax(0,1fr)}
   .label{grid-template-columns:minmax(0,1fr) auto;gap:1.1rem 1.25rem;margin-top:1.25rem}
   .study{grid-column:1/-1;display:block;order:1}
   .study>div{padding-block:.8rem;border-top:1px solid var(--rule)}.study dt{margin:0}
