@@ -438,6 +438,13 @@ html[lang=en] .now h3{font-size:9.7cqw;line-height:1.1;letter-spacing:-.04em;mar
 .said li{--sheet:var(--paper);--ink:var(--bg);--soft:#4a4c55;--pill:var(--white);position:relative;rotate:-3deg}
 .said li:nth-child(even){--sheet:var(--deep);--ink:var(--white);--soft:var(--white);rotate:3deg}
 .said li+li{margin-top:.6rem}
+/* the card under the mouse straightens and comes forward; on touch screens it is the one in the middle (main.js adds .lit).
+   ::after keeps the corners of the tilted card inside the hover area, so the card doesn't flicker at its edges */
+@media (prefers-reduced-motion:no-preference){
+  .said li{z-index:0;transition:rotate .6s var(--ease),scale .6s var(--ease),z-index 0s .35s}
+  .said li:hover::after{content:"";position:absolute;z-index:-1;inset:-1.4rem -.8rem}
+  .said ul li:is(:hover,.lit){z-index:2;rotate:0deg;scale:1.02;transition-delay:0s}
+}
 .said figure{position:relative;background:var(--sheet);color:var(--ink);border-radius:1.75rem;padding:clamp(1.4rem,2.6vw,2.4rem);box-shadow:0 1.1rem 2rem -.8rem rgb(0 0 0/.55)}
 .said li:only-child::before{content:"";position:absolute;inset:0;background:var(--deep);border-radius:1.75rem;rotate:7deg}
 .said figcaption{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.9rem 1.1rem}

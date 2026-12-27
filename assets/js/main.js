@@ -97,6 +97,10 @@
       if (!turning) { turning = true; requestAnimationFrame(turn); }
     }
     if (seen(vow)) walk();
+    if (touch.matches && seen(said)) {   // the client quote in the middle of the screen straightens; offsetTop ignores the tilt
+      var mid = innerHeight / 2 - said.getBoundingClientRect().top + said.offsetTop;
+      quotes.forEach(function (li) { li.classList.toggle('lit', mid >= li.offsetTop && mid < li.offsetTop + li.offsetHeight); });
+    }
     if (seen(wall)) {
       var r = wall.getBoundingClientRect();
       wall.style.setProperty('--wy', ((r.top + r.height / 2) / innerHeight - 0.5) * (innerWidth > 860 ? 44 : 20) + 'px');
@@ -112,6 +116,8 @@
     vow.style.setProperty('--p', p.toFixed(3));
     vows.forEach(function (li, k) { li.classList.toggle('on', p > (tall ? li.offsetTop / r.height : k / vows.length) + 0.02); });
   }
+
+  var said = $('.said ul'), quotes = all('li', said);
 
   /* ---- Case studies: the arrows move one card at a time and the count follows ---- */
   var cards = all('.case'), turns = all('[data-turn]'), count = $('.turn b'), at = 0;
