@@ -104,7 +104,7 @@ html[lang=ar] h1{line-height:1.62;white-space:nowrap}
 
 /* ---------- Method ---------- */
 .method .stage{position:relative;padding:calc(var(--header) + 1rem) var(--gutter) 4rem;overflow:clip}
-.method h2{font-size:1.15rem;text-align:center;color:var(--mute);font-weight:600;letter-spacing:0!important}
+.method h2{font-size:clamp(1.45rem,2.3vw,2.5rem);line-height:1.4;text-align:center;font-weight:700}
 .orbit,.bars{display:none}
 /* the graded photo runs edge to edge, a clean cut between the sections above and below. The empty wall holds the words */
 .player{display:block;width:calc(100% + 2*var(--gutter));max-width:none;height:auto;margin:1rem calc(-1*var(--gutter)) 0}
@@ -113,24 +113,29 @@ html[lang=ar] h1{line-height:1.62;white-space:nowrap}
 .steps h3{font-size:clamp(3.2rem,7.4vw,8.5rem);line-height:1.25}
 html[lang=en] .steps h3{letter-spacing:-.045em;line-height:1}
 .steps p{font-size:clamp(1.1rem,1.7vw,1.5rem);margin-top:.35em}
-.motion .method{height:375vh}
+.motion .method{height:290vh}   /* 100vh of stage, then 38vh of scroll for each of the five stages */
 .motion .method .stage{position:sticky;top:0;height:100vh;height:100svh}
 html:not(.motion) .logos .rings{display:none}
 .motion .orbit{display:block;position:absolute;top:calc(var(--header)/2 + 47%);left:74%;translate:-50% -50%;width:min(41vw,104svh);overflow:visible}
 [dir=rtl].motion .orbit{left:26%}
-.orbit text{direction:ltr;font:700 32px var(--display);letter-spacing:.16em;fill:#9db8dc}
+.orbit text{direction:ltr;font:700 32px var(--display);letter-spacing:.16em;fill:#8fa3c4;fill-opacity:.75}
+.orbit tspan{transition:fill .3s,fill-opacity .3s}
+.orbit .on{fill:var(--azure);fill-opacity:1}
 .motion .steps{position:absolute;inset:0;padding:0;display:block}
 .motion .player{position:absolute;margin:0;inset:var(--header) 0 0;width:100%;height:calc(100% - var(--header));object-fit:cover;object-position:0 100%}
-.motion .steps li{position:absolute;inset:0 0 0 50vw;top:var(--header);bottom:6%;display:grid;align-content:center;padding-inline:var(--gutter);opacity:0;transform:translateY(1.1rem);visibility:hidden;transition:opacity .22s,transform .5s var(--ease),visibility 0s .22s}
-.motion .steps li.on{opacity:1;transform:none;visibility:visible;transition-delay:0s}
+.motion .steps li{position:absolute;inset:0 0 0 50vw;top:var(--header);bottom:6%;display:grid;align-content:center;padding-inline:var(--gutter);opacity:0;transform:translateY(1.1rem);visibility:hidden;transition:opacity .15s,transform 0s .15s,visibility 0s .15s}
+/* one stage leaves before the next arrives, so two titles are never on screen together, in either direction or at any speed */
+.motion .steps li.on{opacity:1;transform:none;visibility:visible;transition:opacity .3s .16s,transform .5s .16s var(--ease),visibility 0s .16s}
 [dir=rtl].motion .steps li{inset-inline:50vw 0}
 .motion .steps p{max-width:21em;margin-inline:auto;text-wrap:balance}
-.motion .method h2{position:absolute;z-index:1;top:calc(var(--header) + 1.6rem);inset-inline:50vw 0;color:var(--paper)}
+.motion .method h2{position:absolute;z-index:1;top:calc(var(--header) + 1.6rem);inset-inline:50vw 0;padding-inline:var(--gutter)}
 .motion .steps h3{font-size:clamp(2.8rem,5.6vw,6.6rem)}
+[dir=rtl].motion .steps h3{font-size:clamp(2.4rem,4.4vw,5.4rem);white-space:nowrap}   /* the longest Arabic title stays inside the ring */
+html[lang=en].motion .steps p{max-width:17em}
 .motion .bars{display:flex;gap:.75rem;justify-content:center;position:absolute;bottom:1.75rem;inset-inline:50vw 0;padding-inline:var(--gutter)}
-.bars button{flex:1 1 0;max-width:7.5rem;padding:0 0 .35rem;border:0;background:none;color:var(--mute);font:600 .92rem/1.5 var(--text);cursor:pointer;transition:color .2s}
-.bars button:hover,.bars [aria-current]{color:var(--paper)}
-.bars i{display:block;height:4px;margin-bottom:.7rem;border-radius:4px;background:linear-gradient(var(--azure),var(--azure)) no-repeat 0/calc(var(--p,0)*100%) 100%,#4a4a51}
+.bars button{display:flex;flex-direction:column;flex:1 1 0;max-width:7.5rem;padding:.5rem 0 .35rem;text-align:center;border:0;background:none;color:var(--mute);font:600 .92rem/1.5 var(--text);cursor:pointer;transition:color .2s}
+.bars button:hover{color:var(--paper)}.bars [aria-current]{color:var(--azure)}
+.bars i{height:4px;margin-bottom:.7rem;border-radius:4px;background:linear-gradient(var(--azure),var(--azure)) no-repeat 0/calc(var(--p,0)*100%) 100%,#4a4a51}
 [dir=rtl] .bars i{background-position:100% 0}
 
 /* ---------- Brands: every logo once in one grid, then the names that have no logo file in one running line ---------- */
@@ -162,9 +167,9 @@ html:not(.motion) .lane ul[aria-hidden]{display:none}
 /* ---------- Work ---------- */
 .work{padding-block:var(--space)}
 .sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem 3rem;margin-bottom:clamp(2.5rem,5vw,4.5rem)}
-.sec-head p{color:var(--mute);font-size:1.2rem;padding-bottom:.6em}
+.sec-head p{color:var(--mute);font-size:1.2rem;padding-bottom:.6em;text-wrap:balance}
 /* a row that scrolls sideways by touch, trackpad, keyboard or the two arrows. The page itself never locks */
-.work .sec-head{margin-bottom:clamp(1.5rem,2.4vw,2.25rem);align-items:center;row-gap:.5rem}.work .sec-head p{flex:1 1 0;min-width:9rem;padding:0}
+.work .sec-head{margin-bottom:clamp(1.5rem,2.4vw,2.25rem);align-items:center;gap:.5rem 2rem}.work .sec-head p{flex:1 1 0;min-width:7rem;padding:0}
 .turn{display:flex;align-items:center;gap:1rem}
 html:not(.js) .turn{display:none}
 .turn span{color:var(--mute);min-width:3.2ch;text-align:center;font-size:1.05rem}.turn b{color:var(--paper)}
@@ -196,7 +201,7 @@ html:not(.js) .turn{display:none}
 
 /* ---------- Campaigns: three frames from the real films, each opens its details (main.js) ---------- */
 .ads{padding-block:0 var(--space)}
-.ads .sec-head{margin-bottom:clamp(1.75rem,3.4vw,3rem)}
+.ads .sec-head{margin-bottom:clamp(1.75rem,3.4vw,3rem)}.ads .sec-head p{text-wrap:wrap}
 .ad-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
 .ad{position:relative;display:grid;grid-template-rows:auto 1fr;background:var(--card);border:1px solid var(--rule);border-radius:clamp(1.5rem,2.4vw,2.25rem);overflow:clip;transition:border-color .3s}
 .ad-img{grid-area:1/1;position:relative;aspect-ratio:4/5;overflow:clip}
@@ -252,10 +257,7 @@ html:not(.js) .turn{display:none}
 /* ---------- Numbers ---------- */
 .tally{padding-block:0 var(--space)}
 .tally .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:2.5rem clamp(2rem,5vw,6rem);align-items:start}
-.kicker{display:flex;align-items:center;gap:1rem;color:var(--mute)}
-.kicker::before{content:"";width:2.5rem;height:2px;background:var(--azure)}
-.tally h2{margin-top:.9rem;font-size:clamp(2.4rem,4.1vw,4rem)}
-.tally h2 span{display:block}
+.tally h2{font-size:clamp(2.4rem,4.1vw,4rem)}
 .tally dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(2rem,3.4vw,3.25rem) clamp(1.25rem,2.4vw,2.5rem)}
 /* the dotted line draws as each figure comes into view */
 .tally dl div{position:relative;display:grid;align-content:start;padding-top:1.5rem}
@@ -295,7 +297,7 @@ html:not(.js) .turn{display:none}
    the third lies under the first. The pattern repeats every three, so a new event only needs a new <li> ---------- */
 .events{padding-block:0 var(--space)}
 .events .sec-head{margin-bottom:clamp(1.75rem,3.4vw,3rem)}
-.events .sec-head h2{flex:1 1 11em}.events .sec-head p{flex:0 1 27rem}
+.events .sec-head p{flex:0 1 27rem}html[lang=en] .events .sec-head p{flex-basis:50rem}
 .event-grid{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:clamp(2.5rem,4.4vw,4.5rem) clamp(1.5rem,3.4vw,3.5rem);align-items:start}
 .event:nth-child(3n+2){grid-column:2;grid-row-end:span 2}
 .event:nth-child(3n+1),.event:nth-child(3n){grid-column:1}
@@ -345,16 +347,17 @@ html[lang=en] .event h3{letter-spacing:-.025em}
 
 /* ---------- Contact ---------- */
 .contact{position:relative;overflow:clip;border-top:1px solid var(--rule);padding-top:var(--space)}
-.close{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:clamp(2rem,5.5vw,6.5rem)}
+.close{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;column-gap:clamp(2rem,5.5vw,6.5rem)}
+/* two lines on wide screens, set by hand; on small ones the English runs on and breaks by itself */
 .contact h2{font-size:clamp(3rem,7.2vw,7.5rem);line-height:1.3}
-html[lang=en] .contact h2{font-size:clamp(2.35rem,6.3vw,6.6rem);line-height:1;letter-spacing:-.05em}
+.contact h2 span{display:block;white-space:nowrap}
+html[lang=en] .contact h2{font-size:clamp(2.35rem,5.6vw,6rem);line-height:1.04;letter-spacing:-.045em}
 /* he stands on a royal panel and rises out of its top, looking up at the visitor */
 .greet{grid-area:1/2/3/3;position:relative;align-self:end;justify-self:end;height:clamp(25rem,100svh - var(--space) - 1.5rem,min(49vw,51rem));aspect-ratio:811/1488}
 .greet::before{content:"";position:absolute;inset:27% 0 0;background:linear-gradient(200deg,var(--royal) 20%,var(--navy));border-radius:1.5rem}
 [dir=rtl] .greet::before{background:linear-gradient(160deg,var(--royal) 20%,var(--navy))}
 .greet img{position:relative;display:block;width:100%;height:100%}
 html[lang=en] .greet img{transform:scaleX(-1)}   /* the photo turns to his left; on each page he faces the words */
-.contact h2 em{display:block}
 .contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:2.5rem clamp(2rem,4vw,4.5rem);margin-top:clamp(2.5rem,5vw,4.5rem);align-self:end;align-items:end}
 .contact-grid .pitch>p:first-child{font-size:1.25rem;max-width:42ch}
 .ways div{position:relative;display:flex;justify-content:space-between;gap:1rem;padding-block:1rem;border-bottom:1px solid var(--rule)}
@@ -398,9 +401,9 @@ html[lang=en] .greet img{transform:scaleX(-1)}   /* the photo turns to his left;
   .motion .player{object-position:11% 100%;height:88%;inset:auto 0 12%}
   .motion .method .stage::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgb(10 10 11/.88) 62%)}
   .motion .steps,.motion .bars{z-index:1}
-  .motion .method h2{inset-inline:0;top:calc(var(--header) + .6rem)}.motion .bars{inset-inline:0;gap:.4rem;bottom:1.25rem}.bars button{font-size:.8rem;padding-bottom:.5rem}
+  .motion .method h2{inset-inline:0;top:calc(var(--header) + .6rem)}.motion .bars{inset-inline:0;gap:.4rem;bottom:1.25rem}.bars button{flex:1 1 auto;font-size:.8rem;padding-bottom:.5rem}
   .motion .steps li,[dir=rtl].motion .steps li{inset:auto 0 6.25rem;height:30svh;align-content:end}
-  .steps h3,.motion .steps h3{font-size:clamp(2.9rem,15vw,5.5rem)}
+  .steps h3,.motion .steps h3{font-size:clamp(2.9rem,15vw,5.5rem)}[dir=rtl] .steps h3,[dir=rtl].motion .steps h3{font-size:clamp(2.2rem,11.8vw,5.5rem)}
   .wall{grid-template-columns:repeat(3,1fr)}.wall li{border-radius:1rem}
   .wall li:nth-child(n){translate:0 var(--wy,0)}.wall li:nth-child(3n+2){translate:0 calc(-1*var(--wy,0px))}
   .wall .sum strong{font-size:1rem}.wall .sum{font-size:.85rem}
@@ -416,11 +419,12 @@ html[lang=en] .greet img{transform:scaleX(-1)}   /* the photo turns to his left;
   .sec-head{gap:.75rem 2rem}
   .seat{grid-area:auto;position:relative;top:0;max-height:70svh}.ledger{grid-area:auto}
   .close{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
-  .contact h2{font-size:clamp(3rem,13vw,6rem)}html[lang=en] .contact h2{font-size:clamp(2.35rem,11.4vw,5.6rem)}
+  .contact h2{font-size:clamp(2.2rem,11.6vw,6rem)}html[lang=en] .contact h2{font-size:clamp(2.35rem,12vw,6rem)}html[lang=en] .contact h2 span{display:inline;white-space:normal}
   .greet{grid-area:auto;justify-self:center;height:min(56svh,104vw);margin-top:1.5rem}
 }
 /* capabilities: on tablets the six rows stand in two columns under the portrait */
 @media (min-width:601px) and (max-width:860px){
+  html[lang=en] .contact h2{font-size:9vw}html[lang=en] .contact h2 span{display:block}
   .seat{max-height:58svh}
   .ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2.25rem}
 }

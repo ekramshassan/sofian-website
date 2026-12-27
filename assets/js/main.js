@@ -61,7 +61,7 @@
   }
 
   /* ---- Method: five steps over one photo, a ring of words turns with the scroll ---- */
-  var method = $('.method'), steps = all('.steps li'), bars = all('.bars button'), orbit = $('.orbit textPath'), turnAt = 0, turning = false;
+  var method = $('.method'), steps = all('.steps li'), bars = all('.bars button'), orbit = $('.orbit textPath'), words = all('.orbit tspan'), stage = -1, turnAt = 0, turning = false;
   function turn() {
     var to = through(method) * 1500;
     turnAt += (to - turnAt) * 0.14;
@@ -72,7 +72,7 @@
   bars.forEach(function (b, k) {
     b.addEventListener('click', function () {
       var top = method.getBoundingClientRect().top + scrollY;
-      scrollTo({ top: top + (method.offsetHeight - innerHeight) * (k + 0.12) / steps.length, behavior: calm.matches ? 'auto' : 'smooth' });
+      scrollTo({ top: top + (method.offsetHeight - innerHeight) * (k + 0.25) / steps.length, behavior: calm.matches ? 'auto' : 'smooth' });
     });
   });
 
@@ -87,8 +87,13 @@
     if (!motion()) return;
     if (seen(method)) {
       var p = through(method) * steps.length, i = Math.min(steps.length - 1, Math.floor(p)), f = p - i;
-      steps.forEach(function (li, k) { li.classList.toggle('on', k === i); });
-      bars.forEach(function (b, k) { b.style.setProperty('--p', k < i ? 1 : k === i ? clamp(f) : 0); if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+      bars.forEach(function (b, k) { b.style.setProperty('--p', k < i ? 1 : k === i ? clamp(f) : 0); });
+      if (i !== stage) {   // the title, the label and the word on the ring change together
+        stage = i;
+        steps.forEach(function (li, k) { li.classList.toggle('on', k === i); });
+        words.forEach(function (w, k) { w.classList.toggle('on', k % steps.length === i); });
+        bars.forEach(function (b, k) { if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+      }
       if (!turning) { turning = true; requestAnimationFrame(turn); }
     }
     if (seen(wall)) {
