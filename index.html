@@ -17,9 +17,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/alexandria-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=2532ab2fe0">
+<link rel="stylesheet" href="assets/css/style.css?v=78af66c48d">
 <script>document.documentElement.classList.add('js')</script>
-<script src="assets/js/main.js?v=c6f8c99435" defer></script>
+<script src="assets/js/main.js?v=307e4281db" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
@@ -45,7 +45,7 @@
 <section class="hero" id="top">
   <canvas class="rings" data-rings="hero" aria-hidden="true"></canvas>
   <div class="wrap">
-    <figure class="portrait"><img src="assets/img/sofian-hero.webp?4" width="1872" height="1386" alt="سفيان قنديل جالس على كرسي جلدي ويمسك طائرة ورقية" fetchpriority="high" decoding="async"></figure>
+    <figure class="portrait"><img class="whole" src="assets/img/sofian-hero.webp?5" width="1872" height="1386" alt="سفيان قنديل جالس على كرسي جلدي ويمسك طائرة ورقية" fetchpriority="high" decoding="async"><img class="hand" src="assets/img/sofian-plane-hand.webp?1" width="196" height="110" alt="" decoding="async"></figure>
     <div class="hero-copy">
       <p class="role">سفيان قنديل · مدير تسويق</p>
       <h1 aria-label="أحوّل استراتيجية التسويق إلى نموّ للأعمال."><span>أحوّل استراتيجية</span> <span>التســــويق إلى</span> <em>نمـوّ للأعمــال.</em></h1>
@@ -54,6 +54,8 @@
     </div>
   </div>
 </section>
+<!-- FLIGHT: the paper airplane from the portrait, on its own layer. main.js flies it from his hand to the logos -->
+<div class="flight" aria-hidden="true"><img class="plane" src="assets/img/sofian-plane.webp?1" width="392" height="220" alt="" decoding="async"><img class="shade" src="assets/img/sofian-plane-shade.webp?1" width="196" height="110" alt="" decoding="async"><img class="thumb" src="assets/img/sofian-plane-thumb.webp?1" width="196" height="110" alt="" decoding="async"></div>
 
 <section class="brands" id="brands" aria-labelledby="bh">
   <div class="wrap">
