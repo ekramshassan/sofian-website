@@ -334,6 +334,7 @@ html[lang=en] .now h3{line-height:1;letter-spacing:-.04em}
 .path h3{font-size:clamp(1.25rem,1.7vw,1.55rem);line-height:1.35}
 [dir=rtl] .path h3{line-height:1.5}
 .org{color:var(--azure);font-weight:600}
+.now .org{margin-top:.55rem;color:var(--white);font-size:clamp(1.25rem,1.7vw,1.55rem);line-height:1.45}
 .path li div>p:last-child{color:var(--mute);line-height:1.65;margin-top:.3rem;text-wrap:pretty}
 .qual{grid-column:2;display:grid;grid-template-columns:minmax(0,11.5rem) minmax(0,1fr);gap:.2rem 1.5rem;padding-top:1.35rem}
 .qual dt{color:var(--mute)}.qual dd{font-weight:600}
@@ -407,9 +408,9 @@ html[lang=en] .event h3{letter-spacing:-.025em}
 .event:nth-child(3n) .event-text{grid-column:2;grid-row:1;align-self:center}
 .event.paper .shot:first-child{aspect-ratio:720/470}   /* a document is always shown whole */
 @media (hover:hover){.shot:hover::after{border-color:var(--azure)}.shot:hover img{scale:1.04}}
-/* the photos wait slightly dimmed and light up one at a time: under the mouse, under the keyboard, or, on touch
+/* the photos wait with the lights down and light up one at a time: under the mouse, under the keyboard, or, on touch
    screens, as they pass the middle of the screen (main.js adds .lit). --dark is how far down the lights are */
-.events{--dark:brightness(.86) saturate(.93)}
+.events{--dark:brightness(.3) saturate(.45)}
 @media (hover:hover){.shot:not(:hover,:focus-visible) img{filter:var(--dark)}}
 @media (hover:none){.js .shot:not(.lit,:focus-visible) img{filter:var(--dark)}}
 
