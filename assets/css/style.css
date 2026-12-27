@@ -10,8 +10,8 @@
 :root{
   /* black page and off-white from the logo; Soft Azure for text, marks and lines, Royal Blue for large fills, Steel Blue for quiet labels;
      light touches of Night Navy and Flame Yellow. Volt is the vivid blue kept for the big numbers only */
-  --bg:#0a0a0b; --azure:#6095f5; --volt:#2b86ff; --royal:#4169e1; --steel:#7297b8; --navy:#0b1640; --spark:#ffb31a; --paper:#f5f1ea;
-  /* text on azure is --bg, text on royal is --white */
+  --bg:#0a0a0b; --azure:#6095f5; --volt:#2b86ff; --royal:#4169e1; --steel:#7297b8; --navy:#0b1640; --deep:#1a2d6b; --spark:#ffb31a; --paper:#f5f1ea;
+  /* text on azure is --bg, text on royal and deep is --white. Deep is Night Navy lifted with Royal Blue, for calm panels */
   --white:#fff;
   --card:#131315; --rule:#2a2a2e; --mute:#a5a7ae;
   --display:"Alexandria",system-ui,sans-serif;
@@ -397,42 +397,46 @@ html[lang=en] .now h3{font-size:9.7cqw;line-height:1.1;letter-spacing:-.04em;mar
 /* the separators are always there and the rows never move: under the mouse only the number lights up */
 @media (hover:hover){.ledger li:hover::before{color:var(--azure)}}
 
-/* ---------- What to expect: the title on one side, a tall panel on the other with three promises and the wordmark beside them as a signature ---------- */
+/* ---------- What to expect: the title on one side, a tall panel on the other with three promises, signed with the wordmark in the last corner ---------- */
 .expect{padding-block:0 var(--space);scroll-margin-top:calc(var(--header) + 1.5rem)}
 .expect .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(2rem,4vw,4.5rem);align-items:start}
 .expect .sec-head{display:block;margin:0}
 .expect .sec-head p{margin-top:1rem;padding:0}
-.vow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(1.75rem,3.2vw,3.5rem);align-items:center;background:var(--royal);color:var(--white);border-radius:1.5rem;padding:clamp(1.75rem,3.6vw,3.5rem)}
+.vow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(1.75rem,3.2vw,3.5rem);align-items:end;background:var(--deep);color:var(--white);border-radius:1.5rem;padding:clamp(1.75rem,3.6vw,3.5rem)}
 .vow li{padding-block:clamp(1.6rem,3.3vw,3.2rem);border-top:1px solid rgb(255 255 255/.35)}
 .vow li:first-child{padding-top:0;border:0}.vow li:last-child{padding-bottom:0}
 .vow h3{font-size:clamp(1.5rem,2.6vw,2.6rem);line-height:1.15;margin-bottom:.9rem}
 [dir=rtl] .vow h3{line-height:1.45;margin-bottom:.6rem}
-.vow p{font-size:1.12rem;line-height:1.6;max-width:34ch;text-wrap:pretty}
-.vow .mark{width:clamp(6.5rem,12.5vw,13rem);height:auto;fill:var(--white)}
+.vow p{font-size:1.12rem;line-height:1.6;max-width:34ch;text-wrap:balance}
+.vow .mark{width:clamp(6rem,8.5vw,8.5rem);height:auto;fill:var(--white)}
 .vow .mark .lit{fill:var(--spark)}
 @media (max-width:860px){.expect .wrap{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){.vow{gap:1.25rem;padding:1.75rem 1.4rem}.vow .mark{width:5.25rem}.vow h3{font-size:1.4rem}.vow p{font-size:1.05rem}}
 
-/* ---------- Client words: the title on one side, speech bubbles under each other on the other side ---------- */
-.said{padding-block:0 var(--space);scroll-margin-top:calc(var(--header) + 1.5rem)}
-.said .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(2rem,4vw,4.5rem);align-items:start}
+/* ---------- Client words: cards that tilt one way, then the other, and overlap a little. A card on its own gets a blue sheet behind it ---------- */
+.said{padding-block:0 calc(var(--space) + 1rem);scroll-margin-top:calc(var(--header) + 1.5rem);overflow-x:clip}
+.said .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(2.5rem,4vw,4.5rem);align-items:center}
 .said .sec-head{display:block;margin:0}
 .said .sec-head p{margin-top:1rem;padding:0}
-.said ul{display:grid;gap:3rem}
-.said blockquote{position:relative;margin:0;background:var(--paper);color:var(--bg);border-radius:1.5rem;border-end-start-radius:0;padding:clamp(1.6rem,3.6vw,3.5rem)}
-.said blockquote::after{content:"";position:absolute;inset-block-start:calc(100% - 1px);inset-inline-start:0;width:1.75rem;height:1.6rem;background:var(--paper);clip-path:polygon(0 0,100% 0,0 100%)}
-[dir=rtl] .said blockquote::after{clip-path:polygon(0 0,100% 0,100% 100%)}
-.said blockquote p{font:700 clamp(1.35rem,2vw,2rem)/1.4 var(--display);text-wrap:balance}
-.said li:only-child blockquote p{font-size:clamp(1.7rem,3.3vw,3.2rem);line-height:1.2}
-[dir=rtl] .said blockquote p{line-height:1.6}[dir=rtl] .said li:only-child blockquote p{line-height:1.5}
-.said blockquote .orig,.said li:only-child blockquote .orig{font:400 1.05rem/1.7 var(--text);margin-top:1rem;color:#4a4c55}
-.said .orig span{display:block}
-.said figcaption{display:grid;gap:.1rem;padding-inline-start:2.75rem;margin-top:1.1rem}
-.said b{font:700 1.25rem/1.5 var(--display)}
-.said figcaption span{color:var(--mute)}
-.said figcaption a{justify-self:start;color:var(--azure);padding-block:.4rem;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.35em}
-@media (hover:hover){.said figcaption a:hover{text-decoration-thickness:2px}}
+.said li{--sheet:var(--paper);--ink:var(--bg);--soft:#4a4c55;--pill:var(--white);position:relative;rotate:-3deg}
+.said li:nth-child(even){--sheet:var(--deep);--ink:var(--white);--soft:var(--white);rotate:3deg}
+.said li+li{margin-top:.6rem}
+.said figure{position:relative;background:var(--sheet);color:var(--ink);border-radius:1.75rem;padding:clamp(1.4rem,2.6vw,2.4rem);box-shadow:0 1.1rem 2rem -.8rem rgb(0 0 0/.55)}
+.said li:only-child::before{content:"";position:absolute;inset:0;background:var(--deep);border-radius:1.75rem;rotate:7deg}
+.said figcaption{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.9rem 1.1rem}
+.said img{width:4.5rem;height:4.5rem;border-radius:50%;border:2px solid var(--ink)}
+.said b,.said figcaption span{display:block}
+.said b{font:700 1.3rem/1.45 var(--display)}
+.said figcaption span{color:var(--soft);line-height:1.45;text-wrap:balance}
+.said a{background:var(--pill);color:var(--bg);font-weight:600;border-radius:99px;padding:.6rem 1.15rem;box-shadow:0 .3rem .9rem rgb(0 0 0/.16);transition:background .2s,color .2s}
+@media (hover:hover){.said a:hover{background:var(--bg);color:var(--white)}}
+.said blockquote{margin:clamp(1.2rem,2vw,1.8rem) 0 0}
+.said blockquote p{font:600 clamp(1.25rem,1.75vw,1.65rem)/1.4 var(--display);text-wrap:balance}
+.said li:only-child blockquote p{font-size:clamp(1.55rem,2.7vw,2.6rem);line-height:1.25}
+[dir=rtl] .said blockquote p,[dir=rtl] .said li:only-child blockquote p{line-height:1.6}
+.said blockquote .orig,.said li:only-child blockquote .orig{font:400 1.05rem/1.7 var(--text);margin-top:.8rem;color:var(--soft)}
 @media (max-width:860px){.said .wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.said figcaption{grid-template-columns:auto minmax(0,1fr)}.said a{grid-column:1/-1;justify-self:start;padding-block:.5rem}.said img{width:3.75rem;height:3.75rem}.said .orig bdi{display:block}.said li{rotate:-2deg}.said li:nth-child(even){rotate:2deg}.said li:only-child::before{rotate:4.5deg}}
 
 /* ---------- Events: an uneven journal spread. The first event leads on the wide side, the second stands tall beside it,
    the third lies under the first. The pattern repeats every three, so a new event only needs a new <li> ---------- */
