@@ -404,30 +404,30 @@ html[lang=en] .now h3{font-size:9.7cqw;line-height:1.1;letter-spacing:-.04em;mar
 @media (hover:hover){.ledger li:hover::before{color:var(--azure)}}
 
 /* ---------- What to expect: a line of three promises on a deep blue panel. main.js fills the line as the page scrolls (--p),
-   lights each promise when the line reaches it (.on) and writes the large faint signature behind them. Upright on small screens. Without motion all is lit ---------- */
+   lights each promise when the line reaches it (.on) and writes the faint signature in the last corner, behind the text. Upright on small screens. Without motion all is lit ---------- */
 .expect{padding-block:0 var(--space);scroll-margin-top:calc(var(--header) + 1.5rem)}
 .vow{--p:1;position:relative;isolation:isolate;overflow:hidden;background:var(--deep);color:var(--white);border-radius:1.5rem;padding:clamp(3.25rem,6vw,5.75rem) clamp(1.75rem,4vw,4rem) clamp(3rem,5.4vw,5.25rem)}
 .vow ul{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(1.75rem,3.4vw,3.5rem)}
-.vow ul::before,.vow ul::after{content:"";position:absolute;top:.5rem;inset-inline:0;height:2px;background:rgb(255 255 255/.28)}
+.vow ul::before,.vow ul::after{content:"";position:absolute;top:3px;inset-inline:0;height:1px;background:rgb(255 255 255/.3)}
 .vow ul::after{background:var(--spark);transform-origin:left;scale:var(--p) 1;transition:scale .35s ease-out}
 [dir=rtl] .vow ul::after{transform-origin:right}
 .vow li{position:relative;padding-top:clamp(2.75rem,4.2vw,4rem)}
-.vow li::before{content:"";position:absolute;z-index:1;top:0;inset-inline-start:0;width:calc(1rem + 2px);height:calc(1rem + 2px);background:var(--spark);box-shadow:0 0 0 .4rem var(--deep),0 0 1.8rem .55rem rgb(255 179 26/.45);transition:background .4s,box-shadow .4s,scale .5s var(--ease)}
+.vow li::before{content:"";position:absolute;z-index:1;top:0;inset-inline-start:0;width:7px;height:7px;background:var(--spark);box-shadow:0 0 0 5px var(--deep);transition:background .4s,scale .5s var(--ease)}
 .vow h3{font-size:clamp(1.5rem,2.6vw,2.6rem);line-height:1.15;margin-bottom:.9rem}
 [dir=rtl] .vow h3{line-height:1.45;margin-bottom:.6rem}
 .vow p{font-size:1.12rem;line-height:1.6;max-width:30ch;text-wrap:balance}
 .vow h3,.vow p{transition:opacity .5s}
-.vow .autograph{position:absolute;z-index:-1;inset:0;margin:auto;width:min(76%,68rem);height:auto;fill:var(--paper);opacity:.11;clip-path:inset(-5% calc(102% - var(--p)*104%) -5% -2%);transition:clip-path .5s ease-out}
-.motion .vow li:not(.on)::before{background:#8c9abf;box-shadow:0 0 0 .4rem var(--deep),0 0 0 0 #0000;scale:.7}
+.vow .autograph{position:absolute;z-index:-1;inset-inline-end:clamp(1.75rem,4vw,4rem);bottom:clamp(1.25rem,2vw,1.9rem);width:clamp(12rem,16vw,14.5rem);height:auto;fill:var(--paper);opacity:.32;clip-path:inset(-5% calc(102% - var(--p)*104%) -5% -2%);transition:clip-path .5s ease-out}
+.motion .vow li:not(.on)::before{background:#8c9abf;scale:.75}
 .motion .vow li:not(.on) :is(h3,p){opacity:.62}
 @media (max-width:860px){
-  .vow{padding:2.25rem 1.75rem}.vow .autograph{width:88%}
+  .vow{padding:2.25rem 1.75rem}
   .vow ul{grid-template-columns:minmax(0,1fr);row-gap:2.75rem}
-  .vow ul::before,.vow ul::after{inset:.5rem auto 0 auto;inset-inline-start:.5rem;width:2px;height:auto}
+  .vow ul::before,.vow ul::after{inset:.5rem auto 0 auto;inset-inline-start:3px;width:1px;height:auto}
   .vow ul::after,[dir=rtl] .vow ul::after{transform-origin:top;scale:1 var(--p)}
-  .vow li{padding:0;padding-inline-start:2.75rem}.vow li::before{top:.5rem}
+  .vow li{padding:0;padding-inline-start:2rem}.vow li::before{top:.65rem}
 }
-@media (max-width:600px){.vow{padding:1.9rem 1.4rem}.vow .autograph{inset:0 -50%;width:29.5rem;max-width:none;rotate:-58deg}.vow h3{font-size:1.4rem}.vow p{font-size:1.05rem}}
+@media (max-width:600px){.vow{padding:1.9rem 1.4rem}.vow .autograph{inset-inline-end:.9rem;bottom:.6rem;width:8rem;opacity:.26}.vow h3{font-size:1.4rem}.vow p{font-size:1.05rem}}
 
 /* ---------- Client words: cards that tilt one way, then the other, and overlap a little. A card on its own gets a blue sheet behind it ---------- */
 .said{padding-block:0 calc(var(--space) + 1rem);scroll-margin-top:calc(var(--header) + 1.5rem);overflow-x:clip}
@@ -454,12 +454,13 @@ html[lang=en] .now h3{font-size:9.7cqw;line-height:1.1;letter-spacing:-.04em;mar
 .said figcaption div .veil{width:9.5rem;max-width:100%;height:1.9rem;overflow:visible}
 .said figcaption div .veil::before{content:"";display:block;height:1.05rem;translate:0 .35rem;border-radius:.5rem;background:linear-gradient(90deg,currentColor 0 38%,#0000 38% 44%,currentColor 44%);opacity:.6;filter:blur(5px)}
 .said blockquote{margin:clamp(1.2rem,2vw,1.8rem) 0 0}
-.said blockquote p{font:600 clamp(1.25rem,1.75vw,1.65rem)/1.4 var(--display);text-wrap:balance}
+.said blockquote p{font:600 clamp(1.25rem,1.75vw,1.65rem)/1.4 var(--display);text-align:justify;text-wrap:pretty}
+[lang=en] .said blockquote p:not(.orig){font-size:clamp(1.2rem,1.55vw,1.48rem)}
 .said li:only-child blockquote p{font-size:clamp(1.55rem,2.7vw,2.6rem);line-height:1.25}
 [dir=rtl] .said blockquote p,[dir=rtl] .said li:only-child blockquote p{line-height:1.6}
-.said blockquote .orig,.said li:only-child blockquote .orig{font:400 1.05rem/1.7 var(--text);margin-top:.8rem;color:var(--soft)}
+.said blockquote .orig,.said li:only-child blockquote .orig{font:400 1.05rem/1.7 var(--text);text-align:start;margin-top:.8rem;color:var(--soft)}
 @media (max-width:860px){.said .wrap{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:600px){.said figcaption{grid-template-columns:auto minmax(0,1fr)}.said a{grid-column:1/-1;justify-self:start;padding-block:.5rem}.said img,.said figcaption>.veil{width:3.75rem;height:3.75rem}.said .orig bdi{display:block}.said li{rotate:-2deg}.said li:nth-child(even){rotate:2deg}.said li:only-child::before{rotate:4.5deg}}
+@media (max-width:600px){.said blockquote p{text-align:start}.said figcaption{grid-template-columns:auto minmax(0,1fr)}.said a{grid-column:1/-1;justify-self:start;padding-block:.5rem}.said img,.said figcaption>.veil{width:3.75rem;height:3.75rem}.said .orig bdi{display:block}.said li{rotate:-2deg}.said li:nth-child(even){rotate:2deg}.said li:only-child::before{rotate:4.5deg}}
 
 /* ---------- Events: an uneven journal spread. The first event leads on the wide side, the second stands tall beside it,
    the third lies under the first. The pattern repeats every three, so a new event only needs a new <li> ---------- */

@@ -104,7 +104,7 @@
   }
 
   /* ---- What to expect: the line fills while the panel passes up the screen, sideways on wide screens and downwards
-     on small ones. A promise lights when the line reaches its square, and the signature behind them is written along with it ---- */
+     on small ones. A promise lights when the line reaches its square, and the signature in the corner is written along with it ---- */
   var vow = $('.vow'), line = $('ul', vow), vows = all('li', vow), upright = matchMedia('(max-width: 860px)');
   function walk() {
     var r = line.getBoundingClientRect(), tall = upright.matches;
