@@ -86,7 +86,7 @@ Visitors who turn off motion on their device, whose screen is too short, or who 
 - [ ] CV file added
 - [ ] Better source files for the Hedef, VIP Football Club, UNIVAL, El-Matba3a, Yosr Fashion and Divisions Lab logos, if available
 - [ ] Name behind `calligraphy.webp` confirmed and added to its `alt` text
-- [ ] Spelling settled: Chef Ahmed Abdo or Abdou, Khotwa or Khutwa
+- [ ] Spelling settled: Khotwa or Khutwa (Chef Ahmed Abdou is settled, as in his logo)
 - [x] Arabic spelling of the client's name settled by the logo
 - [ ] Brand names confirmed
 - [ ] Every 0 in the numbers section and on the project cards replaced with a real figure the client can support, or the row removed
