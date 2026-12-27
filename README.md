@@ -55,6 +55,7 @@ Text lives directly in the two HTML files. Change both when a fact changes.
 - **Events:** search for `EVENTS`. Each one is an `<li class="event">` with its photos (`<a class="shot">`), words and LinkedIn link. To add one, copy a whole `<li>` in both pages and put its WebP files in `assets/events/`: the layout repeats every three events, and the viewer picks up the photos by itself. The first photo leads (4:3 in the first and third place, 4:5 in the second); add `paper` to the class for a certificate, so it is shown whole. Describe attendance as attendance: no speaker, organiser or partner role unless the source says so.
 - **Strategy in Action:** search for `STRATEGY`. One file with four pages: each title (`.tab`) opens the page after it (`.page`). On small screens the pages open in place, and without JavaScript all four show. The pages show the working method only. Keep client names, competitor names, figures and findings out unless the client confirms them in writing.
 - **Career:** search for `CAREER`. The current role is a portrait card (`.now`) with the company under the title and the time in the role as the client gave it ("1 year": raise it by hand, no start date was supplied); the list `.path` opens with the same role (`.top`, hidden on phones, where the card stands right above it), then the earlier jobs from Sofian's CV, newest first, and the qualification closes the list.
+- **What to expect:** search for `EXPECT`. Three promises in the first person on the royal panel (`.vow`), signed with the wordmark. They are not client feedback, so no quote marks, client names or response times here. Client feedback goes in a section of its own, only as the client wrote or confirmed it.
 - **Content samples:** each group is a `data-gallery` block with its pictures (`<a class="pic">`) and a `.credit` line; the viewer picks them up by itself. `--r` is the picture's width divided by its height, so a row stands equal in height with nothing cropped. The credit line says that the role was not graphic design: keep it.
 - **Capabilities:** each one is an `<li>` with a heading and one description in the `.ledger` list, in both pages. The numbers 01 to 06 come from the order of the list, so moving a row renumbers it.
 - **Logos:** each one is an `<li>` in the `.wall` list, once. `--w` sets its width in the tile so all logos look equally strong. Use a transparent WebP in white and grey.
@@ -91,7 +92,7 @@ Visitors who turn off motion on their device, whose screen is too short, or who 
 - [x] Arabic spelling of the client's name settled by the logo
 - [ ] Brand names confirmed
 - [ ] Every 0 in the numbers section and on the project cards replaced with a real figure the client can support, or the row removed
-- [ ] Client approval of the content
+- [ ] Client approval of the content, including the three promises in What to Expect from Me
 - [ ] `<meta name="robots" content="noindex">` removed from both pages
 - [ ] Canonical and `hreflang` tags added, and the share image address updated, once the final address is known
 
