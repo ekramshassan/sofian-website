@@ -97,6 +97,7 @@
       if (!turning) { turning = true; requestAnimationFrame(turn); }
     }
     if (seen(vow)) walk();
+    if (seen(mind)) play();
     if (touch.matches && seen(said)) {   // the client quote in the middle of the screen straightens; offsetTop ignores the tilt
       var mid = innerHeight / 2 - said.getBoundingClientRect().top + said.offsetTop;
       quotes.forEach(function (li) { li.classList.toggle('lit', mid >= li.offsetTop && mid < li.offsetTop + li.offsetHeight); });
@@ -118,6 +119,20 @@
   }
 
   var said = $('.said ul'), quotes = all('li', said);
+
+  /* ---- The Strategic Mindset: as the strip of board passes up the screen the knight makes three moves, one for each
+     further capability, and the small photo in front drifts slightly against the tall one ---- */
+  var mind = $('.mind'), board = $('.squares', mind), knight = $('.knight', mind), cells = all('.cell', mind), ways = all('.way', mind), skills = all('.moves li', mind), move = -1;
+  function play() {
+    var b = board.getBoundingClientRect(), r = mind.getBoundingClientRect();
+    var i = Math.min(3, Math.floor(clamp((innerHeight * 0.7 - b.top) / (innerHeight * 0.52)) * 4));
+    mind.style.setProperty('--lift', (clamp(-r.top / innerHeight * 0.5 + 0.5) - 0.5) * -48 + 'px');
+    if (i === move) return;
+    move = i;
+    knight.style.setProperty('--c', i * 2); knight.style.setProperty('--r', i % 2 ? 0 : 1);
+    cells.concat(skills).forEach(function (e, k) { e.classList.toggle('on', k % 4 <= i); });
+    ways.forEach(function (e, k) { e.classList.toggle('on', k < i); });
+  }
 
   /* ---- Case studies: the arrows move one card at a time and the count follows ---- */
   var cards = all('.case'), turns = all('[data-turn]'), count = $('.turn b'), at = 0;
@@ -274,6 +289,7 @@
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); enter.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -12% 0px' });
   all('.tally dl div').forEach(function (el) { enter.observe(el); });
+  all('.mind h2 span,.mind .tag,.mind .sub,.mind .lead-in,.mind .post,.mind .shot').forEach(function (el, k) { el.classList.add('rise'); if (k < 6) el.style.setProperty('--wait', k * 0.09 + 's'); enter.observe(el); });
 
   /* ---- The logo at the foot: two squares swap places twice and part, then every letter
      starts as one square and stretches, stroke after stroke, until the name is written ---- */
@@ -358,7 +374,7 @@
   /* ---- Start ---- */
   function setup() {
     root.classList.toggle('motion', !calm.matches && innerHeight >= 480);
-    if (!motion()) { if (sign) drawSign(DONE); wall.style.removeProperty('--wy'); vow.style.removeProperty('--p'); }
+    if (!motion()) { if (sign) drawSign(DONE); wall.style.removeProperty('--wy'); vow.style.removeProperty('--p'); knight.removeAttribute('style'); mind.style.removeProperty('--lift'); move = -1; }
     place();
     drawHero(performance.now()); onScroll();
   }
