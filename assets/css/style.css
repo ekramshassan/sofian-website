@@ -291,6 +291,58 @@ html:not(.js) .turn{display:none}
   [dir=rtl] .ledger li:hover{background-position:100% 50%}
 }
 
+/* ---------- Events: an uneven journal spread. The first event leads on the wide side, the second stands tall beside it,
+   the third lies under the first. The pattern repeats every three, so a new event only needs a new <li> ---------- */
+.events{padding-block:0 var(--space)}
+.events .sec-head{margin-bottom:clamp(1.75rem,3.4vw,3rem)}
+.events .sec-head h2{flex:1 1 11em}.events .sec-head p{flex:0 1 27rem}
+.event-grid{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:clamp(2.5rem,4.4vw,4.5rem) clamp(1.5rem,3.4vw,3.5rem);align-items:start}
+.event:nth-child(3n+2){grid-column:2;grid-row-end:span 2}
+.event:nth-child(3n+1),.event:nth-child(3n){grid-column:1}
+.event{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,clamp(6.5rem,10vw,10rem));gap:clamp(1rem,1.5vw,1.5rem)}
+.reel{display:contents}
+.shot{position:relative;display:block;overflow:clip;border-radius:1rem;aspect-ratio:4/5;background:var(--card)}
+.shot::after{content:"";position:absolute;inset:0;border:1px solid rgb(245 241 234/.12);border-radius:inherit;transition:border-color .3s}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:scale .7s var(--ease)}
+.shot:first-child{grid-column:1/-1;aspect-ratio:4/3;border-radius:clamp(1.5rem,2.4vw,2.25rem)}
+.shot:first-child img{object-position:50% 50%}
+.shots{position:absolute;bottom:1.1rem;inset-inline-end:1.1rem;padding:.3rem .95rem;border-radius:99px;background:rgb(10 10 11/.72);color:var(--white);font-size:.92rem;font-weight:600;line-height:1.6}
+.event-text{grid-column:1;grid-row:2;align-self:start}
+.event h3{font-size:clamp(1.5rem,2.3vw,2.2rem);line-height:1.2;margin-block:.3rem .7rem}
+.nb{white-space:nowrap}
+html[lang=en] .event h3{letter-spacing:-.025em}
+[dir=rtl] .event h3{line-height:1.45}
+.event-text>p:not(.field){color:var(--mute);line-height:1.65;max-width:56ch;text-wrap:pretty}
+.post{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;padding-block:.7rem;margin-top:.35rem;transition:color .25s}
+.post svg{width:1.2rem;fill:none;stroke:var(--azure);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:translate .35s var(--ease)}
+.post:hover{color:var(--azure)}.post:hover svg{translate:.15rem -.15rem}
+/* the tall one: its words run the full width and its two photos stand side by side under them */
+.event:nth-child(3n+2){grid-template-columns:repeat(2,minmax(0,1fr))}
+.event:nth-child(3n+2) .shot{aspect-ratio:1}
+.event:nth-child(3n+2) .shot:first-child{aspect-ratio:4/5}
+.event:nth-child(3n+2) .event-text{grid-column:1/-1}
+/* the third lies down: picture beside words */
+.event:nth-child(3n){grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(1.25rem,2.4vw,2.5rem)}
+.event:nth-child(3n) .shot:first-child{grid-column:1;border-radius:1.5rem}
+.event:nth-child(3n) .event-text{grid-column:2;grid-row:1;align-self:center}
+.event.paper .shot:first-child{aspect-ratio:720/470}   /* a document is always shown whole */
+@media (hover:hover){.shot:hover::after{border-color:var(--azure)}.shot:hover img{scale:1.04}}
+
+/* the photo viewer: the photos stand in one row that snaps, so a swipe, the arrows and the keys all move the same thing */
+.viewer{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--paper);overflow:clip;opacity:0;transition:opacity .28s,display .28s allow-discrete,overlay .28s allow-discrete}
+.viewer[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;opacity:1}
+.viewer::backdrop{background:none}
+@starting-style{.viewer[open]{opacity:0}}
+.track{display:flex;overflow-x:auto;overscroll-behavior:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track li{flex:none;width:100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;padding:clamp(4.75rem,9vh,5.5rem) var(--gutter) 1rem}
+.track img{max-width:100%;max-height:100%;min-height:0;width:auto;height:auto;object-fit:contain;border-radius:1rem}
+.viewer-bar{display:flex;align-items:center;gap:.35rem clamp(1rem,2.6vw,2.5rem);padding:.6rem var(--gutter) 1.25rem}
+.viewer-title{font:600 1.1rem/1.5 var(--display);outline:0;margin-inline-end:auto}
+.viewer .post{margin:0}
+.viewer .turn button{width:3rem;height:3rem}
+.viewer.one .turn{display:none}
+
 /* ---------- Contact ---------- */
 .contact{position:relative;overflow:clip;border-top:1px solid var(--rule);padding-top:var(--space)}
 .close{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:clamp(2rem,5.5vw,6.5rem)}
@@ -371,6 +423,28 @@ html[lang=en] .greet img{transform:scaleX(-1)}   /* the photo turns to his left;
 @media (min-width:601px) and (max-width:860px){
   .seat{max-height:58svh}
   .ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2.25rem}
+}
+/* events: on tablets the first spreads across and the others lie down; on phones they stack, and the photos of an event sit in one row to swipe */
+@media (max-width:1000px){
+  .event-grid{grid-template-columns:minmax(0,1fr);gap:clamp(2.75rem,6vw,3.5rem)}
+  .event:nth-child(n){grid-column:1;grid-row:auto}
+}
+@media (min-width:601px) and (max-width:1000px){
+  .event:nth-child(3n+2){grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto 1fr;gap:1rem 1.25rem}
+  .event:nth-child(3n+2) .shot{align-self:end;aspect-ratio:4/5}
+  .event:nth-child(3n+2) .shot:first-child{grid-column:1/3;grid-row:1/3;align-self:stretch;aspect-ratio:auto}
+  .event:nth-child(3n+2) .shot:first-child img{position:absolute;inset:0}
+  .event:nth-child(3n+2) .event-text{grid-column:3/5;grid-row:1}
+}
+@media (max-width:600px){
+  .event:nth-child(n){display:block}
+  .reel{display:flex;gap:.75rem;margin-inline:calc(-1*var(--gutter));padding-inline:var(--gutter);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);scrollbar-width:none}
+  .reel::-webkit-scrollbar{display:none}
+  .event:nth-child(n) .shot:nth-child(n){flex:none;width:86%;aspect-ratio:4/5;border-radius:1.5rem;scroll-snap-align:start}
+  .event:nth-child(n) .shot:only-child{width:100%;aspect-ratio:4/3}
+  .event.paper:nth-child(n) .shot:only-child{aspect-ratio:720/470;border-radius:1rem}
+  .event-text{margin-top:1.1rem}
+  .viewer-bar{flex-wrap:wrap}.viewer-title{flex-basis:100%;margin:0}.viewer .turn{margin-inline-start:auto}
 }
 /* campaigns: on tablets each card lies down, picture beside text; on phones they stand again, one under the other */
 @media (min-width:601px) and (max-width:1000px){
