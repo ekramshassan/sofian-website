@@ -96,10 +96,22 @@
       }
       if (!turning) { turning = true; requestAnimationFrame(turn); }
     }
+    if (seen(vow)) walk();
     if (seen(wall)) {
       var r = wall.getBoundingClientRect();
       wall.style.setProperty('--wy', ((r.top + r.height / 2) / innerHeight - 0.5) * (innerWidth > 860 ? 44 : 20) + 'px');
     }
+  }
+
+  /* ---- What to expect: the line fills while the panel passes up the screen, sideways on wide screens and downwards
+     on small ones. A promise lights when the line reaches its square, and the signature follows at the end ---- */
+  var vow = $('.vow'), line = $('ul', vow), vows = all('li', vow), upright = matchMedia('(max-width: 860px)');
+  function walk() {
+    var r = line.getBoundingClientRect(), tall = upright.matches;
+    var p = tall ? clamp((innerHeight * 0.7 - r.top) / r.height) : clamp((innerHeight * 0.88 - r.top) / (innerHeight * 0.46));
+    line.style.setProperty('--p', p.toFixed(3));
+    vows.forEach(function (li, k) { li.classList.toggle('on', p > (tall ? li.offsetTop / r.height : k / vows.length) + 0.02); });
+    vow.classList.toggle('done', p > 0.98);
   }
 
   /* ---- Case studies: the arrows move one card at a time and the count follows ---- */
@@ -341,7 +353,7 @@
   /* ---- Start ---- */
   function setup() {
     root.classList.toggle('motion', !calm.matches && innerHeight >= 480);
-    if (!motion()) { if (sign) drawSign(DONE); wall.style.removeProperty('--wy'); }
+    if (!motion()) { if (sign) drawSign(DONE); wall.style.removeProperty('--wy'); line.style.removeProperty('--p'); }
     place();
     drawHero(performance.now()); onScroll();
   }

@@ -403,20 +403,32 @@ html[lang=en] .now h3{font-size:9.7cqw;line-height:1.1;letter-spacing:-.04em;mar
 /* the separators are always there and the rows never move: under the mouse only the number lights up */
 @media (hover:hover){.ledger li:hover::before{color:var(--azure)}}
 
-/* ---------- What to expect: the title on one side, a tall panel on the other with three promises, signed by hand in the last corner ---------- */
+/* ---------- What to expect: a line of three promises on a deep blue panel. main.js fills the line as the page scrolls (--p),
+   lights each promise when the line reaches it (.on) and signs at the end (.done). Upright on small screens. Without motion all is lit ---------- */
 .expect{padding-block:0 var(--space);scroll-margin-top:calc(var(--header) + 1.5rem)}
-.expect .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(2rem,4vw,4.5rem);align-items:start}
-.expect .sec-head{display:block;margin:0}
-.expect .sec-head p{margin-top:1rem;padding:0}
-.vow{display:grid;gap:clamp(1.5rem,2.6vw,2.5rem);background:var(--deep);color:var(--white);border-radius:1.5rem;padding:clamp(1.75rem,3.6vw,3.5rem)}
-.vow li{padding-block:clamp(1.6rem,3.3vw,3.2rem);border-top:1px solid rgb(255 255 255/.35)}
-.vow li:first-child{padding-top:0;border:0}.vow li:last-child{padding-bottom:0}
+.vow{display:grid;gap:clamp(2.5rem,5vw,5rem);background:var(--deep);color:var(--white);border-radius:1.5rem;padding:clamp(3rem,5.4vw,5.25rem) clamp(1.75rem,4vw,4rem) clamp(2.25rem,3.6vw,3.5rem)}
+.vow ul{--p:1;position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(1.75rem,3.4vw,3.5rem)}
+.vow ul::before,.vow ul::after{content:"";position:absolute;top:.5rem;inset-inline:0;height:2px;background:rgb(255 255 255/.28)}
+.vow ul::after{background:var(--spark);transform-origin:left;scale:var(--p) 1;transition:scale .35s ease-out}
+[dir=rtl] .vow ul::after{transform-origin:right}
+.vow li{position:relative;padding-top:clamp(2.75rem,4.2vw,4rem)}
+.vow li::before{content:"";position:absolute;z-index:1;top:0;inset-inline-start:0;width:calc(1rem + 2px);height:calc(1rem + 2px);background:var(--spark);box-shadow:0 0 0 .4rem var(--deep),0 0 1.8rem .55rem rgb(255 179 26/.45);transition:background .4s,box-shadow .4s,scale .5s var(--ease)}
 .vow h3{font-size:clamp(1.5rem,2.6vw,2.6rem);line-height:1.15;margin-bottom:.9rem}
 [dir=rtl] .vow h3{line-height:1.45;margin-bottom:.6rem}
-.vow p{font-size:1.12rem;line-height:1.6;max-width:34ch;text-wrap:balance}
-.vow .autograph{justify-self:end;width:clamp(12.5rem,20vw,18rem);height:auto;fill:var(--paper)}
-@media (max-width:860px){.expect .wrap{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:600px){.vow{padding:1.75rem 1.4rem}.vow h3{font-size:1.4rem}.vow p{font-size:1.05rem}}
+.vow p{font-size:1.12rem;line-height:1.6;max-width:30ch;text-wrap:balance}
+.vow h3,.vow p{transition:opacity .5s}
+.vow .autograph{justify-self:end;width:clamp(12.5rem,20vw,18rem);height:auto;fill:var(--paper);clip-path:inset(-5% -2%);transition:clip-path 1.3s cubic-bezier(.45,.1,.35,1)}
+.motion .vow li:not(.on)::before{background:#8c9abf;box-shadow:0 0 0 .4rem var(--deep),0 0 0 0 #0000;scale:.7}
+.motion .vow li:not(.on) :is(h3,p){opacity:.55}
+.motion .vow:not(.done) .autograph{clip-path:inset(-5% 102% -5% -2%);transition-duration:.4s}
+@media (max-width:860px){
+  .vow{padding:2.25rem 1.75rem}
+  .vow ul{grid-template-columns:minmax(0,1fr);row-gap:2.75rem}
+  .vow ul::before,.vow ul::after{inset:.5rem auto 0 auto;inset-inline-start:.5rem;width:2px;height:auto}
+  .vow ul::after,[dir=rtl] .vow ul::after{transform-origin:top;scale:1 var(--p)}
+  .vow li{padding:0;padding-inline-start:2.75rem}.vow li::before{top:.5rem}
+}
+@media (max-width:600px){.vow{padding:1.9rem 1.4rem}.vow h3{font-size:1.4rem}.vow p{font-size:1.05rem}}
 
 /* ---------- Client words: cards that tilt one way, then the other, and overlap a little. A card on its own gets a blue sheet behind it ---------- */
 .said{padding-block:0 calc(var(--space) + 1rem);scroll-margin-top:calc(var(--header) + 1.5rem);overflow-x:clip}
