@@ -289,7 +289,7 @@
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); enter.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -12% 0px' });
   all('.tally dl div').forEach(function (el) { enter.observe(el); });
-  all('.mind h2 span,.mind .tag,.mind .sub,.mind .lead-in,.mind .post,.mind .shot').forEach(function (el, k) { el.classList.add('rise'); if (k < 6) el.style.setProperty('--wait', k * 0.09 + 's'); enter.observe(el); });
+  all('.mind h2 span,.mind .tag,.mind .sub,.mind .lead-in,.mind .shot,.mind-note').forEach(function (el, k) { el.classList.add('rise'); if (k < 5) el.style.setProperty('--wait', k * 0.09 + 's'); enter.observe(el); });
 
   /* ---- The logo at the foot: two squares swap places twice and part, then every letter
      starts as one square and stretches, stroke after stroke, until the name is written ---- */
