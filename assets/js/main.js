@@ -29,7 +29,7 @@
      flow   steps travelled outwards: each ring grows into the place of the next, and a new one opens in the middle
      ink    opacity, the same for every ring                                              */
   function draw(cv, s, grow) {
-    var w = cv.clientWidth, h = cv.clientHeight, d = Math.min(devicePixelRatio || 1, 2);
+    var w = cv.clientWidth, h = cv.clientHeight, d = Math.min(devicePixelRatio || 1, 1.5);   // hairlines look the same at 1.5, for half the work
     if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
     var c = cv.getContext('2d');
     c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, w, h);
@@ -47,10 +47,9 @@
       c.restore();
     }
   }
-  function blend(a, b, t) { var o = {}; for (var k in a) o[k] = mix(a[k], b[k], t); return o; }
 
   /* ---- Hero, and the same squares behind the logos: both open outwards and turn with the scroll ---- */
-  var hero = $('[data-rings=hero]'), logos = $('[data-rings=logos]'), born = 0, glide = scrollY, glideAt = 0, drawnAt = null;
+  var hero = $('[data-rings=hero]'), logos = $('[data-rings=logos]'), born = 0, glide = scrollY, glideAt = 0, drawnAt = null, ticking = false, beat = 0;
   function drawHero(now) {
     var w = hero.clientWidth, h = hero.clientHeight, small = w < 860;
     var q = calm.matches ? 0 : now / 1000;
@@ -239,6 +238,7 @@
 
   function onScroll() {
     head.classList.toggle('solid', scrollY > 40);
+    wake();
     if (!motion()) return;
     if (route && (air > 0 || scrollY > 0) && !(air === 1 && scrollY >= route.end)) launch();
     if (seen(method)) {
@@ -281,35 +281,53 @@
      and back. The tall photo above drifts slightly with the scroll ---- */
   var mind = $('.mind'), board = $('.board', mind), scene = $('canvas', board), skills = all('.moves li', mind);
   var FRAMES = 99, FIRST = 8, MOVE = 30, TOUCH = 24, POST = [0.212, 0.408, 0.595, 0.774];   // frame of the first rest, frames in a move, frame of a move where it lands, where it rests across the picture
-  var film = null, shown = 0, goal = 0, rolling = false, clock = 0, drawn = -1;
+  var film = null, near = {}, shown = 0, goal = 0, rolling = false, clock = 0, drawn = -1;   // near: the few frames around the one on screen, unpacked
   function play() {
     var b = board.getBoundingClientRect(), r = mind.getBoundingClientRect(), v = b.top / innerHeight;
     mind.style.setProperty('--lift', (clamp(-r.top / innerHeight * 0.5 + 0.5) - 0.5) * -48 + 'px');
     goal = v > 0.66 ? 0 : FIRST + MOVE * (v > 0.46 ? 0 : v > 0.28 ? 1 : v > 0.1 ? 2 : 3);
-    if (!film && b.top < innerHeight * 2.5 && b.bottom > -innerHeight) {
+    if (!film && window.createImageBitmap && b.top < innerHeight * 2.5 && b.bottom > -innerHeight) {
       board.classList.add('run');
-      film = [];
-      for (var i = 0; i < FRAMES; i++) { film[i] = new Image(); film[i].src = board.dataset.frames + i + '.webp?2'; }   // raise the number when the pictures change
-      film[0].onload = function () { drawn = -1; turnTo(); };
-      film[0].onerror = function () { board.classList.remove('run'); };
+      load(film = []);
     }
     if (!rolling && film && shown !== goal) { rolling = true; clock = performance.now(); requestAnimationFrame(roll); }
+  }
+  function load(reel) {   // the files stay packed; unpack() opens them a few at a time
+    for (var i = 0; i < FRAMES; i++) (function (i) {
+      fetch(board.dataset.frames + i + '.webp?2').then(function (r) { if (!r.ok) throw r; return r.blob(); }).then(function (file) {   // raise the number when the pictures change
+        reel[i] = file;
+        if (reel === film && Math.abs(i - shown) < 1) unpack(i, 1);
+      }).catch(function () { reel[i] = false; if (!i && reel === film) board.classList.remove('run'); });
+    })(i);
+  }
+  function unpack(n, way) {   // opens the next frames away from the scroll, so it never waits for a picture, and lets go of the ones left behind
+    for (var k in near) if ((k - n) * way < -1 || (k - n) * way > 6) { if (near[k].pic) near[k].pic.close(); delete near[k]; }
+    for (var j = 0; j < 7; j++) (function (i) {
+      if (!film[i] || near[i]) return;
+      var slot = near[i] = { pic: null }, reel = film;
+      createImageBitmap(film[i]).then(function (pic) {
+        if (near[i] !== slot) { pic.close(); return; }
+        slot.pic = pic;
+        if (i === Math.round(shown)) turnTo();
+      }).catch(function () { reel[i] = false; });
+    })(n + j * way);
   }
   function roll(now) {
     if (!motion()) { rolling = false; return; }
     var far = Math.abs(goal - shown), step = Math.min(now - clock, 60) / 1000 * (far > MOVE + 6 ? 40 : 27);
     clock = now;
-    var next = goal > shown ? Math.min(goal, shown + step) : Math.max(goal, shown - step), f = film[Math.round(next)];
-    if (f.complete && f.naturalWidth) { shown = next; turnTo(); }   // a frame still on its way is waited for
+    var next = goal > shown ? Math.min(goal, shown + step) : Math.max(goal, shown - step), n = Math.round(next);
+    unpack(n, goal > shown ? 1 : -1);
+    if (film[n] === false || near[n] && near[n].pic) { shown = next; turnTo(); }   // a frame still on its way is waited for, a missing one is passed over
     if (shown !== goal) requestAnimationFrame(roll); else rolling = false;
   }
   function turnTo() {
-    var f = Math.round(shown), pic = film && film[f];
+    var f = Math.round(shown), pic = near[f] && near[f].pic;
     skills.forEach(function (e, k) { e.classList.toggle('on', shown >= (k ? FIRST + (k - 1) * MOVE + TOUCH : 2)); });
-    if (!pic || !pic.naturalWidth || f === drawn) return;
+    if (!pic || f === drawn) return;
     var d = Math.min(devicePixelRatio || 1, 2), w = Math.round(scene.clientWidth * d), h = Math.round(scene.clientHeight * d);
     if (scene.width !== w || scene.height !== h) { scene.width = w; scene.height = h; }
-    var W = pic.naturalWidth, H = pic.naturalHeight, sw = Math.min(W, H * w / h);
+    var W = pic.width, H = pic.height, sw = Math.min(W, H * w / h);
     var g = Math.max(0, shown - FIRST) / MOVE, i = Math.min(2, Math.floor(g)), x = mix(POST[i], POST[i + 1], ease(g - i)) * W;
     scene.getContext('2d').drawImage(pic, Math.max(0, Math.min(W - sw, x - sw / 2)), 0, sw, H, 0, 0, w, h);
     drawn = f;
@@ -596,19 +614,24 @@
   /* ---- Start ---- */
   function setup() {
     root.classList.toggle('motion', !calm.matches && innerHeight >= 480);
-    if (!motion()) { if (sign) drawSign(DONE); wall.style.removeProperty('--wy'); vow.style.removeProperty('--p'); board.classList.remove('run'); mind.style.removeProperty('--lift'); film = null; shown = 0; }
+    if (!motion()) { if (sign) drawSign(DONE); wall.style.removeProperty('--wy'); vow.style.removeProperty('--p'); board.classList.remove('run'); mind.style.removeProperty('--lift'); film = null; near = {}; shown = 0; }
     drawn = -1; if (film) turnTo();
     place(); layRoute(); launch();
     drawnAt = null; drawHero(performance.now()); drawLogos(); onScroll();
   }
-  function tick(now) {
-    if (calm.matches) return;
+  function tick(now) {   // runs only while the squares are on screen
+    var top = seen(hero), low = seen(logos);
+    if (calm.matches || !top && !low) { ticking = false; return; }
     glide += (scrollY - glide) * (1 - Math.exp(-Math.min(now - glideAt, 50) / 110));
     if (Math.abs(scrollY - glide) < 0.3) glide = scrollY;
     glideAt = now;
-    if (seen(hero)) drawHero(now);
-    if (seen(logos)) drawLogos();
+    if (top && (glide !== scrollY || now - born < 1800 || ++beat % 3 === 0)) drawHero(now);   // on a still page the slow sway needs only every third frame
+    if (low) drawLogos();
     requestAnimationFrame(tick);
+  }
+  function wake() {
+    if (ticking || calm.matches || !seen(hero) && !seen(logos)) return;
+    ticking = true; glide = scrollY; glideAt = performance.now(); requestAnimationFrame(tick);
   }
   born = performance.now();
   setup();
@@ -638,10 +661,9 @@
     root.addEventListener('mouseleave', function () { show(false); });
   })();
 
-  requestAnimationFrame(tick);
   addEventListener('scroll', queue, { passive: true });
   addEventListener('resize', setup);
   pieces.forEach(function (i) { if (!i.complete) i.addEventListener('load', launch); });
   new ResizeObserver(function () { layRoute(); launch(); }).observe(hero.parentNode);   // the hero grows when the fonts arrive
-  calm.addEventListener('change', function () { setup(); requestAnimationFrame(tick); });
+  calm.addEventListener('change', setup);
 })();
