@@ -98,7 +98,7 @@
   }
 
   /* ---- Case studies: the arrows move one card at a time and the count follows ---- */
-  var cards = all('.case'), turns = all('.turn button'), count = $('.turn b'), at = 0;
+  var cards = all('.case'), turns = all('[data-turn]'), count = $('.turn b'), at = 0;
   function gap(card) {   // how far a card is from the starting edge, positive = still ahead
     var a = card.getBoundingClientRect(), b = rail.getBoundingClientRect(), edge = parseFloat(getComputedStyle(rail).scrollPaddingLeft) || 0;
     return rtl ? b.right - edge - a.right : a.left - b.left - edge;
@@ -154,6 +154,55 @@
       shot.classList.remove('on'); root.classList.remove('held'); a.focus({ preventScroll: true });
     });
   });
+
+  /* ---- Events: a photo opens in the viewer with the other photos of the same event. The photos stand in one
+     scrolling row, so a swipe is the browser's own; the arrows and the keys scroll the same row.
+     Without this file, or with Ctrl held, the link opens the photo itself ---- */
+  var viewer = $('.viewer');
+  if (window.HTMLDialogElement && viewer) (function () {
+    var track = $('.track', viewer), title = $('.viewer-title', viewer), post = $('.post', viewer), tally = $('.turn span', viewer), moves = all('[data-step]', viewer), here = 0, total = 0, from = null;
+    function mark(i) {
+      here = i; tally.textContent = (i + 1) + ' / ' + total;
+      moves[0].disabled = i === 0; moves[1].disabled = i === total - 1;
+    }
+    function go(i, quick) {
+      i = Math.max(0, Math.min(total - 1, i));
+      track.scrollTo({ left: (rtl ? -1 : 1) * i * track.clientWidth, behavior: quick || calm.matches ? 'instant' : 'smooth' });
+      if (quick) mark(i);
+    }
+    all('.event').forEach(function (ev) {
+      var shots = all('.shot', ev);
+      shots.forEach(function (a, i) {
+        a.setAttribute('role', 'button'); a.setAttribute('aria-haspopup', 'dialog');
+        function open(e) {
+          if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+          e.preventDefault();
+          from = a; total = shots.length; track.textContent = '';
+          shots.forEach(function (s) {
+            var li = document.createElement('li'), pic = $('img', s).cloneNode(); pic.sizes = '100vw'; pic.loading = 'eager'; li.appendChild(pic); track.appendChild(li);
+          });
+          title.innerHTML = $('h3', ev).innerHTML; post.href = $('.post', ev).href; post.setAttribute('aria-label', $('.post', ev).getAttribute('aria-label'));
+          viewer.classList.toggle('one', total < 2);
+          root.style.setProperty('--bar', innerWidth - root.clientWidth + 'px'); root.classList.add('held');
+          viewer.showModal(); title.focus(); go(i, true);
+        }
+        a.addEventListener('click', open);
+        a.addEventListener('keydown', function (e) { if (e.key === ' ') open(e); });
+      });
+    });
+    track.addEventListener('scroll', function () {
+      var i = Math.round(Math.abs(track.scrollLeft) / track.clientWidth);
+      if (i !== here && i < total) mark(i);
+    }, { passive: true });
+    addEventListener('resize', function () { if (viewer.open) go(here, true); });
+    moves.forEach(function (b) { b.addEventListener('click', function () { go(here + Number(b.dataset.step)); }); });
+    viewer.addEventListener('keydown', function (e) {
+      var way = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (way) { e.preventDefault(); go(here + (rtl ? -way : way)); }
+    });
+    viewer.addEventListener('click', function (e) { if (e.target.matches('.track li') || e.target.closest('[data-shut]')) viewer.close(); });
+    viewer.addEventListener('close', function () { root.classList.remove('held'); if (from) from.focus({ preventScroll: true }); });
+  })();
 
   /* ---- Highlight the current section in the menu ---- */
   var links = all('.nav a[href^="#"]');

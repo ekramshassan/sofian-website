@@ -17,6 +17,7 @@ Bilingual one-page portfolio for Sofian Kandil, Marketing Manager. Plain HTML, C
 | `assets/img/logos/` | Client logos cut out from the supplied JPEGs in one white and grey treatment |
 | `assets/img/sofian-hero.webp`, `sofian-chess.webp`, `sofian-seat.webp`, `sofian-suit.webp` | Sofian cut out from the supplied photos: first screen, How I work, What I bring, and the contact section, where the suit photo stands on a royal panel (`.greet`) and is mirrored on the English page so he faces the words. Tone matched, with floor and contact shadows inside the file; in the first screen the papers run on to the outer edge of the screen, built from the photo's own papers; the sweater photo carries its own quiet floor light; the chess photo runs edge to edge behind How I work with a dark blue grade, and turns with the other portraits on the Arabic page. Features are never changed; edits are light and colour only |
 | `assets/campaigns/` | One real frame per campaign for Selected Campaigns, 4:5, in full size and 480 pixels wide. Taken from the public campaign films, cropped and lightly sharpened, nothing added or redrawn |
+| `assets/events/` | Real photos from Sofian's own LinkedIn posts for Events & Professional Engagements, in full size, 960 and 480 pixels wide. Cropped, one light tone step for the whole frame, and phone-mirrored selfies turned back so badges read correctly. Faces are never edited |
 | `assets/img/logo.svg`, `favicon.svg` | Sofian's wordmark, traced from the supplied image, and its last letter as the tab icon. The header holds the same wordmark inline |
 | `assets/img/share.jpg` | Preview image shown when the link is shared. Its address in both pages is absolute: change it with the domain |
 
@@ -37,6 +38,7 @@ Text lives directly in the two HTML files. Change both when a fact changes.
 - **Numbers (all 0 for now):** search for `NUMBERS` for the numbers section, and for `NUMBER` for the large result on each project card. Change the 0 and the caption beside it, in both pages. Letters and signs work too, such as `+20` or `250K`.
 - **Case studies:** each one is an `<article class="case">` with objective, strategy, role and execution, and result. Strategy is left out where the source gives none. To add a screenshot, put a WebP about 1200 pixels wide in `assets/img/work/` and change the file name under the `SCREENSHOT` comment.
 - **Campaigns:** search for `CAMPAIGNS`. Each one is a card (`<li class="ad">`) and a `<dialog>` near the end of the page, joined by `data-ad`. To change a picture, replace both files in `assets/campaigns/` (4:5, for example 1080 x 1350 and 480 x 600). `data-film` holds the public Facebook address of the film; `tall` or `wide` beside `ad-shot` is its shape. The role row (Marketing Manager: strategy and media buying) is confirmed for all three. Add a result only once the client confirms it, as one more `<div><dt><dd>` row, in both pages.
+- **Events:** search for `EVENTS`. Each one is an `<li class="event">` with its photos (`<a class="shot">`), words and LinkedIn link. To add one, copy a whole `<li>` in both pages and put its WebP files in `assets/events/`: the layout repeats every three events, and the viewer picks up the photos by itself. The first photo leads (4:3 in the first and third place, 4:5 in the second); add `paper` to the class for a certificate, so it is shown whole. Describe attendance as attendance: no speaker, organiser or partner role unless the source says so.
 - **Capabilities:** each one is an `<li>` with a heading and one description in the `.ledger` list, in both pages. The numbers 01 to 06 come from the order of the list, so moving a row renumbers it.
 - **Logos:** each one is an `<li>` in the `.wall` list, once. `--w` sets its width in the tile so all logos look equally strong. Use a transparent WebP in white and grey.
 - **Brand names:** the running `.lane` line holds only the brands that have no logo file yet. When a logo arrives, add it to `.wall` and remove the name here.
@@ -51,6 +53,7 @@ All paths are relative, so the site works at a GitHub Pages project address and 
 - **Logos:** neighbouring columns drift slightly against each other as the page scrolls.
 - **Case studies:** the row scrolls sideways by touch, trackpad, keyboard or the two arrows. The page never locks.
 - **Campaigns:** details open in the browser's own `<dialog>` with a short fade. Facebook's official player loads only after the play button is pressed, and closing removes it. Without JavaScript a card links straight to the original post.
+- **Events:** a photo opens in a full-screen viewer that moves by swipe, arrows or the keyboard, and closes with Escape. Nothing plays by itself. Without JavaScript the photo opens as a file.
 - **Numbers:** the dotted lines draw as each row comes into view.
 - **Capabilities:** the separators draw the same way, and the portrait stays beside the list while it scrolls on wide screens.
 - **Name:** the name at the foot of the page is written by squares: two squares swap and part, then each letter starts as one square and stretches into its strokes. `LETTERS` in `main.js` holds the order.
@@ -62,6 +65,7 @@ Visitors who turn off motion on their device, whose screen is too short, or who 
 - [x] Portraits added
 - [x] Contact details added
 - [ ] Campaign frames approved by the client, or replaced with the original artwork
+- [ ] Event photos approved, including the people who appear beside Sofian, and a clean scan of the training certificate in place of the screen photo
 - [ ] CV file added
 - [ ] Better source files for the Hedef and VIP Football Club logos, if available
 - [ ] Name behind `calligraphy.webp` confirmed and added to its `alt` text
