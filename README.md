@@ -37,6 +37,7 @@ Text lives directly in the two HTML files. Change both when a fact changes.
 - **Numbers (all 0 for now):** search for `NUMBERS` for the numbers section, and for `NUMBER` for the large result on each project card. Change the 0 and the caption beside it, in both pages. Letters and signs work too, such as `+20` or `250K`.
 - **Case studies:** each one is an `<article class="case">` with objective, strategy, role and execution, and result. Strategy is left out where the source gives none. To add a screenshot, put a WebP about 1200 pixels wide in `assets/img/work/` and change the file name under the `SCREENSHOT` comment.
 - **Campaigns:** search for `CAMPAIGNS`. Each one is a card (`<li class="ad">`) and a `<dialog>` near the end of the page, joined by `data-ad`. To change a picture, replace both files in `assets/campaigns/` (4:5, for example 1080 x 1350 and 480 x 600). `data-film` holds the public Facebook address of the film; `tall` or `wide` beside `ad-shot` is its shape. The role row (Marketing Manager: strategy and media buying) is confirmed for all three. Add a result only once the client confirms it, as one more `<div><dt><dd>` row, in both pages.
+- **Capabilities:** each one is an `<li>` with a heading and one description in the `.ledger` list, in both pages. The numbers 01 to 06 come from the order of the list, so moving a row renumbers it.
 - **Logos:** each one is an `<li>` in the `.wall` list, once. `--w` sets its width in the tile so all logos look equally strong. Use a transparent WebP in white and grey.
 - **Brand names:** the running `.lane` line holds only the brands that have no logo file yet. When a logo arrives, add it to `.wall` and remove the name here.
 - **CV:** save the file as `assets/sofian-kandil-cv.pdf` and follow the `CV` comment in the contact section of both pages.
@@ -51,6 +52,7 @@ All paths are relative, so the site works at a GitHub Pages project address and 
 - **Case studies:** the row scrolls sideways by touch, trackpad, keyboard or the two arrows. The page never locks.
 - **Campaigns:** details open in the browser's own `<dialog>` with a short fade. Facebook's official player loads only after the play button is pressed, and closing removes it. Without JavaScript a card links straight to the original post.
 - **Numbers:** the dotted lines draw as each row comes into view.
+- **Capabilities:** the separators draw the same way, and the portrait stays beside the list while it scrolls on wide screens.
 - **Name:** the name at the foot of the page is written by squares: two squares swap and part, then each letter starts as one square and stretches into its strokes. `LETTERS` in `main.js` holds the order.
 
 Visitors who turn off motion on their device, whose screen is too short, or who have no JavaScript get a complete static version.
