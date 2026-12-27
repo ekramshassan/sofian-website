@@ -634,8 +634,8 @@ html[lang=en] .contact h2{font-size:clamp(2.35rem,5.6vw,6rem);line-height:1.04;l
 [dir=rtl] .greet::before{background:linear-gradient(160deg,var(--royal) 20%,var(--navy))}
 .greet img{position:relative;display:block;width:100%;height:100%}
 html[lang=en] .greet img{transform:scaleX(-1)}   /* the photo turns to his left; on each page he faces the words */
-.greet i{position:absolute;inset-inline-start:calc(100%/12);top:35.5%;width:calc(100%/6);aspect-ratio:1;background:var(--azure);opacity:.3}   /* one square on the outer shoulder, one beside it on the panel; they swap sides with the photo */
-.greet i+i{inset-inline-start:0;top:calc(35.5% - 100%/12*811/1488);width:calc(100%/12);background:var(--paper)}
+.greet i{position:absolute;inset-inline-start:calc(100%/12);top:35.5%;width:calc(100%/6);aspect-ratio:1;background:var(--azure);opacity:.3}   /* one square on the outer shoulder, one outside the panel on the black; they swap sides with the photo */
+.greet i+i{inset-inline-start:calc(-100%/12);top:calc(35.5% - 100%/12*811/1488);width:calc(100%/12);background:var(--paper)}
 .contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:2.5rem clamp(2rem,4vw,4.5rem);margin-top:clamp(2.5rem,5vw,4.5rem);align-self:end;align-items:end}
 .contact-grid .pitch>p:first-child{font-size:1.25rem;max-width:42ch}
 .ways div{position:relative;display:flex;justify-content:space-between;gap:1rem;padding-block:1rem;border-bottom:1px solid var(--rule)}
