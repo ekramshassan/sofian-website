@@ -414,8 +414,8 @@ html[lang=en] .now h3{font-size:9.7cqw;line-height:1.1;letter-spacing:-.04em;mar
 .skills .sec-head,.brands .sec-head{margin-bottom:clamp(1.75rem,3.4vw,3rem)}
 .bring{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(2rem,4vw,5rem);align-items:center}
 /* the portrait starts level with the first row and stays beside the list while it scrolls */
-/* the floor light and shadow are their own file behind the photo, so the photo stays as supplied. That file is drawn on --bg */
-.seat{background:url(../img/sofian-seat-floor.webp?1) bottom/100% auto no-repeat;grid-area:1/2;display:block;width:auto;max-width:100%;height:auto;max-height:calc(100svh - var(--header) - 2rem);justify-self:center;align-self:start;position:sticky;top:calc(var(--header) + 1rem)}
+/* the photo melts into the page black towards the floor: a fade laid over it, the file stays as supplied */
+.seat{--melt:linear-gradient(to top,transparent 8%,rgb(0 0 0/.06) 13%,rgb(0 0 0/.22) 20%,rgb(0 0 0/.55) 30%,rgb(0 0 0/.86) 39%,#000 48%);-webkit-mask-image:var(--melt);mask-image:var(--melt);grid-area:1/2;display:block;width:auto;max-width:100%;height:auto;max-height:calc(100svh - var(--header) - 2rem);justify-self:center;align-self:start;position:sticky;top:calc(var(--header) + 1rem)}
 .ledger{grid-area:1/1;border-top:1px solid var(--rule);counter-reset:row}
 .ledger li{position:relative;counter-increment:row;display:grid;grid-template-columns:clamp(2.4rem,4vw,3.75rem) minmax(0,1fr);align-items:baseline;align-content:start;row-gap:.3rem;padding-block:clamp(1.2rem,1.75vw,1.7rem)}
 .ledger li::before{content:counter(row,decimal-leading-zero);color:var(--steel);font-weight:600;font-variant-numeric:tabular-nums;transition:color .25s}
