@@ -60,80 +60,145 @@
     }, calm.matches ? 1 : clamp((now - born) / 1700));
   }
 
-  /* ---- The paper airplane: it leaves his hand with the scroll, glides down beside the headline and passes behind the logos ----
-     It is the airplane from the photo itself. The path is measured from the page, so it differs between the two languages and
-     between screens: x runs from the outer edge towards the headline (the layer is mirrored on the Arabic page).
-     A row of WAY is one moment: share of the scroll, share of the way towards the headline, then past it towards the logos,
-     height on the screen, then nose down, bank and turn in degrees, and size */
-  var WAY = [
-    [0, 0, 0, null, 0, 0, 0, 1],
-    [0.05, 0.42, 0, null, 1, 6, -5, 1.02],
-    [0.14, 0.86, 0, 0.17, 12, 26, -16, 1.1],
-    [0.3, 1, 0, 0.26, 32, -10, 12, 1.26],
-    [0.48, 1, 0.12, 0.38, 40, -30, 24, 1.4],
-    [0.66, 1, 0.42, 0.49, 28, 12, -10, 1.34],
-    [0.83, 1, 0.72, 0.55, 14, 26, -20, 1.22],
-    [1, 1, 1, 0.56, 4, 8, -8, 1.05]
+  /* ---- The paper airplane: it leaves his hand with the scroll, swells towards the reader, turns over and shrinks away behind the logos ----
+     The model, colours, banking, sizes and timing are those of the approved reference, which was drawn on a 960px wide stage for the
+     Arabic page (the layer is mirrored on the English one). Only the positions are fitted to the page: layRoute() sets them from the
+     hand, the width of the screen and the wall of logos, so each language and screen gets the same flight at its own size.
+     A row of FLIGHT is one moment: time, x, y, size, roll in degrees, nose towards (+) or away from (-) the reader */
+  var FLIGHT = [
+    [0, 343, 179, 1, 32, .08], [.065, 343, 179, 1, 32, .08], [.14, 401, 146, 1.32, 20, .30], [.23, 490, 105, 2.15, -5, .38],
+    [.32, 607, 145, 3.5, -40, .45], [.41, 709, 188, 3.28, -103, .08], [.49, 750, 266, 2.40, -162, -.38], [.57, 716, 319, 1.52, -210, -.38],
+    [.65, 635, 342, .88, -257, -.25], [.73, 557, 342, .48, -320, -.12], [.81, 494, 335, .26, -355, -.08], [.90, 450, 326, .12, -365, -.04], [1, 430, 323, .025, -365, -.01]
   ];
-  var flight = $('.flight'), plane = $('.plane'), grip = $('.thumb'), shade = $('.shade'), figure = $('.portrait'), pieces = all('.portrait img,.flight img');
-  var route = null, texts = [], air = 0, flying = false, flownAt = 0;
+  var OFF = .065, BEHIND = 8, STAGE = 720 / 1872;   // time it leaves the hand, the row where it meets the logos, size of the photo on the stage
+  var PAPER = [   // a folded dart: corners as nose, height, wing; colour of the sheet
+    { v: [[1.13, 0, 0], [-.86, .07, -.78], [-.56, 0, -.065]], c: [211, 190, 161] },
+    { v: [[1.13, 0, 0], [-.56, 0, .065], [-.86, .07, .78]], c: [223, 203, 175] },
+    { v: [[1.13, 0, 0], [-.56, 0, -.065], [-.70, -.29, 0]], c: [160, 140, 118] },
+    { v: [[1.13, 0, 0], [-.70, -.29, 0], [-.56, 0, .065]], c: [183, 163, 138] },
+    { v: [[1.13, 0, 0], [-.86, .07, -.78], [-.73, .09, -.69]], c: [197, 177, 149] },
+    { v: [[1.13, 0, 0], [-.73, .09, .69], [-.86, .07, .78]], c: [204, 183, 155] },
+    { v: [[-.56, 0, -.065], [-.86, .07, -.78], [-.73, .09, -.69]], c: [188, 169, 143] },
+    { v: [[-.56, 0, .065], [-.73, .09, .69], [-.86, .07, .78]], c: [200, 179, 153] }
+  ];
+  var flight = $('.flight'), sky = $('canvas', flight), pen = sky.getContext('2d'), figure = $('.portrait'), pieces = all('.portrait img,.flight img');
+  var held = $('.held', flight), shade = $('.shade', flight), thumb = $('.thumb', flight);
+  var HELD = { heading: -.382, depth: -.561, roll: 56.5, x: 4, y: -8.9 };   // the pose that covers the airplane of the photo, so the exchange in his hand is not seen
+  var route = null, air = 0, flying = false, flownAt = 0;
+
+  function rise(a, b, p) { return ease((p - a) / (b - a)); }
+  function dot3(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+  function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+  function unit3(a) { var n = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / n, a[1] / n, a[2] / n]; }
+  function blend(a, s, b, t) { return [a[0] * s + b[0] * t, a[1] * s + b[1] * t, a[2] * s + b[2] * t]; }
+
+  function sample(rows, p) {   // a smooth curve through the moments
+    var i = 0;
+    while (i < rows.length - 2 && p > rows[i + 1][0]) i++;
+    var a = rows[i], b = rows[i + 1], before = rows[Math.max(i - 1, 0)], after = rows[Math.min(i + 2, rows.length - 1)], dt = b[0] - a[0], t = clamp((p - a[0]) / dt), tt = t * t, ttt = tt * t;
+    return a.map(function (v, j) {
+      var w = b[j], m = i ? (w - before[j]) / (b[0] - before[0]) * dt : 0, n = i ? (after[j] - v) / (after[0] - a[0]) * dt : 0;
+      if (j === 3 && (w - v) * (v - before[j]) <= 0) m = 0;   // the size never swings past a moment
+      if (j === 3 && (w - v) * (after[j] - w) <= 0) n = 0;
+      return (2 * ttt - 3 * tt + 1) * v + (ttt - 2 * tt + t) * m + (3 * tt - 2 * ttt) * w + (ttt - tt) * n;
+    });
+  }
+  function scrolled(p) { return .35 * (p - OFF) / (1 - OFF) + .65 * rise(OFF, .84, p); }   // share of the scroll at a time of the flight
+  function timeAt(share) {   // and back
+    var a = OFF, b = 1;
+    for (var i = 0; i < 18; i++) { var m = (a + b) / 2; if (scrolled(m) < share) a = m; else b = m; }
+    return share >= 1 ? 1 : b;
+  }
+
   function layRoute() {
     route = null;
     if (!motion()) return;
-    var W = root.clientWidth, H = innerHeight, f = figure.getBoundingClientRect(), w = wall.getBoundingClientRect(), up = scrollY, k = f.height / 1386;
-    var side = function (r) { return rtl ? W - r.right : r.left; }, far = function (r) { return rtl ? W - r.left : r.right; };
-    var words = function (el) { var g = document.createRange(); g.selectNodeContents(el); return g.getBoundingClientRect(); };
-    texts = all('.hero .role,.hero h1 > *,.hero .go,.facts div,.brands h2,.brands .sec-head p').map(function (el) {
-      var r = words(el); return [side(r), r.top + up, far(r), r.bottom + up];
+    var W = root.clientWidth, H = innerHeight, up = scrollY, f = figure.getBoundingClientRect(), w = wall.getBoundingClientRect(), row = $('li', wall).offsetHeight;
+    var k = f.height / 1386, g = k / STAGE, x0 = (rtl ? f.right : W - f.left) - 684 * k, y0 = f.top + up + 131 * k, top = w.top + up;
+    var wide = (W * (upright.matches ? .74 : .78) - x0) / 407, end = top + row * .53 - H * .54, size = 36 * g;
+    var meet = top - end * scrolled(FLIGHT[BEHIND][0]);
+    var cols = getComputedStyle(wall).gridTemplateColumns.split(' ').length, tile = w.width / cols, left = rtl ? w.left : W - w.right;
+    var goal = left + (Math.floor((x0 + 87 * wide - left) / tile) + .5) * tile, from = x0 + (FLIGHT[BEHIND][1] - 343) * wide;   // it ends behind the middle of a logo
+    var rows = FLIGHT.map(function (m, i) {
+      var r = m.slice(), y = m[2];
+      if (i < BEHIND) {
+        r[1] = x0 + (m[1] - 343) * wide;
+        r[2] = y0 + (y - 179) * (y < 179 ? g : (meet - y0) / (342 - 179));
+        if (i > 1) r[2] = Math.max(r[2], head.offsetHeight + size * m[3] * .88);   // clear of the bar at the top
+      } else {
+        r[1] = mix(goal, from, (m[1] - 430) / (FLIGHT[BEHIND][1] - 430));
+        r[2] = top + row * [0, .43, .61, .56, .53][i - BEHIND] - end * scrolled(m[0]);
+      }
+      return r;
     });
-    var half = 86 * k, x0 = side(f) + 684 * k, y0 = f.top + up + 131 * k, small = upright.matches;
-    var edge = Math.max.apply(0, texts.slice(0, -2).map(function (t) { return t[2]; }));
-    var xText = small ? Math.max(half * 1.3, x0 - W * 0.07) : Math.min(x0 - half * 1.2, edge + half * 1.3 + 12);
-    var xEnd = side(w) + w.width * (small ? 0.16 : 0.14), row = $('li', wall).offsetHeight;
-    var end = w.top + up + row * (small ? 2.6 : 2.1) - H * 0.56, low = head.offsetHeight + half * 0.75;
-    var keys = WAY.map(function (m) {
-      var at = m[0] * end;
-      return [m[0], mix(mix(x0, xText, m[1]), xEnd, m[2]), m[3] === null ? Math.max(y0, at && at + low) : at + Math.max(m[3] * H, low), m[4], m[5], m[6], m[7] * (small && m[0] > 0.1 ? 1.2 : 1)];
-    });
-    route = { keys: keys, slopes: slopes(keys), end: end, k: k, x: x0, y: y0 };
+    route = { rows: rows, end: end, k: k, g: g, x: x0, y: y0, size: size, half: Math.ceil(size * 3.5 * 1.7) };
     flight.style.height = w.bottom + up + 'px';
-    [plane, grip, shade].forEach(function (i) { i.style.width = 196 * k + 'px'; });
-    grip.style.transform = shade.style.transform = 'translate(' + (x0 - 96 * k) + 'px,' + (y0 - 55 * k) + 'px)';
+    route.dots = Math.min(devicePixelRatio || 1, 2);
+    sky.width = sky.height = 2 * route.half * route.dots;
+    sky.style.width = sky.style.height = 2 * route.half + 'px';
   }
-  function slopes(keys) {   // a smooth curve through the moments that never swings past them
-    var n = keys.length;
-    return keys.map(function (m, i) {
-      return m.map(function (v, c) {
-        if (!c || !i || i === n - 1) return 0;
-        var a = (v - keys[i - 1][c]) / (m[0] - keys[i - 1][0]), b = (keys[i + 1][c] - v) / (keys[i + 1][0] - m[0]);
-        return a * b <= 0 ? 0 : 2 * a * b / (a + b);
+
+  function layer(img, x, y, alpha) {   // a piece of the photo; all pieces share one box, with the hand's point at 96,55
+    var k = route.k;
+    if (alpha <= 0) return;
+    pen.save(); pen.globalAlpha = alpha; pen.translate(x, y); pen.scale(-k, k);
+    pen.drawImage(img, -96, -55, 196, 110); pen.restore();
+  }
+  function drawPlane(p, at, scroll) {
+    var a = sample(FLIGHT, p + .003), b = sample(FLIGHT, Math.max(p - .003, 0)), size = route.size * at[3], gone = Math.hypot(at[1] - route.x, scroll + at[2] - route.y) / route.k;
+    var grip = 1 - rise(.072, .14, p), k = route.k, heading = mix(Math.atan2(a[2] - b[2], a[1] - b[1]), HELD.heading, grip);
+    // the nose follows the path; banking is a roll around the line from nose to tail
+    var f = unit3([Math.cos(heading), Math.sin(heading), mix(at[5], HELD.depth, grip)]), s = unit3(cross([0, 0, 1], f)), n = unit3(cross(f, s)), roll = mix(at[4], HELD.roll, grip) * Math.PI / 180;
+    var wing = blend(s, Math.cos(roll), n, Math.sin(roll)), normal = blend(n, Math.cos(roll), s, -Math.sin(roll)), light = unit3([-.42, -.68, 1]);
+    var faces = PAPER.map(function (face) {
+      var c = face.v.map(function (v) { return blend(blend(f, v[0], normal, v[1]), 1, wing, v[2]); });
+      var out = unit3(cross(blend(c[1], 1, c[0], -1), blend(c[2], 1, c[0], -1))), lit = dot3(out, light) * (out[2] < 0 ? -1 : 1), tone = .79 + .19 * clamp(lit);
+      return {
+        at: c.map(function (v) { var q = size / (1 - v[2] * size / (900 * route.g)); return [v[0] * q + HELD.x * k * grip, v[1] * q + HELD.y * k * grip]; }),
+        z: c[0][2] + c[1][2] + c[2][2],
+        ink: 'rgb(' + face.c.map(function (x, i) { return Math.round(x * tone + (i === 2 ? 5 : 0)); }).join(',') + ')'
+      };
+    }).sort(function (a, b) { return a.z - b.z; });
+
+    pen.setTransform(route.dots, 0, 0, route.dots, 0, 0);
+    pen.clearRect(0, 0, 2 * route.half, 2 * route.half);
+    pen.translate(route.half, route.half);
+    layer(held, 0, 0, 1 - rise(.08, .1, p));   // the airplane of the photo, until the folded one has taken its place
+    var streak = rise(.16, .24, p) * (1 - rise(.64, .74, p)) * .22;
+    if (streak > .01) {   // two short, soft streaks of air on the quick turns
+      pen.lineCap = 'round'; pen.lineWidth = 1.2;
+      [-1, 1].forEach(function (side) {
+        var dx = -Math.cos(heading) * size * .65 - Math.sin(heading) * size * .24 * side, dy = -Math.sin(heading) * size * .65 + Math.cos(heading) * size * .24 * side;
+        for (var i = 1; i < 10; i++) {
+          var u = sample(route.rows, p - .0013 * i), v = sample(route.rows, p - .0013 * (i + 1));
+          pen.strokeStyle = 'rgba(217,197,168,' + (streak * (1 - i / 10)).toFixed(3) + ')';
+          pen.beginPath(); pen.moveTo(u[1] - at[1] + dx, u[2] - at[2] + dy); pen.lineTo(v[1] - at[1] + dx, v[2] - at[2] + dy); pen.stroke();
+        }
       });
+    }
+    pen.globalAlpha = rise(OFF, .082, p); pen.lineWidth = .6; pen.lineJoin = 'round';
+    faces.forEach(function (face) {
+      pen.beginPath(); face.at.forEach(function (c) { pen.lineTo(c[0], c[1]); }); pen.closePath();
+      pen.fillStyle = pen.strokeStyle = face.ink; pen.fill(); pen.stroke();
     });
-  }
-  function moment(p) {
-    var K = route.keys, i = 0;
-    while (i < K.length - 2 && p > K[i + 1][0]) i++;
-    var a = K[i], b = K[i + 1], h = b[0] - a[0], t = (p - a[0]) / h, u = t * t * (3 - 2 * t);
-    return a.map(function (v, c) { return mix(v, b[c], u) + h * t * (1 - t) * ((1 - t) * route.slopes[i][c] - t * route.slopes[i + 1][c]); });
+    pen.globalAlpha = 1;
+    if (gone < 200) {   // the thumb stays over the airplane until it has slipped out
+      var hx = route.x - at[1], hy = route.y - at[2] - scroll;
+      layer(shade, hx, hy, clamp(1 - gone / 22)); layer(thumb, hx, hy, 1);
+    }
   }
   function fly(now) {
     var ready = route && pieces.every(function (i) { return i.complete && i.naturalWidth; });
     var to = ready ? clamp(scrollY / route.end) : 0;
     air = ready ? air + (to - air) * (1 - Math.exp(-Math.min(now - flownAt, 50) / 90)) : 0;
-    if (Math.abs(to - air) < 0.0004) air = to;
+    if (Math.abs(to - air) < .0004) air = to;
     flownAt = now;
     root.classList.toggle('aloft', air > 0);
-    if (air > 0) {
-      var m = moment(air), k = route.k, x = m[1], y = m[2], gone = Math.hypot(route.x - x, route.y - y) / k, near = 0, r = 86 * k * m[6];
-      texts.forEach(function (t) {   // under words it falls into shade, so they stay easy to read
-        var d = Math.max(t[0] - x, x - t[2], 0) / r, e = Math.max(t[1] - y, y - t[3], 0) / (r * 0.75);
-        near = Math.max(near, ease(1.7 - Math.hypot(d, e)));
-      });
-      plane.style.transform = 'translate(' + (x - 96 * k).toFixed(2) + 'px,' + (y - 55 * k).toFixed(2) + 'px) perspective(' + (900 * k).toFixed(0) + 'px) rotateZ(' + (-m[3]).toFixed(2) + 'deg) rotateX(' + m[4].toFixed(2) + 'deg) rotateY(' + m[5].toFixed(2) + 'deg) scale(' + m[6].toFixed(3) + ')';
-      plane.style.opacity = (1 - ease((air - 0.86) / 0.14)).toFixed(3);
-      plane.style.filter = near > 0.01 ? 'brightness(' + (1 - 0.55 * near).toFixed(3) + ')' : '';
-      grip.style.visibility = gone < 110 ? 'visible' : 'hidden';
-      shade.style.opacity = clamp(1 - gone / 22).toFixed(3);
+    sky.style.visibility = air < 1 ? 'visible' : 'hidden';
+    if (air > 0 && air < 1) {
+      var p = timeAt(air), at = sample(route.rows, p), scroll = air * route.end;
+      drawPlane(p, at, scroll);
+      sky.style.transform = 'translate(' + (at[1] - route.half).toFixed(2) + 'px,' + (at[2] + scroll - route.half).toFixed(2) + 'px)';
     }
     if (air !== to && motion()) requestAnimationFrame(fly); else flying = false;
   }
