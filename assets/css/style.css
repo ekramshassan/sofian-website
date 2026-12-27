@@ -321,11 +321,11 @@ html[lang=en] .say{line-height:1.35;letter-spacing:-.015em}
 
 /* ---------- Career: where he stands now leads; the road there reads beside it ---------- */
 .career{padding-block:0 var(--space)}
-.career-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:1fr auto;gap:0 clamp(2rem,4.5vw,5rem)}
+.career-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);grid-template-rows:1fr auto;gap:0 clamp(2rem,3.6vw,4rem)}
 /* the current role is a portrait card. The photo fills the width from the top, the face stays clear, and the words stand on
    the navy below the chin: the top padding is the height of the face, so they can never climb onto it.
    One cell of the grid is a sixth of the card */
-.now{container-type:inline-size;grid-row:1/3;align-self:start;position:relative;isolation:isolate;overflow:clip;display:flex;flex-direction:column;justify-content:flex-end;padding:90% clamp(1.4rem,2.6vw,2.4rem) clamp(1.5rem,2.6vw,2.4rem);border-radius:clamp(1.5rem,2.4vw,2.25rem);background:#080e22;color:var(--white)}
+.now{container-type:inline-size;grid-row:1/3;align-self:start;position:relative;isolation:isolate;overflow:clip;display:flex;flex-direction:column;justify-content:flex-end;padding:86.5% clamp(1.4rem,2.6vw,2.4rem) clamp(1.5rem,2.6vw,2.4rem);border-radius:clamp(1.5rem,2.4vw,2.25rem);background:#080e22;color:var(--white)}
 .now img{position:absolute;z-index:-3;inset:0 0 auto;width:100%;height:auto}
 .now::before{content:"";position:absolute;z-index:-2;inset:0;background:linear-gradient(transparent 58cqw,rgb(8 14 34/.5) 78cqw,rgb(8 14 34/.9) 98cqw,#080e22 118cqw)}
 .now-grid{container-type:inline-size;position:absolute;z-index:-1;inset:0}   /* its own container: the card measures only the space inside its padding */
@@ -338,16 +338,20 @@ html[lang=en] .say{line-height:1.35;letter-spacing:-.015em}
 .now h3{font-size:11cqw;font-weight:800;line-height:1.35;margin-top:.1em}
 html[lang=en] .now h3{font-size:9.7cqw;line-height:1.1;letter-spacing:-.04em;margin-top:.25em}
 .now div p:last-child{margin-top:.7rem;line-height:1.6;max-width:30em;text-wrap:pretty}
-.path li{display:grid;grid-template-columns:minmax(0,11.5rem) minmax(0,1fr);gap:.2rem 1.5rem;padding-block:1.35rem;border-bottom:1px solid var(--rule)}
-.path{display:grid}
-.path li:first-child{padding-top:.2rem}
-.path .when{color:var(--mute);line-height:1.9}
-.path h3{font-size:clamp(1.25rem,1.7vw,1.55rem);line-height:1.35}
-[dir=rtl] .path h3{line-height:1.5}
+/* the list is one close block that sits low and ends level with the card. It opens with the current role, larger than the earlier ones */
+.path{display:grid;align-content:end}
+.path li,.qual{display:grid;grid-template-columns:10.25rem minmax(0,1fr);gap:.1rem 1.25rem;font-size:1rem}
+@media (max-width:1000px){.path li,.qual{grid-template-columns:minmax(0,1fr)}}
+.path li{align-content:start;padding-block:.95rem;border-bottom:1px solid var(--rule)}
+.path .when{color:var(--mute);line-height:1.75}
+.path h3{font-size:clamp(1.12rem,1.35vw,1.25rem);line-height:1.35}
+[dir=rtl] .path h3{line-height:1.45}
+.path .top{padding-block:.2rem 1.6rem}.path .top .when{color:var(--paper);font-weight:600;line-height:clamp(1.75rem,3.2vw,3rem)}
+.path .top h3{font-size:clamp(1.5rem,2.5vw,2.35rem);line-height:1.3}.path .top .org{font-size:1.25rem;margin-top:.25rem}
 .org{color:var(--azure);font-weight:600}
 .now .org{margin-top:.3rem;color:#a9c4ff;font-size:clamp(1.25rem,1.7vw,1.55rem);line-height:1.45}
-.path li div>p:last-child{color:var(--mute);line-height:1.65;margin-top:.3rem;text-wrap:pretty}
-.qual{grid-column:2;display:grid;grid-template-columns:minmax(0,11.5rem) minmax(0,1fr);gap:.2rem 1.5rem;padding-top:1.35rem}
+.path .org+p{color:var(--mute);line-height:1.55;margin-top:.15rem;text-wrap:pretty}
+.qual{grid-column:2;padding-top:.95rem}
 .qual dt{color:var(--mute)}.qual dd{font-weight:600}
 
 /* ---------- Numbers ---------- */
@@ -578,14 +582,14 @@ html[lang=en] .greet img{transform:scaleX(-1)}   /* the photo turns to his left;
   .js .tab button{padding-inline-end:2.5rem}.js .tab [aria-expanded=true]{color:var(--paper)}
   .js .tab button::before{inset-inline:auto .3rem;scale:1;opacity:1;width:.7rem;height:.7rem;background:none;border:solid var(--azure);border-width:0 2px 2px 0;rotate:45deg;margin-top:-.55rem;transition:rotate .3s}
   .js .tab [aria-expanded=true]::before{rotate:225deg;margin-top:-.15rem}
-  .career-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2rem}.path li,.qual{grid-template-columns:minmax(0,1fr)}
+  .career-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2rem}
 }
 @media (max-width:600px){
   .six,.swot{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.1rem}.swot{row-gap:1rem}.six li{grid-column:auto}.six b{font-size:1.02rem}
   .pillars{grid-template-columns:repeat(2,minmax(0,1fr))}.pillars .aim{grid-column:1/-1}
   .narrow li,.lines li{grid-template-columns:minmax(0,1fr)}
   .career-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:1.75rem}
-  .now{grid-row:auto}.qual{grid-column:auto;padding-top:0}
+  .now{grid-row:auto}.qual{grid-column:auto;padding-top:0}.path .top{display:none}   /* the card stands right above the list here, so the current role is not said twice in a row */
 }
 @media (max-height:600px){.motion .orbit{display:none}}
 @media (max-width:520px){.tally dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
