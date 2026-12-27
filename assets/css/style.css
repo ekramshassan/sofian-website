@@ -315,13 +315,14 @@ html[lang=en] .plan h3{letter-spacing:-.025em}
 
 /* ---------- Career: one calm line, newest first ---------- */
 .career{padding-block:0 var(--space)}
-.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.path li{position:relative;padding-top:1.9rem;padding-inline-end:clamp(1.5rem,3vw,3rem)}
+.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.path li{position:relative;padding-top:1.9rem;padding-inline-end:clamp(1.25rem,2.2vw,2.25rem)}
 .path li::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:#4a4a50}
 .path li::after{content:"";position:absolute;top:-.3rem;inset-inline-start:0;width:.65rem;height:.65rem;background:var(--azure)}   /* the square dot of the logo */
 .when{color:var(--azure);font-weight:600}
 .path h3{font-size:clamp(1.25rem,1.7vw,1.6rem);line-height:1.35;margin-block:.35rem .3rem}
 [dir=rtl] .path h3{line-height:1.5}
+.path h3+p:last-child{margin-top:.5rem}
 .org{font-weight:600;margin-bottom:.5rem}
 .path p:last-child{color:var(--mute);line-height:1.65;text-wrap:pretty}
 .qual{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-top:clamp(2rem,3vw,2.75rem);padding-top:1.1rem;border-top:1px solid var(--rule)}
