@@ -133,7 +133,7 @@
     if (!film && b.top < innerHeight * 2.5 && b.bottom > -innerHeight) {
       board.classList.add('run');
       film = [];
-      for (var i = 0; i < FRAMES; i++) { film[i] = new Image(); film[i].src = board.dataset.frames + i + '.webp'; }
+      for (var i = 0; i < FRAMES; i++) { film[i] = new Image(); film[i].src = board.dataset.frames + i + '.webp?2'; }   // raise the number when the pictures change
       film[0].onload = function () { drawn = -1; turnTo(); };
       film[0].onerror = function () { board.classList.remove('run'); };
     }
