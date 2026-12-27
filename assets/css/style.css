@@ -330,7 +330,7 @@ html[lang=en] .say{line-height:1.35;letter-spacing:-.015em}
 .now::before{content:"";position:absolute;z-index:-2;inset:0;background:linear-gradient(transparent 58cqw,rgb(8 14 34/.5) 78cqw,rgb(8 14 34/.9) 98cqw,#080e22 118cqw)}
 .now-grid{container-type:inline-size;position:absolute;z-index:-1;inset:0}   /* its own container: the card measures only the space inside its padding */
 .now-grid::before,.now-grid i{--cell:calc(100cqw/6)}
-.now-grid::before{content:"";position:absolute;inset:0;--line:rgb(245 241 234/.17) 0 1px,transparent 1px var(--cell);background:repeating-linear-gradient(90deg,var(--line)),repeating-linear-gradient(var(--line));mask:linear-gradient(transparent 58cqw,#000 76cqw,rgb(0 0 0/.55) 90cqw)}
+.now-grid::before{content:"";position:absolute;inset:0;--line:rgb(245 241 234/.075) 0 1px,transparent 1px var(--cell);background:repeating-linear-gradient(90deg,var(--line)),repeating-linear-gradient(var(--line));mask:linear-gradient(transparent 79cqw,rgb(0 0 0/.12) 84cqw,rgb(0 0 0/.5) 91cqw,rgb(0 0 0/.85) 99cqw,#000 106cqw)}   /* no line on the face or beard, which end at 77cqw: they rise slowly from the collar */
 .now-grid i{position:absolute;width:var(--cell);height:var(--cell);background:var(--royal);inset-inline-end:0;top:calc(3*var(--cell))}
 .now-grid i:nth-child(2){background:var(--azure);inset-inline:0 auto;top:calc(4*var(--cell))}
 .now-grid i:nth-child(3){background:var(--paper);width:calc(var(--cell)/2);height:calc(var(--cell)/2);inset-inline-end:var(--cell);top:calc(4*var(--cell))}
