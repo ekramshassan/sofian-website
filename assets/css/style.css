@@ -551,7 +551,8 @@ html[lang=en] .now h3{font-size:9.7cqw;line-height:1.1;letter-spacing:-.04em;mar
 .lead .event-text{margin:0}.event.lead h3{font-size:clamp(1.5rem,2.3vw,2.2rem)}
 .event .shot{aspect-ratio:5/4}.event.paper{display:flex;flex-direction:column;justify-content:flex-end}.event.paper .shot{aspect-ratio:720/470}   /* tall enough to keep the sign behind him and his hands in the FAO photo */
 .event .shot img[src*=fao]{object-position:50% 30%}
-.shots{position:absolute;bottom:.8rem;inset-inline-end:.8rem;padding:.2rem .8rem;border-radius:99px;background:rgb(10 10 11/.72);color:var(--white);font-size:.95rem;font-weight:600;line-height:1.6}
+.shots{display:inline-flex;align-items:center;gap:.45rem;position:absolute;bottom:.8rem;inset-inline-end:.8rem;padding:.2rem .8rem;border-radius:99px;background:rgb(10 10 11/.72);color:var(--white);font-size:.95rem;font-weight:600;line-height:1.6}
+.shots svg{width:.95rem;fill:currentColor}
 .event-text{margin-top:1.1rem}
 .event h3{font-size:clamp(1.25rem,1.6vw,1.55rem);line-height:1.25;margin-block:.3rem .55rem}
 .nb{white-space:nowrap}
@@ -615,8 +616,9 @@ html[lang=en] .mind .tag{letter-spacing:.12em;font-size:1.02rem}
 .track{display:flex;overflow-x:auto;overscroll-behavior:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
 .track::-webkit-scrollbar{display:none}
 .track li{flex:none;width:100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;padding:clamp(4.75rem,9vh,5.5rem) var(--gutter) 1rem}
-.track img{max-width:100%;max-height:100%;min-height:0;width:auto;height:auto;object-fit:contain;border-radius:1rem}
+.track img,.track video{max-width:100%;max-height:100%;min-height:0;width:auto;height:auto;object-fit:contain;border-radius:1rem}
 .viewer-bar{display:flex;align-items:center;gap:.35rem clamp(1rem,2.6vw,2.5rem);padding:.6rem var(--gutter) 1.25rem}
+.track video{width:min(100%,72rem);height:auto;aspect-ratio:848/478;background:var(--card)}
 .viewer-title{font:600 1.1rem/1.5 var(--display);outline:0;margin-inline-end:auto}
 .viewer-title small{display:block;color:var(--mute);font:400 1.02rem/1.6 var(--text)}
 .viewer .post{margin:0}.viewer .post[hidden]{display:none}
@@ -699,7 +701,7 @@ html[lang=en] .greet img{transform:scaleX(-1)}   /* the photo turns to his left;
 @media (max-width:1000px){.event-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){
   .event-grid,.event.lead{grid-template-columns:minmax(0,1fr)}.event.lead{grid-column:auto}.shot{aspect-ratio:4/3}.event .shot img:not([src*=fao]){object-position:50% 25%}
-  .viewer-bar{flex-wrap:wrap}.viewer-title{flex-basis:100%;margin:0}.viewer .turn{margin-inline-start:auto}
+  .viewer-bar{flex-wrap:wrap}.viewer-title .note{min-height:3.2em}.viewer-title{flex-basis:100%;margin:0}.viewer .turn{margin-inline-start:auto}
 }
 /* campaigns: on tablets each card lies down, picture beside text; on phones they stand again, one under the other */
 @media (min-width:601px) and (max-width:1000px){
@@ -718,6 +720,7 @@ html[lang=en] .greet img{transform:scaleX(-1)}   /* the photo turns to his left;
   .ad-more{max-height:none;overflow:visible;padding:1.4rem 1.35rem 1.6rem}.ad-more h2{padding:0}
   .ad-more dl div{grid-template-columns:minmax(0,1fr)}.ad-more .acts{display:grid;text-align:center}.ad-more .go{padding-inline:1rem}
   .shut{position:sticky;grid-area:1/1;justify-self:end;inset-inline-end:auto;top:.8rem;margin:.8rem}
+  .viewer .shut{position:absolute;inset-inline-end:.8rem;margin:0}   /* out of the viewer's rows, so the photo stands in the middle of the screen */
 }
 @media (max-width:600px){
   /* on phones the lead piece takes the full width and the others share the row under it */

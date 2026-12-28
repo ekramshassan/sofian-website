@@ -546,15 +546,17 @@
     });
   });
 
-  /* ---- Viewer: an event photo or a content sample opens with the other pictures of its group. They stand in one
+  /* ---- Viewer: an event photo, its video or a content sample opens with the other pictures of its group. They stand in one
      scrolling row, so a swipe is the browser's own; the arrows and the keys scroll the same row.
      Without this file, or with Ctrl held, the link opens the photo itself ---- */
   var viewer = $('.viewer');
   if (window.HTMLDialogElement && viewer) (function () {
-    var track = $('.track', viewer), title = $('.viewer-title', viewer), post = $('.post', viewer), tally = $('.turn span', viewer), moves = all('[data-step]', viewer), here = 0, total = 0, from = null, under = null;
+    var track = $('.track', viewer), title = $('.viewer-title', viewer), post = $('.post', viewer), tally = $('.turn span', viewer), moves = all('[data-step]', viewer), here = 0, total = 0, from = null, under = null, note = null, words = [];
     function mark(i) {
       here = i; tally.textContent = (i + 1) + ' / ' + total;
       moves[0].disabled = i === 0; moves[1].disabled = i === total - 1;
+      if (note) note.textContent = words[i];
+      all('video', track).forEach(function (v) { if (v.parentNode !== track.children[i]) v.pause(); });
     }
     function go(i, quick) {
       i = Math.max(0, Math.min(total - 1, i));
@@ -568,11 +570,22 @@
         function open(e) {
           if (e.ctrlKey || e.metaKey || e.shiftKey) return;
           e.preventDefault();
-          from = a; total = shots.length; track.textContent = '';
+          from = a; total = shots.length; track.textContent = ''; note = null;
+          words = shots.map(function (s) { return $('img', s).alt; });
           shots.forEach(function (s) {
-            var li = document.createElement('li'), pic = $('img', s).cloneNode(); pic.sizes = link ? '100vw' : 'min(100vw, ' + pic.getAttribute('width') + 'px)'; pic.loading = 'eager'; li.appendChild(pic); track.appendChild(li);
+            var li = document.createElement('li'), pic = $('img', s).cloneNode(); pic.sizes = link ? '100vw' : 'min(100vw, ' + pic.getAttribute('width') + 'px)'; pic.loading = 'eager';
+            if (s.dataset.film) {   // a video: only its poster loads here, the file itself waits for the play button
+              var film = document.createElement('video');
+              film.controls = true; film.preload = 'none'; film.playsInline = true; film.poster = s.dataset.film; film.src = s.href;
+              film.width = pic.getAttribute('width'); film.height = pic.getAttribute('height'); film.setAttribute('aria-label', pic.alt);
+              pic = film;
+            }
+            li.appendChild(pic); track.appendChild(li);
           });
-          if (!ev.dataset.gallery) title.innerHTML = $('h3', ev).innerHTML;
+          if (!ev.dataset.gallery) {   // an event: its name, then what the photo or video on show is
+            title.innerHTML = $('h3', ev).innerHTML;
+            note = title.appendChild(document.createElement('small')); note.className = 'note';
+          }
           if (link) { post.href = link.href; post.setAttribute('aria-label', link.getAttribute('aria-label')); }
           if (ev.dataset.gallery) {   // content samples: the name of the brand, then the credit line
             title.textContent = ev.dataset.gallery;
@@ -596,10 +609,10 @@
     moves.forEach(function (b) { b.addEventListener('click', function () { go(here + Number(b.dataset.step)); }); });
     viewer.addEventListener('keydown', function (e) {
       var way = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-      if (way) { e.preventDefault(); go(here + (rtl ? -way : way)); }
+      if (way && e.target.tagName !== 'VIDEO') { e.preventDefault(); go(here + (rtl ? -way : way)); }   // inside the video the arrows move its time
     });
     viewer.addEventListener('click', function (e) { if (e.target.matches('.track li') || e.target.closest('[data-shut]')) viewer.close(); });
-    viewer.addEventListener('close', function () { if (!under) root.classList.remove('held'); if (from) from.focus({ preventScroll: true }); });
+    viewer.addEventListener('close', function () { all('video', track).forEach(function (v) { v.pause(); }); if (!under) root.classList.remove('held'); if (from) from.focus({ preventScroll: true }); });
   })();
 
   /* ---- Events on touch screens: there is no mouse to light a photo, so the one in the middle of the screen lights up.
