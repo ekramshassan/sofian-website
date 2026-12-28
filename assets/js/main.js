@@ -99,7 +99,7 @@
   var flight = $('.flight'), sky = $('canvas', flight), pen = sky.getContext('2d'), figure = $('.portrait'), pieces = all('.portrait img,.flight img');
   var held = $('.held', flight), shade = $('.shade', flight), thumb = $('.thumb', flight);
   var HELD = { heading: -.382, depth: -.561, roll: 56.5, x: 4, y: -8.9 };   // the pose that covers the airplane of the photo, so the exchange in his hand is not seen
-  var route = null, air = 0, pace = 0, tall = 0, across = 0, flying = false, flownAt = 0, aired = false;
+  var route = null, air = 0, pace = 0, tall = 0, across = 0, flying = false, flownAt = 0, aired = false, tickAt = -1e4;
 
   function rise(a, b, p) { return ease((p - a) / (b - a)); }
   function dot3(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
@@ -119,6 +119,8 @@
       if (firm && (w - v) * (v - was) <= 0) m = 0;
       if (firm && (w - v) * (then - w) <= 0) n = 0;
       if (firm) { var lim = 3 * Math.abs(w - v); m = Math.max(-lim, Math.min(lim, m)); n = Math.max(-lim, Math.min(lim, n)); }
+      if (a.rest) m = fall * dt;   // beside the title of the five steps it comes to rest on the screen, and leaves from rest
+      if (b.rest) n = fall * dt;
       return (2 * ttt - 3 * tt + 1) * v + (ttt - 2 * tt + t) * m + (3 * tt - 2 * ttt) * w + (ttt - tt) * n - fall * dt * t;
     });
   }
@@ -161,9 +163,10 @@
     journey(W, H, up, w, size, join * end, home, at8).forEach(function (m) {   // m: scroll, x, y on the screen, size, roll, depth
       var time = t + (m[0] / end - join) * beat;
       rows.push([time].concat(m.slice(1)));
+      rows[rows.length - 1].rest = stay.length && (m[0] === stay[0] || m[0] === stay[1]);
       course.push([time, c8[1] + (m[1] - at8[1]) / unit, c8[2] + (m[2] + m[0] - at8[2] - join * end) / unit, m[3], m[4], m[5]]);   // the nose follows the path over the page
     });
-    route = { rows: rows, quiet: [rows[BEHIND + 2][0], rows[BEHIND + 3][0]], course: course, slim: slim, end: end, join: join, beat: beat, far: home.s / end, foot: foot(), home: [t + (home.from / end - join) * beat, t + (home.s / end - join) * beat], gulp: H * .05 / end, drop: end / beat, k: k, g: g, x: x0, y: y0, size: size, half: Math.ceil(size * 3.5 * 1.7) };
+    route = { rows: rows, quiet: [rows[BEHIND + 2][0], rows[BEHIND + 3][0]], course: course, slim: slim, end: end, join: join, beat: beat, far: home.s / end, foot: foot(), stay: stay.map(function (s) { return t + (s / end - join) * beat; }), near: H * .25 / end * beat, home: [t + (home.from / end - join) * beat, t + (home.s / end - join) * beat], gulp: H * .05 / end, drop: end / beat, k: k, g: g, x: x0, y: y0, size: size, half: Math.ceil(size * 3.5 * 1.7) };
     flight.style.height = root.scrollHeight - (main.getBoundingClientRect().top + up) + 'px';
     sky.style.position = slim ? 'sticky' : '';
     route.dots = Math.min(devicePixelRatio || 1, 2);
@@ -179,16 +182,23 @@
     var above = (name.previousElementSibling.getBoundingClientRect().bottom + q.top) / 2 + up, s = Math.min(last - (slim ? 90 : 4), y - H * .42);   // a phone's address bar can take the last pixels of the scroll
     return { x: rtl ? x : W - x, y: y, size: b.width * k, above: above, s: s, from: Math.min(above - H * .8, s - H * .42) };
   }
-  var name = $('.sign'), CRUISE = .64, over = [0, 0], main = hero.parentNode, stops = all('main>section').slice(2).concat($('.contact'));
+  function perch(W, r, edge, slim) {   // where it stands while the five steps go by: on the bare wall above the title. On a phone, where the title is under his face, between the title and the edge
+    var text = document.createRange(), box = $('.stage', method).getBoundingClientRect(), q;
+    text.selectNodeContents($('h2', method)); q = text.getBoundingClientRect();
+    var from = rtl ? q.left : W - q.right, top = q.top - box.top;
+    if (slim) return { x: Math.max(edge, from / 2), y: top + q.height * .4, size: 1 };
+    return { x: from + q.width / 2, y: Math.max(head.offsetHeight + r * 1.5, top - r * 1.9), size: 1.25, over: $('.round', method).getBoundingClientRect().top - box.top - r * .8 };
+  }
+  var name = $('.sign'), CRUISE = .64, over = [0, 0], stay = [], main = hero.parentNode, stops = all('main>section').slice(2).concat($('.contact'));
   function journey(W, H, up, w, size, s8, home, from) {
     var slim = upright.matches, inner = $('.feats .sec-head').getBoundingClientRect(), room = Math.min(inner.left, W - inner.right);
     var big = Math.min(CRUISE, room * .74 / size), r = size * big;   // on a phone it shrinks to fit the margin
-    var edge = Math.max(slim ? r * .66 : r * .95, room / 2), last = home.from, out = [], gaps = [], film = 0, before = w.bottom + up;
+    var edge = Math.max(slim ? r * .66 : r * .95, room / 2), last = home.from, out = [], gaps = [], film = -1, before = w.bottom + up;
     stops.forEach(function (el) {
       var title = $('h2', el).getBoundingClientRect(), box = el.getBoundingClientRect(), above = el.previousElementSibling;
       if (el.matches('.contact')) above = stops[stops.length - 2];
       var foot = (above === method ? above : above.lastElementChild).getBoundingClientRect().bottom + up, y = (el === method ? box.top : title.top) + up, g = foot < y ? (foot + y) / 2 : y - 40;
-      if (g - before > H * .62 || el === method) { gaps.push(g); before = g; if (el === method) film = gaps.length - 1; }
+      if (g - before > H * .62 || el === method) { if (el === method) { film = gaps.length; g = y; } gaps.push(g); before = g; }
     });
     // behind the logos: a slow S from one side to the other
     var right = film % 2 === 0;   // so that beside the photo of the five steps it comes down on the side away from him
@@ -198,14 +208,27 @@
     [[w.top + up + w.height * .36, line(1), .655, slim ? 1.3 : 1.1, -318], [w.bottom + up - w.height * .1, line(right ? cols - 1 : 1) - (right ? 0 : tile * .2), .675, slim ? 1.3 : 1.1, -345], [title - H * .06, side, .69, big, -360]].forEach(function (q) {
       out.push([q[0] - q[2] * H, q[1], q[2] * H, q[3], q[4], -.1]);
     });
+    stay = [];
     gaps.forEach(function (g, i) {
-      var a = right ? W - edge : edge, b = W - a, turn = right ? 1 : -1, s1 = Math.min(g - H * .72, last), s2 = Math.min(g - H * .3, last), next = i < gaps.length - 1 ? gaps[i + 1] - H * .72 : last;
+      if (i === film) {   // the photo of the five steps is pinned to the screen. It flies in over the wall, stands still by the title, nose down, for all five, then goes over the ring to the edge and on down
+        var spot = perch(W, r, edge, slim), end = g + method.offsetHeight - H, far = right ? edge : W - edge;
+        stay = [g, end];
+        out.push([g - H * .72, W - far, H * .72 - r * .3, big, -384, .06]);
+        out.push([g, spot.x, spot.y, spot.size * big, -376, .06]);
+        out.push([end, spot.x, spot.y, spot.size * big, -376, .06]);
+        if (!slim) out.push([end + H * .08, mix(spot.x, far, .36), spot.over - H * .08, big, -368, .1]);   // above the words of the ring
+        out.push([end + H * .2, far, slim ? spot.y - H * .1 : spot.over - H * .17, big, -360, .04]);
+        over = [g - H * .72, end + H * .5];   // there it flies in front
+        right = !right;
+        return;
+      }
+      var late = i && i - 1 === film ? .22 : 0;   // just out of the photo it has the whole screen to come down first
+      var a = right ? W - edge : edge, b = W - a, turn = right ? 1 : -1, s1 = Math.min(g - H * (.72 - late), last), s2 = Math.min(g - H * (.3 - late * .45), last), next = i < gaps.length - 1 ? gaps[i + 1] - H * .72 : last;
       out.push([s1, a, g - s1 - r * .3, big, -360 + 24 * turn, .06]);
       out.push([(s1 + s2) / 2, W / 2, g - (s1 + s2) / 2, big * (slim ? 1.5 : 1.12), -360 - 10 * turn, .16]);
       out.push([s2, b, g - s2 + r * .3, big, -360 - 26 * turn, .06]);
       var leg = next - s2, n = Math.floor(leg / (H * .8)), into = (right ? 1 : -1) * Math.max(slim ? 0 : 3, Math.min(edge * .8, 2 * edge - r * .9 - edge));
-      for (var j = 1; j <= n; j++) out.push([s2 + leg * j / (n + 1), b + (j % 2 ? into : 0), mix(H * .3, H * (i === film ? .52 : .72), j / (n + 1)), big, -360 + (j % 2 ? 16 : -16), .02]);
-      if (i === film) over = [s2, next];   // the photo of the five steps fills the screen: there it flies in front, at the very edge
+      for (var j = 1; j <= n; j++) out.push([s2 + leg * j / (n + 1), b + (j % 2 ? into : 0), mix(H * .3, H * .72, j / (n + 1)), big, -360 + (j % 2 ? 16 : -16), .02]);
       right = !right;
     });
     // across the space above the name, then down into the dot, smaller and smaller; the dot lies over it and closes
@@ -287,16 +310,23 @@
       sky.style.visibility = air < route.far ? 'visible' : 'hidden';   // it has gone into the dot
       name.style.setProperty('--gulp', (1 + .2 * Math.sin(Math.PI * clamp((air - route.far) / route.gulp + 1))).toFixed(3));   // which swells a little as it closes
     }
+    var beat = clamp((now - tickAt) / 460), tick = 0;
     if (air > 0 && ready) {
       flight.classList.toggle('under', air > route.join * 1.12 && !(air * route.end > over[0] && air * route.end < over[1]));   // over the words in the hero, under everything from the logos on
       var p = timeAt(air), at = sample(route.rows, p, route.drop), scroll = air * route.end;
       sky.style.opacity = mix(1, CALM, rise(route.quiet[0], route.quiet[1], p)).toFixed(3);   // out from behind the logos it eases back, so the reader's eye stays on the figures
       var free = route.slim ? rise(.066, .115, p) * (1 - rise(route.home[0], mix(route.home[0], route.home[1], .7), p)) : 0;   // on a phone: 0 = on the page, with his hand or at his name; 1 = on the screen
-      if (route.slim) { scroll = (scroll - scrollY) * (1 - free); drawPlane(p, at, scroll + scrollY); }
+      if (route.stay.length) {   // by the title it belongs to the screen, so no scroll can shake it; each new step gives it one small tick down and back
+        var by = rise(route.stay[0] - route.near, route.stay[0], p) * (1 - rise(route.stay[1], route.stay[1] + route.near * .6, p));
+        free = Math.max(free, by);
+        tick = by * tall * .02 * (beat < .3 ? ease(beat / .3) : 1 - ease((beat - .3) / .7));
+        if (!route.slim) sky.style.position = by ? 'sticky' : '';
+      }
+      if (route.slim || free) { scroll = (scroll - scrollY) * (1 - free); drawPlane(p, at, scroll + scrollY); }
       else drawPlane(p, at, scroll);
-      sky.style.transform = 'translate(' + (at[1] - route.half).toFixed(2) + 'px,' + (at[2] + scroll - route.half).toFixed(2) + 'px)';
+      sky.style.transform = 'translate(' + (at[1] - route.half).toFixed(2) + 'px,' + (at[2] + scroll + tick - route.half).toFixed(2) + 'px)';
     }
-    if (air !== to && motion()) requestAnimationFrame(fly); else flying = false;
+    if ((air !== to || beat < 1) && motion()) requestAnimationFrame(fly); else flying = false;
   }
   function foot() { var c = $('.contact'); return c.offsetTop + c.offsetHeight; }
   function launch() {
@@ -335,7 +365,8 @@
     if (seen(method)) {
       var p = through(method) * steps.length, i = Math.min(steps.length - 1, Math.floor(p)), f = p - i;
       bars.forEach(function (b, k) { b.style.setProperty('--p', k < i ? 1 : k === i ? clamp(f) : 0); });
-      if (i !== stage) {   // the title, the label and the word on the ring change together
+      if (i !== stage) {   // the title, the label and the word on the ring change together, and the airplane ticks
+        if (stage >= 0 && route) { tickAt = performance.now(); launch(); }
         stage = i;
         steps.forEach(function (li, k) { li.classList.toggle('on', k === i); });
         words.forEach(function (w, k) { w.classList.toggle('on', k % steps.length === i); });
@@ -521,8 +552,9 @@
           shots.forEach(function (s) {
             var li = document.createElement('li'), pic = $('img', s).cloneNode(); pic.sizes = link ? '100vw' : 'min(100vw, ' + pic.getAttribute('width') + 'px)'; pic.loading = 'eager'; li.appendChild(pic); track.appendChild(li);
           });
-          if (link) { title.innerHTML = $('h3', ev).innerHTML; post.href = link.href; post.setAttribute('aria-label', link.getAttribute('aria-label')); }
-          else {   // content samples: the name of the brand, then the credit line
+          if (!ev.dataset.gallery) title.innerHTML = $('h3', ev).innerHTML;
+          if (link) { post.href = link.href; post.setAttribute('aria-label', link.getAttribute('aria-label')); }
+          if (ev.dataset.gallery) {   // content samples: the name of the brand, then the credit line
             title.textContent = ev.dataset.gallery;
             title.appendChild(document.createElement('small')).textContent = $('.credit', ev).textContent;
           }
