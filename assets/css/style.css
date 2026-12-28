@@ -71,12 +71,14 @@ html:not(.js) .rings,html:not(.js) .orbit{display:none}
 .hero{position:relative;min-height:100svh;overflow:clip}
 .hero .wrap{position:relative;display:grid;grid-template-columns:1.12fr .88fr;align-items:center;min-height:100svh}
 .hero-copy{grid-area:1/1;padding-block:calc(var(--header) + 1rem) 3rem}
-.role{color:var(--mute);margin-bottom:1.25rem}
-.role::before{content:"";display:inline-block;width:.6rem;height:.6rem;background:var(--azure);vertical-align:.05em;margin-inline-end:.9rem}
+.role{color:var(--mute);margin-bottom:1.25rem;line-height:1.7}
+.role span{display:block}.role b{color:var(--paper);font-weight:600}
+.role span:first-child::before{content:"";display:inline-block;width:.6rem;height:.6rem;background:var(--azure);vertical-align:.05em;margin-inline-end:.9rem}
 h1{font-size:clamp(2.5rem,4.5vw,4.9rem);line-height:1.32}
 h1 em,h1 span{display:block}
 /* Arabic: each line is set by hand with kashidas so the three match in width; the leading keeps the dots clear of the hamzas */
 html[lang=ar] h1{line-height:1.62;white-space:nowrap}
+.hero .acts,.pitch .acts{align-items:center}.hero .acts .pill,.pitch .acts .pill{display:inline-block;padding:.72rem 1.6rem}
 .acts{display:flex;flex-wrap:wrap;gap:1rem;margin-top:clamp(1.5rem,2.6vw,2.4rem)}
 .facts{display:flex;flex-wrap:wrap;gap:1.25rem clamp(1.5rem,3vw,3rem);margin-top:clamp(1.75rem,3.2vw,2.9rem)}
 .facts dt{font:700 1.15rem/1.5 var(--display)}
@@ -508,41 +510,32 @@ html[lang=en] .now h3{font-size:9.7cqw;line-height:1.1;letter-spacing:-.04em;mar
 @media (max-width:860px){.said .wrap{grid-template-columns:minmax(0,1fr)}.said .sec-head{position:static}}
 @media (max-width:600px){.said blockquote p{text-align:start}.said figcaption{grid-template-columns:auto minmax(0,1fr)}.said a{grid-column:1/-1;justify-self:start;padding-block:.5rem}.said img,.said figcaption>.veil{width:3.75rem;height:3.75rem}.said li{rotate:-2deg}.said li:nth-child(even){rotate:2deg}.said li:only-child::before{rotate:4.5deg}}
 
-/* ---------- Events: an uneven journal spread. The first event leads on the wide side, the second stands tall beside it,
-   the third lies under the first. The pattern repeats every three, so a new event only needs a new <li> ---------- */
+/* ---------- Events: one calm row, the training first. Each shows its lead photo; the rest open in the viewer ---------- */
 .events{padding-block:0 var(--space)}
 .events .sec-head{margin-bottom:clamp(1.75rem,3.4vw,3rem)}
 .events .sec-head p{flex:0 1 27rem}html[lang=en] .events .sec-head p{flex-basis:50rem}
-.event-grid{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:clamp(2.5rem,4.4vw,4.5rem) clamp(1.5rem,3.4vw,3.5rem);align-items:start}
-.event:nth-child(3n+2){grid-column:2;grid-row-end:span 2}
-.event:nth-child(3n+1),.event:nth-child(3n){grid-column:1}
-.event{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,clamp(6.5rem,10vw,10rem));gap:clamp(1rem,1.5vw,1.5rem)}
-.reel{display:contents}
-.shot{position:relative;display:block;overflow:clip;border-radius:1rem;aspect-ratio:4/5;background:var(--card)}
+.event-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(2.5rem,4vw,3.75rem) clamp(1.1rem,1.7vw,1.75rem)}
+.shot{position:relative;display:block;overflow:clip;border-radius:1rem;aspect-ratio:3/2;background:var(--card)}
+.shot[hidden]{display:none}
 .shot::after{content:"";position:absolute;inset:0;border:1px solid rgb(245 241 234/.12);border-radius:inherit;transition:border-color .3s}
 .shot img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:scale .7s var(--ease),filter .45s}
-.shot:first-child{grid-column:1/-1;aspect-ratio:4/3;border-radius:clamp(1.5rem,2.4vw,2.25rem)}
-.shot:first-child img{object-position:50% 50%}
-.shots{position:absolute;bottom:1.1rem;inset-inline-end:1.1rem;padding:.3rem .95rem;border-radius:99px;background:rgb(10 10 11/.72);color:var(--white);font-size:1rem;font-weight:600;line-height:1.6}
-.event-text{grid-column:1;grid-row:2;align-self:start}
-.event h3{font-size:clamp(1.5rem,2.3vw,2.2rem);line-height:1.2;margin-block:.3rem .7rem}
+/* the training leads on a row of its own: Sofian at work, the certificate whole, then the words */
+.event.lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2.55fr) minmax(0,1fr);gap:clamp(1.5rem,3vw,3rem);align-items:end}
+.lead .reel{display:grid;grid-template-columns:minmax(0,1.7778fr) minmax(0,1.5319fr);gap:clamp(.75rem,1.2vw,1.25rem)}
+.lead .shot{aspect-ratio:auto}.lead .shot img{height:auto}
+.lead .shot:first-child{aspect-ratio:16/9}.lead .shot:first-child img{height:100%}
+.lead .shot+.shot{aspect-ratio:720/470;align-self:end}
+.lead .event-text{margin:0}.lead h3{font-size:clamp(1.5rem,2.3vw,2.2rem)}
+.shots{position:absolute;bottom:.8rem;inset-inline-end:.8rem;padding:.2rem .8rem;border-radius:99px;background:rgb(10 10 11/.72);color:var(--white);font-size:.95rem;font-weight:600;line-height:1.6}
+.event-text{margin-top:1.1rem}
+.event h3{font-size:clamp(1.25rem,1.6vw,1.55rem);line-height:1.25;margin-block:.3rem .55rem}
 .nb{white-space:nowrap}
-html[lang=en] .event h3{letter-spacing:-.025em}
-[dir=rtl] .event h3{line-height:1.45}
-.event-text>p:not(.field){color:var(--mute);font-size:1.16rem;line-height:1.7;max-width:56ch;text-wrap:pretty}
+html[lang=en] .event h3{letter-spacing:-.02em}
+[dir=rtl] .event h3{line-height:1.5}
+.event-text>p:not(.field){color:var(--mute);font-size:1.06rem;line-height:1.65;text-wrap:pretty}
 .post{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;padding-block:.7rem;margin-top:.35rem;transition:color .25s}
 .post svg{width:1.2rem;fill:none;stroke:var(--azure);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:translate .35s var(--ease)}
 .post:hover{color:var(--azure)}.post:hover svg{translate:.15rem -.15rem}
-/* the tall one: its words run the full width and its two photos stand side by side under them */
-.event:nth-child(3n+2){grid-template-columns:repeat(2,minmax(0,1fr))}
-.event:nth-child(3n+2) .shot{aspect-ratio:1}
-.event:nth-child(3n+2) .shot:first-child{aspect-ratio:4/5}
-.event:nth-child(3n+2) .event-text{grid-column:1/-1}
-/* the third lies down: picture beside words */
-.event:nth-child(3n){grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(1.25rem,2.4vw,2.5rem)}
-.event:nth-child(3n) .shot:first-child{grid-column:1;border-radius:1.5rem}
-.event:nth-child(3n) .event-text{grid-column:2;grid-row:1;align-self:center}
-.event.paper .shot:first-child{aspect-ratio:720/470}   /* a document is always shown whole */
 @media (hover:hover){.shot:hover::after{border-color:var(--azure)}.shot:hover img{scale:1.04}}
 /* the photos wait a little dimmed, every detail readable, and light up one at a time: under the mouse, under the keyboard, or, on touch
    screens, as they pass the middle of the screen (main.js adds .lit). --dark is how far down the lights are */
@@ -550,13 +543,6 @@ html[lang=en] .event h3{letter-spacing:-.025em}
 @media (hover:hover){.shot:not(:hover,:focus-visible) img{filter:var(--dark)}}
 @media (hover:none){.js .shot:not(.lit,:focus-visible) img{filter:var(--dark)}}
 
-/* the fourth closes the spread across both columns: picture on the wide side, words beside it */
-@media (min-width:1001px){
-  .event.broad:nth-child(n){grid-column:1/-1;grid-template-columns:subgrid;column-gap:clamp(1.5rem,3.4vw,3.5rem);align-items:center}
-  .event.broad .shot:first-child{grid-column:1}
-  .event.broad .event-text{grid-column:2;grid-row:1;align-self:center}
-}
-.event.broad .shot:first-child img{object-position:50% 20%}
 /* ---------- The Strategic Mindset: words on one side, one tall photo running to the edge of the screen, two smaller ones
    stepping in front of it. Under them a rendered board: a carved knight steps along four blue squares, one over each capability ---------- */
 .mind{padding-block:clamp(1rem,2vw,2rem) var(--space);scroll-margin-top:calc(var(--header) + 1.5rem);overflow-x:clip}
@@ -565,7 +551,7 @@ html[lang=en] .event h3{letter-spacing:-.025em}
 .mind .tag{color:var(--azure);font-weight:600;font-size:1.05rem}
 html[lang=en] .mind .tag{letter-spacing:.12em;font-size:1.02rem}
 .mind .tag::before{content:"";display:inline-block;width:.6rem;height:.6rem;background:var(--azure);vertical-align:.05em;margin-inline-end:.9rem}
-.mind h2{font-size:clamp(2.5rem,5.7vw,6.1rem);margin-block:.35em .3em}
+.mind h2{font-size:clamp(2.3rem,4.5vw,4.6rem);margin-block:.35em .3em}
 .mind h2 span{display:block}
 .mind .sub{font:600 clamp(1.3rem,2vw,2.05rem)/1.4 var(--display);color:var(--paper)}
 .mind .lead-in{color:var(--mute);font-size:1.22rem;line-height:1.75;max-width:37rem;margin-block:1.1rem .5rem;text-wrap:pretty}
@@ -704,26 +690,10 @@ html[lang=en] .greet img{transform:scaleX(-1)}   /* the photo turns to his left;
   .seat{--tall:58svh}
   .ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2.25rem}
 }
-/* events: on tablets the first spreads across and the others lie down; on phones they stack, and the photos of an event sit in one row to swipe */
-@media (max-width:1000px){
-  .event-grid{grid-template-columns:minmax(0,1fr);gap:clamp(2.75rem,6vw,3.5rem)}
-  .event:nth-child(n){grid-column:1;grid-row:auto}
-}
-@media (min-width:601px) and (max-width:1000px){
-  .event:nth-child(3n+2){grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto 1fr;gap:1rem 1.25rem}
-  .event:nth-child(3n+2) .shot{align-self:end;aspect-ratio:4/5}
-  .event:nth-child(3n+2) .shot:first-child{grid-column:1/3;grid-row:1/3;align-self:stretch;aspect-ratio:auto}
-  .event:nth-child(3n+2) .shot:first-child img{position:absolute;inset:0}
-  .event:nth-child(3n+2) .event-text{grid-column:3/5;grid-row:1}
-}
+/* events: two by two on tablets, one under the other on phones */
+@media (max-width:1000px){.event-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.event.lead{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){
-  .event:nth-child(n){display:block}
-  .reel{display:flex;gap:.75rem;margin-inline:calc(-1*var(--gutter));padding-inline:var(--gutter);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);scrollbar-width:none}
-  .reel::-webkit-scrollbar{display:none}
-  .event:nth-child(n) .shot:nth-child(n){flex:none;width:86%;aspect-ratio:4/5;border-radius:1.5rem;scroll-snap-align:start}
-  .event:nth-child(n) .shot:only-child{width:100%;aspect-ratio:4/3}
-  .event.paper:nth-child(n) .shot:only-child{aspect-ratio:720/470;border-radius:1rem}
-  .event-text{margin-top:1.1rem}
+  .event-grid,.lead .reel{grid-template-columns:minmax(0,1fr)}.shot{aspect-ratio:4/3}.event .shot img{object-position:50% 25%}
   .viewer-bar{flex-wrap:wrap}.viewer-title{flex-basis:100%;margin:0}.viewer .turn{margin-inline-start:auto}
 }
 /* campaigns: on tablets each card lies down, picture beside text; on phones they stand again, one under the other */
@@ -796,3 +766,95 @@ html[lang=en] .greet img{transform:scaleX(-1)}   /* the photo turns to his left;
 @media (max-width:520px){.tally dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-height:620px) and (min-width:861px){h1{font-size:clamp(2.2rem,4.4vw,3.6rem)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* ---------- Featured case studies: what stands for the work on one side, the thinking beside it. Each opens a page of its own (cases/) ---------- */
+.feats{padding-block:0 var(--space);scroll-margin-top:calc(var(--header) + 1.5rem)}
+.feats .sec-head{margin-bottom:clamp(1.75rem,3.4vw,3rem)}
+.feat{--hang:min(30rem,34vw);position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1.5rem clamp(2rem,3.6vw,4rem);align-items:center}
+.feat+.feat{margin-top:clamp(3rem,5vw,5rem)}
+.feat>:first-child{min-height:var(--hang)}
+.feat h3{font-size:clamp(1.8rem,2.7vw,2.7rem);line-height:1.15;letter-spacing:-.03em;margin-block:.25em .45em}
+[dir=rtl] .feat h3{letter-spacing:0;line-height:1.4;margin-block:.1em .3em}
+.feat h3 a::after{content:"";position:absolute;inset:0;z-index:1}   /* the whole study opens its page */
+.feat:has(a:focus-visible){outline:2px solid var(--spark);outline-offset:10px;border-radius:1rem}.feat h3 a:focus-visible{outline:0}
+.feat-sum{font-size:1.2rem;line-height:1.65;text-wrap:pretty}
+.feat dl:not(.sums){margin-top:1.2rem}
+.feat dl:not(.sums) div{padding-block:.8rem;border-top:1px solid var(--rule)}
+.feat dl:not(.sums) dt{color:var(--mute);font-size:1.05rem}
+.feat dl:not(.sums) dd{font-size:1.12rem;line-height:1.6;text-wrap:pretty}
+.feat-go{display:flex;align-items:center;gap:.6rem;font-weight:600;margin-top:.5rem;transition:color .25s}
+.feat-go svg,.next svg,.back svg{flex:none;width:1.35rem;fill:none;stroke:var(--azure);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:translate .35s var(--ease)}
+[dir=rtl] .feat-go svg,[dir=rtl] .next svg{transform:scaleX(-1)}
+@media (hover:hover){.feat:hover .feat-go{color:var(--azure)}.feat:hover .feat-go svg{translate:.35rem 0}[dir=rtl] .feat:hover .feat-go svg{translate:-.35rem 0}}
+.feat .sums dt{font-size:clamp(.8rem,10cqw,1.1rem)}
+/* El Harefa: one offer told from four angles, on the paper of a pattern sheet */
+.angles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.angles li{display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem;padding:clamp(1.1rem,1.8vw,1.75rem);border-radius:1rem;background:var(--paper);color:var(--bg)}
+.angles li:first-child{background:var(--royal);color:var(--white)}.angles li:last-child{background:var(--navy);color:var(--white)}
+.angles b{font:800 clamp(1.3rem,2.1vw,2.15rem)/1.2 var(--display);letter-spacing:-.025em;text-wrap:balance}
+[dir=rtl] .angles b{letter-spacing:0;line-height:1.4}
+.angles span{font-size:1.06rem;line-height:1.55;text-wrap:balance}
+/* Dr. Manal Khedr: the one idea, and the three steps it leads through */
+.idea{display:flex;flex-direction:column;padding:clamp(1.4rem,2.8vw,2.75rem);border-radius:1rem;background:var(--deep);color:var(--white)}
+.idea-of{color:#a9c4ff;font-weight:600}
+.idea-is{margin-block:auto;padding-block:1.5rem;font:800 clamp(2.2rem,4.4vw,4.5rem)/1.05 var(--display);letter-spacing:-.04em;text-wrap:balance}
+[dir=rtl] .idea-is{letter-spacing:0;line-height:1.4}
+.idea ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.idea li{position:relative;border-top:1px solid rgb(255 255 255/.35);padding-top:1rem;font-weight:600;line-height:1.5}
+.idea li::before{content:"";position:absolute;top:-4px;inset-inline-start:0;width:7px;height:7px;background:var(--azure)}
+.idea li:last-child::before{background:var(--spark)}
+
+/* ---------- Leadership and tools: rows of facts, each with where it comes from ---------- */
+.lead-by{margin-top:clamp(3rem,5vw,4.5rem)}
+.lead-by h3,.tools h3{font-size:clamp(1.6rem,2.6vw,2.5rem);line-height:1.3;margin-bottom:1.4rem}
+.lead-by ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(1.5rem,3vw,3rem)}
+.lead-by li{display:flex;flex-direction:column;padding-block:1.25rem 1.5rem;border-top:1px solid var(--rule)}
+.lead-by h4{margin:0;font:700 1.25rem/1.45 var(--display)}
+.lead-by p{color:var(--mute);font-size:1.08rem;line-height:1.6;margin-top:.3rem;text-wrap:pretty}
+.lead-by .from{margin-top:auto;padding-top:.6rem;color:var(--azure);font-weight:600;font-size:1.02rem}
+[dir=rtl] .from{direction:ltr;text-align:right}
+.tools{margin-top:clamp(3rem,5vw,4.5rem)}
+.tools dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(2rem,4vw,4.5rem)}
+.tools dl div{padding-block:1.25rem;border-top:1px solid var(--rule)}
+.tools dt{font:700 1.3rem/1.45 var(--display)}
+.tools dd{color:var(--mute);font-size:1.12rem;line-height:1.65;margin-top:.3rem;text-wrap:pretty}
+.tools a{color:var(--paper);font-weight:600;border-bottom:2px solid var(--azure);transition:color .25s}.tools a:hover{color:var(--azure)}
+
+/* ---------- A case study page ---------- */
+.study-page{padding-top:calc(var(--header) + clamp(1.5rem,4vw,3.5rem));padding-bottom:var(--space)}
+.back{display:inline-flex;align-items:center;gap:.6rem;font-weight:600;padding-block:.6rem;margin-bottom:clamp(1.25rem,2.6vw,2.25rem)}
+.back svg{transform:scaleX(-1)}[dir=rtl] .back svg{transform:none}
+.back:hover{color:var(--azure)}
+.study-page h1{font-size:var(--big);margin-top:.15em}
+html[lang=ar] .study-page h1{white-space:normal;line-height:1.45}
+.intro{font-size:clamp(1.2rem,1.75vw,1.6rem);line-height:1.65;max-width:42em;margin-top:.6rem;text-wrap:pretty}
+.study-page>:is(.sums,.angles,.idea){--hang:clamp(20rem,31vw,29rem);min-height:var(--hang);margin-block:clamp(2rem,4vw,3.5rem)}
+.rows>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:.35rem clamp(1.5rem,3vw,3rem);padding-block:clamp(1.25rem,2vw,1.9rem);border-top:1px solid var(--rule)}
+.rows dt{font:700 clamp(1.25rem,1.7vw,1.6rem)/1.45 var(--display)}
+.rows dd{font-size:clamp(1.12rem,1.35vw,1.3rem);line-height:1.7;max-width:46em;text-wrap:pretty}
+.rows li{position:relative;padding-inline-start:1.4rem}.rows li::before{content:"";position:absolute;inset-inline-start:0;top:.66em;width:.45rem;height:.45rem;background:var(--azure)}
+.rows .post{margin:0;padding-block:0}
+.rows .limits{color:var(--mute)}
+.samples{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:1.5rem clamp(1.5rem,3vw,3rem);margin-top:clamp(2rem,4vw,3.5rem)}
+.samples h2{font-size:clamp(1.6rem,2.4vw,2.3rem);line-height:1.35}
+.samples>div p{color:var(--mute);font-size:1.08rem;line-height:1.65;margin-top:.7rem;text-wrap:pretty}
+.samples ul{display:flex;flex-wrap:wrap;gap:1.5rem clamp(1rem,1.7vw,1.75rem)}
+.samples li{flex:0 1 27rem;min-width:min(100%,15rem)}
+.samples img{width:100%;height:auto;border-radius:1rem}
+.samples figcaption{font-size:1.1rem;line-height:1.6;margin-top:.9rem;text-wrap:pretty}
+.case-end{border-top:1px solid var(--rule);padding-top:clamp(2.5rem,5vw,4.5rem)}
+.case-end .wrap:first-child{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2rem 3rem;padding-bottom:clamp(2rem,4vw,3.5rem)}
+.next{font:800 clamp(1.7rem,3vw,3rem)/1.4 var(--display)}.next a{display:inline-flex;align-items:center;gap:.8rem}.next a:hover{color:var(--azure)}
+.case-end .acts{margin-top:.7rem}
+@media (max-width:860px){
+  .feat{grid-template-columns:minmax(0,1fr);--hang:20rem}
+  .lead-by ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tools dl,.rows>div,.samples{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  .hero .acts{gap:.6rem}.hero .acts .go{padding:.7rem 1.25rem;font-size:1rem}.hero .acts .pill{padding:.6rem 1.1rem;font-size:.95rem}
+  .lead-by ul{grid-template-columns:minmax(0,1fr)}.feat>:first-child{min-height:0}
+  .angles li{min-height:10.5rem;padding:1rem}.angles b{font-size:1.2rem}.angles span{font-size:1rem}
+  .idea{min-height:19rem}.idea ol{gap:.7rem}.idea li{font-size:.98rem}
+}
+@media (max-width:380px){.idea ol{grid-template-columns:minmax(0,1fr)}.idea li{padding-top:.7rem}}

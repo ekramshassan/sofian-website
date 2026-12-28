@@ -1,6 +1,6 @@
 # Sofian Kandil website
 
-Bilingual one-page portfolio for Sofian Kandil, Marketing Manager. Plain HTML, CSS and JavaScript: no build step, no dependencies, no secrets.
+Bilingual portfolio for Sofian Kandil, Marketing Manager: one main page and three case study pages. Plain HTML, CSS and JavaScript: no build step, no dependencies, no secrets.
 
 **Status: draft, not launched.** See "Before launch".
 
@@ -10,8 +10,10 @@ Bilingual one-page portfolio for Sofian Kandil, Marketing Manager. Plain HTML, C
 | --- | --- |
 | `index.html` | Arabic page (right to left) |
 | `en/index.html` | English page |
+| `cases/`, `en/cases/` | One page for each of the three featured case studies, in both languages |
 | `assets/css/style.css` | All styling. Colours and fonts are the variables at the top |
 | `assets/js/main.js` | Menu and scroll motion. The page is complete without it |
+| `assets/js/case.js` | The small-screen menu of the case study pages |
 | `assets/fonts/` | Alexandria and IBM Plex Sans Arabic, with their open licences |
 | `assets/img/work/` | One rendered still life per project (illustrations, not client campaign material) |
 | `assets/img/logos/` | Client logos cut out from the supplied JPEGs and the client's portfolio in one white and grey treatment |
@@ -19,7 +21,7 @@ Bilingual one-page portfolio for Sofian Kandil, Marketing Manager. Plain HTML, C
 | `assets/img/sofian-plane.webp`, `-thumb`, `-shade`, `-hand` | Used only for the instant the hand lets go: the paper airplane of the hero photo, the thumb that lies over it, the shadows between them, and the hand once the airplane has left. The fingertip the airplane hid is the real one, from the client's first photo of the same pose. All four share one box on the photo |
 | `assets/img/sofian-now.webp`, `sofian-now-640.webp` | The front-facing portrait on the current role in Career Path, graded to a cool navy. Colour and light only, the face is as photographed. The grid, the squares, the dark fade and the words are CSS and HTML, not part of the picture |
 | `assets/campaigns/` | One real frame per campaign for Selected Campaigns, 4:5, in full size and 480 pixels wide. Taken from the public campaign films, cropped and lightly sharpened, nothing added or redrawn |
-| `assets/events/` | Real photos from Sofian's own LinkedIn posts for Events & Professional Engagements, in full size, 960 and 480 pixels wide. Cropped, one light tone step for the whole frame, and phone-mirrored selfies turned back so badges read correctly. Faces are never edited |
+| `assets/events/` | Real photos from Sofian's own LinkedIn posts, and one training photo he supplied, for Events & Professional Engagements, in full size, 960 and 480 pixels wide. Cropped, one light tone step for the whole frame, and phone-mirrored selfies turned back so badges read correctly. Faces are never edited |
 | `assets/chess/` | The Strategic Mindset: real photos from Sofian's own LinkedIn posts, the FIDE Preparation of Teachers course (May 2025) and a chess workshop. One light tone step and crops; no mirroring, faces are never edited |
 | `assets/chess/move/` | The knight's steps, rendered for this site from its own 3D model. To change them, render all the frames again with the same names |
 | `assets/work/` | Client content samples (Edmonton Soccer Academy, Bosla Production, HEDEF, SMART-IT, Prink House, Chef Ahmed Abdou, and Divisions Lab, whose pictures are the agency's own content and are credited that way), cut from the supplied captures and from the brands' public Facebook posts. Nothing redrawn, recoloured or enlarged. A page admin's name, a chat button and video stills of children are left out |
@@ -30,14 +32,14 @@ Bilingual one-page portfolio for Sofian Kandil, Marketing Manager. Plain HTML, C
 
 Files ending in `-half`, `-480`, `-640`, `-720`, `-960` and `-1248` are smaller copies of the picture beside them. The pages offer both in `srcset` and the browser takes the one that fits the screen. When a picture is replaced, make its smaller copies again too, or phones keep showing the old one.
 
-## After changing style.css or main.js
+## After changing style.css, main.js or case.js
 
-Both pages ask for these files with a version taken from the file's content (`style.css?v=…`), so visitors never get a new page with an old stylesheet. After any change to either file, run this from the repository root and commit the pages with it:
+Every page asks for these files with a version taken from the file's content (`style.css?v=…`), so visitors never get a new page with an old stylesheet. After any change to one of them, run this from the repository root and commit the pages with it:
 
 ```sh
-for f in css/style.css js/main.js; do
+for f in css/style.css js/main.js js/case.js; do
   v=$(sha256sum "assets/$f" | cut -c1-10)
-  sed -i -E "s#(assets/$f)(\?v=[0-9a-f]+)?\"#\1?v=$v\"#" index.html en/index.html
+  sed -i -E "s#(assets/$f)(\?v=[0-9a-f]+)?\"#\1?v=$v\"#" index.html en/index.html cases/*.html en/cases/*.html
 done
 ```
 
@@ -51,18 +53,23 @@ Then open `http://localhost:8000/`. The English page is at `/en/`.
 
 ## Edit content
 
-Text lives directly in the two HTML files. Change both when a fact changes.
+Text lives directly in the HTML files. Change both languages when a fact changes, and the featured case study both on the main page and on its own page.
+
+Order of the main page: hero, logos, numbers, featured case studies, selected projects, campaigns, career and leadership, strategy, method, capabilities and tools, training and events, chess, promises, client words, contact. The logos stay right after the hero because the paper airplane ends its flight behind them.
 
 - **Portraits:** `sofian-hero`, `sofian-chess`, `sofian-suit` and `sofian-seat` in `assets/img/`. To replace one, export a cut-out WebP with a transparent background under the same name and update `width` and `height` in both pages. The hero photo also has its airplane layers, see Motion. In the hero photo the trousers were cut again along their true edge, and the papers were given depth on request: sharp under the foot, a touch soft and darker in front, blurred and dark at the back. Three loose sheets, taken from the client's own photos, join the piles into one scatter; the rest is the approved photo as supplied.
 - **Contact details:** search for `CONTACT`. WhatsApp (two numbers; the button opens the first), email and LinkedIn are live links. No location is shown, at the client's request. Change the link, its label and its text together, in both pages.
 - **Numbers:** search for `NUMBERS` for the numbers section, which holds real figures only: brands, years since 2019, the number of case studies, and three figures from the international student campaign (keep them the same as in that case study). Raise the years and the case study count by hand. Search for `NUMBER` for the large result on each project card, still 0 until a real one is supplied. Change a figure and the caption beside it in both pages. Letters and signs work too, such as `+20` or `250K`. The figures in the numbers section count up once when they are first seen; `main.js` reads each figure from the page, so there is nothing else to change. With reduced motion, or without JavaScript, the final figure shows at once.
-- **Case studies:** each one is an `<article class="case">`: a wall of work (`.hang`) with its label underneath. The order is set by hand (the chef, then Bosla, then the rest). Projects with real pictures carry `data-gallery`; the pieces hang at one height, whole, and open in the viewer. To give a project its pictures, put them in `assets/work/`, replace its `.cover` illustration with `<a class="pic">` links, and set `--rs` to the sum of their width/height ratios and `--gaps` to the pictures minus one. Strategy is left out where the source gives none.
-- **Case study told by figures:** `<article class="case told">` has no pictures. Its three panels hold the figures, and the squares under them count (720, 1 and 9), so redraw the squares if a figure changes. The client's name, the spend and the profit are left out on purpose.
+- **Featured case studies:** search for `CASES`. Three `<article class="feat">` on the main page, each opening its page in `cases/`. The rows of a page are challenge, objective, decision, role, execution, deliverables or results, evidence and scope. Leave out a row the client has not confirmed: the student campaign has no role, period, budget or return for that reason, and the other two state deliverables only. Two or three samples at most, with the line that the graphic design is not Sofian's work. No phone numbers of clients in the pictures.
+- **Selected projects:** search for `PROJECTS`. Seven projects in the row; the counter's total is written by hand. Each one is an `<article class="case">`: a wall of work (`.hang`) with its label underneath. The order is set by hand (the chef, then Bosla, then the rest). Projects with real pictures carry `data-gallery`; the pieces hang at one height, whole, and open in the viewer. To give a project its pictures, put them in `assets/work/`, replace its `.cover` illustration with `<a class="pic">` links, and set `--rs` to the sum of their width/height ratios and `--gaps` to the pictures minus one. Strategy is left out where the source gives none.
+- **Student campaign figures:** three panels (`.sums`) hold the figures, on the main page and on the study's page, and the squares under them count (720, 1 and 9), so redraw the squares if a figure changes. The client's name, the spend and the profit are left out on purpose.
 - **HEDEF case study:** built from the three designs supplied for it. The aim and the messages are what the designs say, and the role is the one confirmed for its campaign. It has no `NUMBER` because no result was given.
 - **Campaigns:** search for `CAMPAIGNS`. Each one is a card (`<li class="ad">`) and a `<dialog>` near the end of the page, joined by `data-ad`. To change a picture, replace both files in `assets/campaigns/` (4:5, for example 1080 x 1350 and 480 x 600). `data-film` holds the public Facebook address of the film; `tall` or `wide` beside `ad-shot` is its shape. The role row (Marketing Manager: strategy and media buying) is confirmed for all three. Add a result only once the client confirms it, as one more `<div><dt><dd>` row, in both pages.
-- **Events:** search for `EVENTS`. Each one is an `<li class="event">` with its photos (`<a class="shot">`), words and LinkedIn link. To add one, copy a whole `<li>` in both pages and put its WebP files in `assets/events/`: the layout repeats every three events, and the viewer picks up the photos by itself. The first photo leads (4:3 in the first and third place, 4:5 in the second); add `paper` to the class for a certificate, so it is shown whole. `broad` spreads one event across both columns; it suits a fourth event that closes the section. Describe attendance as attendance: no speaker, organiser or partner role unless the source says so.
+- **Events:** search for `EVENTS`. Each one is an `<li class="event">` with its photos (`<a class="shot">`), words and LinkedIn link. To add one, copy a whole `<li>` in both pages and put its WebP files in `assets/events/`: the viewer picks up the photos by itself. The training (`lead`) has a row of its own with the photo and the whole certificate; the others stand three in a row and show their first photo, and the rest carry `hidden` and open in the viewer. Describe attendance as attendance: no speaker, organiser or partner role unless the source says so.
 - **Strategy in Action:** search for `STRATEGY`. One file with four pages: each title (`.tab`) opens the page after it (`.page`). On small screens the pages open in place, and without JavaScript all four show. The pages show the working method only. Keep client names, competitor names, figures and findings out unless the client confirms them in writing. In Arabic each stretched name is written twice: `.kash` is the drawn one (kashida, hidden from screen readers) and `.plain` the real word, so change both. The number of strokes is set so that the names on a page end on one line.
 - **Career:** search for `CAREER`. The current role is a portrait card (`.now`) with the company under the title and the time in the role as the client gave it ("1 year": raise it by hand, no start date was supplied); the list `.path` opens with the same role (`.top`, hidden on phones, where the card stands right above it), then the earlier jobs from Sofian's CV, newest first, and the qualification closes the list.
+- **Leadership:** search for `LEADERSHIP`. Documented responsibilities only, each with the job or project it comes from. No team size, budget or KPI until the client confirms them.
+- **Tools:** search for `TOOLS`. Only tools proven by the work or by Sofian's own posts. Add another once the client confirms it.
 - **What to expect:** search for `EXPECT`. Three promises in the first person along a line on a calm deep blue panel (`.vow`): the line fills with the scroll, each promise lights when it is reached (`walk` in `main.js`), and a small faint signature is written in the last corner (`.autograph`; designed for the site, not Sofian’s real signature; English on both pages; it uses outlines of Mrs Saint Delafield, SIL Open Font License). They are not client feedback, so no quote marks, client names or response times here. Client feedback goes in a section of its own, only as the client wrote or confirmed it.
 - **Strategic mindset:** search for `MINDSET`. Label, headline, one paragraph, three photos and four capabilities under a rendered chessboard. The four blue squares stand over the four capabilities and lie a real knight's move apart, so keep four; each title is two `<span>` lines on purpose. The text claims no titles, rankings, certificates or results; add one only once the client confirms it.
 - **Client words:** search for `SAID`. Real quotes only, copied letter by letter from where the person published or confirmed them. A published one carries a link to the original; a confirmed one has no link. A client who keeps name and picture private gets a card with a plain neutral figure (`.veil`), the label “Client — Name withheld” / «عميل — الاسم غير معلن» (`.withheld`) and, if known, the client’s field; never show a real or invented person there. A translation carries its label and the original beside it. Copy an `<li>` in both pages to add one: the cards tilt, change colour and overlap by themselves, straighten under the mouse (on touch screens: in the middle of the screen), and a card on its own gets a blue sheet behind it. The round picture goes in `assets/img/people/` (240 x 240; the chef's is the portrait from his own logo). Show stars only if the person gave a star rating at the source.
@@ -70,7 +77,7 @@ Text lives directly in the two HTML files. Change both when a fact changes.
 - **Capabilities:** each one is an `<li>` with a heading and one description in the `.ledger` list, in both pages. The numbers 01 to 06 come from the order of the list, so moving a row renumbers it.
 - **Logos:** each one is an `<li>` in the `.wall` list, once. `--w` sets its width in the tile so all logos look equally strong. Use a transparent WebP in white and grey.
 - **Brand names:** the running `.lane` line holds only the brands that have no logo file yet. When a logo arrives, add it to `.wall` and remove the name here.
-- **CV:** save the file as `assets/sofian-kandil-cv.pdf` and follow the `CV` comment in the contact section of both pages.
+- **CV:** no button shows until an approved PDF exists for each language. Save them as `assets/cv/sofian-kandil-cv-ar.pdf` and `assets/cv/sofian-kandil-cv-en.pdf` and follow the `CV` comment in the contact section of both pages. The older CV titled Content Writer is not approved for the site.
 
 All paths are relative, so the site works at a GitHub Pages project address and on a custom domain.
 
@@ -99,7 +106,8 @@ Visitors who turn off motion on their device, whose screen is too short, or who 
 - [ ] Event photos approved, including the people who appear beside Sofian, and a clean scan of the training certificate in place of the screen photo
 - [ ] Chess photos approved by the client (people in the background of the course and the workshop)
 - [ ] Client permission to show the content samples in `assets/work/`
-- [ ] CV file added
+- [ ] Role, results and client permission confirmed for the three featured case studies
+- [ ] Approved CV added in both languages
 - [ ] Better source files for the Hedef, VIP Football Club, UNIVAL, El-Matba3a, Yosr Fashion and Divisions Lab logos, if available
 - [ ] Name behind `calligraphy.webp` confirmed and added to its `alt` text
 - [ ] Spelling settled: Khotwa or Khutwa (Chef Ahmed Abdou is settled, as in his logo)
@@ -109,7 +117,7 @@ Visitors who turn off motion on their device, whose screen is too short, or who 
 - [ ] Campaign figures (720, 19.99, 9) confirmed by the client
 - [ ] Every 0 on the project cards replaced with a real figure the client can support, or the row removed
 - [ ] Client approval of the content, including the three promises in What to Expect from Me
-- [ ] `<meta name="robots" content="noindex">` removed from both pages
+- [ ] `<meta name="robots" content="noindex">` removed from all eight pages
 - [ ] Canonical and `hreflang` tags added, and the share image address updated, once the final address is known
 
 ## Deploy to GitHub Pages
