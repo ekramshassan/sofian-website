@@ -8,6 +8,7 @@
 
 /* ---------- Tokens ---------- */
 :root{
+  --digits:.02em;   /* space between the digits of every large figure */
   /* black page and off-white from the logo; Soft Azure for text, marks and lines, Royal Blue for large fills, Steel Blue for quiet labels;
      light touches of Night Navy and Flame Yellow. Volt is the vivid blue kept for the big numbers only */
   --bg:#0a0a0b; --azure:#6095f5; --volt:#2b86ff; --royal:#4169e1; --steel:#7297b8; --navy:#0b1640; --deep:#1a2d6b; --spark:#ffb31a; --paper:#f5f1ea;
@@ -223,7 +224,7 @@ html:not(.js) .turn{display:none}
    One for each conversation, one for the cost of a single one, nine for the students */
 .sums>div{--pad:clamp(1.05rem,1.8vw,1.6rem);flex:1 1 0;min-width:0;container-type:size;display:flex;flex-direction:column;border-radius:1rem;padding:var(--pad);background:var(--navy);--sq:var(--azure)}
 .sums>div:first-child{flex-grow:2.05;background:var(--royal);--sq:rgb(255 255 255/.6)}.sums>div:last-child{background:var(--paper);color:var(--bg);--sq:var(--royal)}
-.sums dd{order:-1;font:800 min(24cqw,20cqh)/1 var(--display);letter-spacing:-.05em}
+.sums dd{order:-1;font:800 min(24cqw,20cqh)/1 var(--display);letter-spacing:var(--digits)}
 .sums>div:first-child dd{font-size:min(24cqw,32cqh)}
 .sums dt{margin-top:.5rem;font-size:clamp(.95rem,1.25vw,1.15rem);font-weight:600;line-height:1.45;text-wrap:balance}
 .sums svg{display:block;width:100%;min-height:0;margin-top:auto;fill:var(--sq)}
@@ -236,7 +237,7 @@ html:not(.js) .turn{display:none}
 .study dt{color:var(--mute);font-size:1.05rem;line-height:1.6;margin-bottom:.35rem}
 .study dd{font-size:1.12rem;line-height:1.6;text-wrap:pretty}
 .study li+li{margin-top:.1rem}
-.figure strong{display:block;color:var(--volt);font:800 clamp(3.6rem,5.4vw,5.25rem)/.9 var(--display);letter-spacing:-.045em;white-space:nowrap}
+.figure strong{display:block;color:var(--volt);font:800 clamp(3.6rem,5.4vw,5.25rem)/.9 var(--display);letter-spacing:var(--digits);white-space:nowrap}
 .figure span{display:block;font-size:1.08rem;margin-top:.5rem}
 
 /* ---------- Campaigns: three frames from the real films, each opens its details (main.js) ---------- */
@@ -426,7 +427,7 @@ html[lang=en] .now h3{font-size:9.7cqw;line-height:1.1;letter-spacing:-.04em;mar
 /* the dotted line draws as each figure comes into view */
 .tally dl div{position:relative;display:grid;align-content:start;padding-top:1.5rem}
 .tally dl div::after{content:"";position:absolute;inset:0 0 auto;border-top:3px dotted #4a4a50}
-.tally dd{order:-1;color:var(--volt);font:800 clamp(3.4rem,6vw,5.75rem)/1 var(--display);letter-spacing:-.03em}
+.tally dd{order:-1;color:var(--volt);font:800 clamp(3.4rem,6vw,5.75rem)/1 var(--display);letter-spacing:var(--digits)}
 .tally dt{font-size:1.15rem;font-weight:600;line-height:1.5;margin-top:.7rem}
 .tally .note{order:1;color:var(--mute);font:400 1.08rem/1.6 var(--text);letter-spacing:0;margin-top:.15rem}
 /* while a number counts, each real digit keeps its place unseen and the turning one is drawn over it */
@@ -762,7 +763,7 @@ html[lang=en] .greet img{transform:scaleX(-1)}   /* the photo turns to his left;
 @media (max-height:600px){.motion .orbit{display:none}}
 /* the narrowest phones */
 @media (max-width:379px){.facts{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:.6rem}.moves h3{font-size:1.08rem}.moves li{padding-inline-end:0}}
-@media (max-width:359px){.wall .sum{font-size:.78rem}.wall .sum strong{font-size:.78rem}.moves h3{font-size:.98rem}.tally dd:not(.note){font-size:2.9rem;white-space:nowrap}}
+@media (max-width:359px){.sums dd{font-size:2.3rem}.wall .sum{font-size:.78rem}.wall .sum strong{font-size:.78rem}.moves h3{font-size:.98rem}.tally dd:not(.note){font-size:2.9rem;white-space:nowrap}}
 @media (max-width:520px){.tally dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-height:620px) and (min-width:861px){h1{font-size:clamp(2.2rem,4.4vw,3.6rem)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
@@ -864,7 +865,7 @@ html[lang=ar] .study-page h1{white-space:normal;line-height:1.45}
 .goals>div{display:flex;flex-direction:column;justify-content:space-between;gap:1rem;padding:clamp(1.1rem,1.8vw,1.75rem);border-radius:1rem;background:var(--paper);color:var(--bg)}
 .goals>div:first-child{grid-column:1/-1;background:var(--royal);color:var(--white)}.goals>div:last-child{background:var(--navy);color:var(--white)}
 .goals dt{font-weight:600;font-size:1.08rem;line-height:1.5}
-.goals b{display:block;margin-bottom:.5rem;font:800 clamp(2.3rem,4.2vw,4.4rem)/1.05 var(--display);letter-spacing:-.05em}
+.goals b{display:block;margin-bottom:.5rem;font:800 clamp(2.3rem,4.2vw,4.4rem)/1.05 var(--display);letter-spacing:var(--digits)}
 .goals>div:first-child b{font-size:clamp(3.4rem,7.4vw,7.6rem);line-height:.95}
 .goals span{display:block;font-size:1.06rem;line-height:1.55;text-wrap:balance}
 /* the squares sit opposite the figure, level with its foot */
@@ -887,5 +888,5 @@ html[lang=ar] .study-page h1{white-space:normal;line-height:1.45}
 .rows .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;padding:0}
 .rows .kpis li{display:flex;flex-direction:column;justify-content:space-between;gap:1.2rem;padding:1.3rem 1.4rem;border-radius:1rem;background:var(--navy);color:var(--white)}
 .rows .kpis li::before{content:none}.rows .kpis li:first-child{background:var(--royal)}.rows .kpis li:last-child{background:var(--paper);color:var(--bg)}
-.kpis b{font:800 clamp(2rem,3.3vw,3.3rem)/1.05 var(--display);letter-spacing:-.05em}.kpis span{font-size:1.06rem;line-height:1.5;text-wrap:balance}
+.kpis b{font:800 clamp(2rem,3.3vw,3.3rem)/1.05 var(--display);letter-spacing:var(--digits)}.kpis span{font-size:1.06rem;line-height:1.5;text-wrap:balance}
 @media (max-width:600px){.rows .kpis{grid-template-columns:minmax(0,1fr)}.rows .kpis li{gap:.5rem}}
