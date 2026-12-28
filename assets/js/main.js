@@ -132,6 +132,7 @@
 
   function layRoute() {
     route = null;
+    flight.style.height = '';   // or its old height would count in the length of the page
     if (!motion()) return;
     var slim = upright.matches, W = root.clientWidth;
     if (!slim || W !== across || Math.abs(innerHeight - tall) > tall * .25) { across = W; tall = innerHeight; }   // the address bar of a phone comes and goes: the path stays
@@ -154,14 +155,15 @@
       }
       return r;
     });
-    var t = FLIGHT[BEHIND][0], join = scrolled(t), beat = .002 / (scrolled(t + .001) - scrolled(t - .001)), last = root.scrollHeight - H;
+    var t = FLIGHT[BEHIND][0], join = scrolled(t), beat = .002 / (scrolled(t + .001) - scrolled(t - .001)), last = root.scrollHeight - H, home;
     var course = (slim ? rows : FLIGHT).slice(), at8 = rows[BEHIND], c8 = course[BEHIND], unit = slim ? 1 : wide;
-    journey(W, H, up, w, size, join * end, last, at8).forEach(function (m) {   // m: scroll, x, y on the screen, size, roll, depth
+    home = landing(W, H, up, last, slim);
+    journey(W, H, up, w, size, join * end, home, at8).forEach(function (m) {   // m: scroll, x, y on the screen, size, roll, depth
       var time = t + (m[0] / end - join) * beat;
       rows.push([time].concat(m.slice(1)));
       course.push([time, c8[1] + (m[1] - at8[1]) / unit, c8[2] + (m[2] + m[0] - at8[2] - join * end) / unit, m[3], m[4], m[5]]);   // the nose follows the path over the page
     });
-    route = { rows: rows, course: course, slim: slim, end: end, join: join, beat: beat, far: last / end, drop: end / beat, k: k, g: g, x: x0, y: y0, size: size, half: Math.ceil(size * 3.5 * 1.7) };
+    route = { rows: rows, course: course, slim: slim, end: end, join: join, beat: beat, far: home.s / end, foot: foot(), home: [t + (home.from / end - join) * beat, t + (home.s / end - join) * beat], gulp: H * .05 / end, drop: end / beat, k: k, g: g, x: x0, y: y0, size: size, half: Math.ceil(size * 3.5 * 1.7) };
     flight.style.height = root.scrollHeight - (main.getBoundingClientRect().top + up) + 'px';
     sky.style.position = slim ? 'sticky' : '';
     route.dots = Math.min(devicePixelRatio || 1, 2);
@@ -172,11 +174,16 @@
 
   /* After the hero: down behind the wall of logos, then from section to section to the end of the page. It crosses from side to side in the empty
      band above each title and comes down in the margin, so it is never in front of a word; there the layer lies under the content */
-  var CRUISE = .64, over = [0, 0], main = hero.parentNode, stops = all('main>section').slice(2).concat($('.contact'));
-  function journey(W, H, up, w, size, s8, last, from) {
+  function landing(W, H, up, last, slim) {   // the end of the way: the blue dot of the noon in his name at the foot. b: its place in the drawing. The answer is in pixels of the page
+    var b = { x: 249, y: 194, width: 53, height: 53 }, q = name.getBoundingClientRect(), k = q.width / 1139, x = q.left + (b.x + b.width / 2 - 181) * k, y = q.top + up + (b.y + b.height / 2 - 171) * k;
+    var above = (name.previousElementSibling.getBoundingClientRect().bottom + q.top) / 2 + up, s = Math.min(last - (slim ? 90 : 4), y - H * .42);   // a phone's address bar can take the last pixels of the scroll
+    return { x: rtl ? x : W - x, y: y, size: b.width * k, above: above, s: s, from: Math.min(above - H * .8, s - H * .42) };
+  }
+  var name = $('.sign'), CRUISE = .64, over = [0, 0], main = hero.parentNode, stops = all('main>section').slice(2).concat($('.contact'));
+  function journey(W, H, up, w, size, s8, home, from) {
     var slim = upright.matches, inner = $('.feats .sec-head').getBoundingClientRect(), room = Math.min(inner.left, W - inner.right);
     var big = Math.min(CRUISE, room * .74 / size), r = size * big;   // on a phone it shrinks to fit the margin
-    var edge = Math.max(slim ? r * .66 : r * .95, room / 2), out = [], gaps = [], film = 0, before = w.bottom + up;
+    var edge = Math.max(slim ? r * .66 : r * .95, room / 2), last = home.from, out = [], gaps = [], film = 0, before = w.bottom + up;
     stops.forEach(function (el) {
       var title = $('h2', el).getBoundingClientRect(), box = el.getBoundingClientRect(), above = el.previousElementSibling;
       if (el.matches('.contact')) above = stops[stops.length - 2];
@@ -201,7 +208,12 @@
       if (i === film) over = [s2, next];   // the photo of the five steps fills the screen: there it flies in front, at the very edge
       right = !right;
     });
-    out.push([last, right ? W - edge : edge, H * .6, big, -350, .05]);
+    // across the space above the name, then down into the dot, smaller and smaller; the dot lies over it and closes
+    var x = right ? W - edge : edge, back = Math.sign(x - home.x) || 1, s1 = mix(last, home.s, .56), s2 = mix(last, home.s, .82), aim = Math.min(home.above, home.y - home.size);
+    out.push([last, x, Math.min(aim, last + H * .74) - last, big, -360 + 20 * back, .06]);
+    out.push([s1, home.x + back * home.size * 1.7, aim - s1, big, -360 + 14 * back, .1]);
+    out.push([s2, home.x + back * home.size * .2, mix(aim, home.y, .45) - s2, big * .66, -360, 0]);
+    out.push([home.s, home.x, home.y - home.s, .03, -360, 0]);
     return out.filter(function (m, i) { return !i || m[0] > out[i - 1][0] + 1; });
   }
 
@@ -271,17 +283,26 @@
     if (!(ready && route.slim) && Math.abs(to - air) < .0004) air = to;
     flownAt = now;
     root.classList.toggle('aloft', air > 0);
+    if (ready) {
+      sky.style.visibility = air < route.far ? 'visible' : 'hidden';   // it has gone into the dot
+      name.style.setProperty('--gulp', (1 + .2 * Math.sin(Math.PI * clamp((air - route.far) / route.gulp + 1))).toFixed(3));   // which swells a little as it closes
+    }
     if (air > 0 && ready) {
       flight.classList.toggle('under', air > route.join * 1.12 && !(air * route.end > over[0] && air * route.end < over[1]));   // over the words in the hero, under everything from the logos on
       var p = timeAt(air), at = sample(route.rows, p, route.drop), scroll = air * route.end;
-      var free = route.slim ? rise(.066, .115, p) : 0;   // on a phone: 0 = on the page, with his hand; 1 = on the screen
+      var free = route.slim ? rise(.066, .115, p) * (1 - rise(route.home[0], mix(route.home[0], route.home[1], .7), p)) : 0;   // on a phone: 0 = on the page, with his hand or at his name; 1 = on the screen
       if (route.slim) { scroll = (scroll - scrollY) * (1 - free); drawPlane(p, at, scroll + scrollY); }
       else drawPlane(p, at, scroll);
       sky.style.transform = 'translate(' + (at[1] - route.half).toFixed(2) + 'px,' + (at[2] + scroll - route.half).toFixed(2) + 'px)';
     }
     if (air !== to && motion()) requestAnimationFrame(fly); else flying = false;
   }
-  function launch() { if (!flying) { flying = true; flownAt = performance.now() - 16; requestAnimationFrame(fly); } }
+  function foot() { var c = $('.contact'); return c.offsetTop + c.offsetHeight; }
+  function launch() {
+    if (flying) return;
+    if (route && Math.abs(foot() - route.foot) > 1) layRoute();   // the page changed length since the route was laid
+    flying = true; flownAt = performance.now() - 16; requestAnimationFrame(fly);
+  }
 
   /* ---- Method: five steps over one photo, a ring of words turns with the scroll ---- */
   var method = $('.method'), steps = all('.steps li'), bars = all('.bars button'), orbit = $('.orbit textPath'), words = all('.orbit tspan'), stage = -1, turnAt = 0, turning = false;
@@ -634,7 +655,7 @@
     var parts = make('g', sign), drawn = make('g', parts);
     var strokes = LETTERS.map(function (l) { return l.slice(2).map(function () { return make('rect', drawn, '#f5f1ea'); }); });
     var dots = DOTS.map(function () { return make('rect', drawn, '#f5f1ea'); });
-    var flyer = make('rect', parts, '#f5f1ea'), spark = make('rect', parts, '#6095f5');
+    var flyer = make('rect', parts, '#f5f1ea'), spark = make('rect', parts, '#6095f5'); spark.setAttribute('class', 'spark');
     var drawSign = function (t) {
       var end = t >= DONE;
       whole.style.display = end ? '' : 'none'; parts.style.display = end ? 'none' : '';
@@ -732,6 +753,6 @@
   addEventListener('scroll', queue, { passive: true });
   addEventListener('resize', setup);
   pieces.forEach(function (i) { if (!i.complete) i.addEventListener('load', launch); });
-  new ResizeObserver(function () { layRoute(); launch(); }).observe(hero.parentNode);   // the hero grows when the fonts arrive
+  var fit = new ResizeObserver(function () { layRoute(); launch(); }); fit.observe(hero.parentNode); fit.observe($('.contact'));   // the hero grows when the fonts arrive
   calm.addEventListener('change', setup);
 })();

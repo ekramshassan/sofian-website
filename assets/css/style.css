@@ -642,6 +642,7 @@ html[lang=en] .greet img{transform:scaleX(-1)}   /* the photo turns to his left;
 .ways a:focus-visible{color:var(--azure)}.ways a:focus-visible>svg{translate:.2rem -.2rem}
 @media (hover:hover){.ways a:hover{color:var(--azure);border-color:var(--azure)}.ways a:hover>svg{translate:.2rem -.2rem}}
 .sign{display:block;width:min(100% - 2*var(--gutter),108svh);margin:clamp(3rem,8vw,7rem) auto clamp(3rem,6vw,5rem);overflow:visible}
+.sign .whole path+path,.sign .spark{transform-box:fill-box;transform-origin:center;scale:var(--gulp,1)}   /* the dot of the noon takes the paper airplane in (main.js) */
 .foot{display:flex;justify-content:space-between;gap:1rem;color:var(--mute);padding-block:1.5rem}
 .foot a:hover{color:var(--paper);text-decoration:underline var(--azure) 2px;text-underline-offset:.35em}
 
