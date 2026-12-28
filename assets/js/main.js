@@ -85,7 +85,7 @@
      to the edge, crosses the whole width and comes back to the logos, smaller, over a longer scroll. While it is free it is pinned to the
      screen, so the jumps of a finger's scroll do not shake it, and it never flies faster than the eye can follow, even after a flick */
   var SLIM = [0, 0, [.66, .165], [.74, .205], [.71, .28], [.53, .35], [.30, .40], [.17, .475], [.23, .555]];
-  var OFF = .065, BEHIND = 8, STAGE = 720 / 1872;   // time it leaves the hand, the row where it meets the logos, size of the photo on the stage
+  var OFF = .065, BEHIND = 8, CALM = .6, STAGE = 720 / 1872;   // time it leaves the hand, the row where it meets the logos, its strength once it is past them, size of the photo on the stage
   var PAPER = [   // a folded dart: corners as nose, height, wing; colour of the sheet
     { v: [[1.13, 0, 0], [-.86, .07, -.78], [-.56, 0, -.065]], c: [211, 190, 161] },
     { v: [[1.13, 0, 0], [-.56, 0, .065], [-.86, .07, .78]], c: [223, 203, 175] },
@@ -163,7 +163,7 @@
       rows.push([time].concat(m.slice(1)));
       course.push([time, c8[1] + (m[1] - at8[1]) / unit, c8[2] + (m[2] + m[0] - at8[2] - join * end) / unit, m[3], m[4], m[5]]);   // the nose follows the path over the page
     });
-    route = { rows: rows, course: course, slim: slim, end: end, join: join, beat: beat, far: home.s / end, foot: foot(), home: [t + (home.from / end - join) * beat, t + (home.s / end - join) * beat], gulp: H * .05 / end, drop: end / beat, k: k, g: g, x: x0, y: y0, size: size, half: Math.ceil(size * 3.5 * 1.7) };
+    route = { rows: rows, quiet: [rows[BEHIND + 2][0], rows[BEHIND + 3][0]], course: course, slim: slim, end: end, join: join, beat: beat, far: home.s / end, foot: foot(), home: [t + (home.from / end - join) * beat, t + (home.s / end - join) * beat], gulp: H * .05 / end, drop: end / beat, k: k, g: g, x: x0, y: y0, size: size, half: Math.ceil(size * 3.5 * 1.7) };
     flight.style.height = root.scrollHeight - (main.getBoundingClientRect().top + up) + 'px';
     sky.style.position = slim ? 'sticky' : '';
     route.dots = Math.min(devicePixelRatio || 1, 2);
@@ -290,6 +290,7 @@
     if (air > 0 && ready) {
       flight.classList.toggle('under', air > route.join * 1.12 && !(air * route.end > over[0] && air * route.end < over[1]));   // over the words in the hero, under everything from the logos on
       var p = timeAt(air), at = sample(route.rows, p, route.drop), scroll = air * route.end;
+      sky.style.opacity = mix(1, CALM, rise(route.quiet[0], route.quiet[1], p)).toFixed(3);   // out from behind the logos it eases back, so the reader's eye stays on the figures
       var free = route.slim ? rise(.066, .115, p) * (1 - rise(route.home[0], mix(route.home[0], route.home[1], .7), p)) : 0;   // on a phone: 0 = on the page, with his hand or at his name; 1 = on the screen
       if (route.slim) { scroll = (scroll - scrollY) * (1 - free); drawPlane(p, at, scroll + scrollY); }
       else drawPlane(p, at, scroll);
