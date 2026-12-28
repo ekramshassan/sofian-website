@@ -2,7 +2,7 @@
 
 Bilingual portfolio for Sofian Kandil, Marketing Manager: one main page and four case study pages. Plain HTML, CSS and JavaScript: no build step, no dependencies, no secrets.
 
-**Status: draft, not launched.** See "Before launch".
+**Status: live and open to search engines since 28 December 2026.**
 
 ## Files
 
@@ -10,6 +10,7 @@ Bilingual portfolio for Sofian Kandil, Marketing Manager: one main page and four
 | --- | --- |
 | `index.html` | Arabic page (right to left) |
 | `en/index.html` | English page |
+| `sitemap.xml` | The ten public pages for search engines, each beside its twin in the other language |
 | `cases/`, `en/cases/` | One page for each of the three featured case studies and the short strategy example, in both languages |
 | `assets/css/style.css` | All styling. Colours and fonts are the variables at the top |
 | `assets/js/main.js` | Menu and scroll motion. The page is complete without it |
@@ -119,8 +120,9 @@ Visitors who turn off motion on their device, whose screen is too short, or who 
 - [ ] Campaign figures (720, 19.99, 9) confirmed by the client
 - [x] No project card shows a 0: the result row is left out until a documented figure exists
 - [ ] Client approval of the content, including the three promises in What to Expect from Me
-- [ ] `<meta name="robots" content="noindex">` removed from all eight pages
-- [ ] Canonical and `hreflang` tags added, and the share image address updated, once the final address is known
+- [x] `noindex` removed from all ten pages, after the clients agreed to their figures and words being shown
+- [x] Canonical and `hreflang` tags, structured data on the home pages and `sitemap.xml` added for the current address. If the domain changes, change it in all of them and in the share image
+- [ ] `sitemap.xml` submitted in Google Search Console, from the owner's Google account
 
 ## Deploy to GitHub Pages
 
