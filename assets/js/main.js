@@ -306,8 +306,7 @@
   var FRAMES = 99, FIRST = 8, MOVE = 30, TOUCH = 24, POST = [0.212, 0.408, 0.595, 0.774];   // frame of the first rest, frames in a move, frame of a move where it lands, where it rests across the picture
   var film = null, near = {}, shown = 0, goal = 0, rolling = false, clock = 0, drawn = -1;   // near: the few frames around the one on screen, unpacked
   function play() {
-    var b = board.getBoundingClientRect(), r = mind.getBoundingClientRect(), v = b.top / innerHeight;
-    mind.style.setProperty('--lift', (clamp(-r.top / innerHeight * 0.5 + 0.5) - 0.5) * -48 + 'px');
+    var b = board.getBoundingClientRect(), v = b.top / innerHeight;
     goal = v > 0.66 ? 0 : FIRST + MOVE * (v > 0.46 ? 0 : v > 0.28 ? 1 : v > 0.1 ? 2 : 3);
     if (!film && window.createImageBitmap && b.top < innerHeight * 2.5 && b.bottom > -innerHeight) {
       board.classList.add('run');
@@ -552,7 +551,7 @@
     calm.addEventListener('change', finish);
   }
 
-  all('.mind h2 span,.mind .tag,.mind .sub,.mind .lead-in,.mind .post,.mind .shot').forEach(function (el, k) { el.classList.add('rise'); if (k < 6) el.style.setProperty('--wait', k * 0.05 + 's'); enter.observe(el); });
+  all('.mind h2 span,.mind .tag,.mind .sub,.mind .lead-in,.mind .post').forEach(function (el, k) { el.classList.add('rise'); if (k < 6) el.style.setProperty('--wait', k * 0.05 + 's'); enter.observe(el); });
 
   /* ---- The logo at the foot: two squares swap places twice and part, then every letter
      starts as one square and stretches, stroke after stroke, until the name is written ---- */
@@ -637,7 +636,7 @@
   /* ---- Start ---- */
   function setup() {
     root.classList.toggle('motion', !calm.matches && innerHeight >= 480);
-    if (!motion()) { if (sign) drawSign(DONE); wall.style.removeProperty('--wy'); vow.style.removeProperty('--p'); board.classList.remove('run'); mind.style.removeProperty('--lift'); film = null; near = {}; shown = 0; }
+    if (!motion()) { if (sign) drawSign(DONE); wall.style.removeProperty('--wy'); vow.style.removeProperty('--p'); board.classList.remove('run'); film = null; near = {}; shown = 0; }
     drawn = -1; if (film) turnTo();
     place(); layRoute(); launch();
     drawnAt = null; drawHero(performance.now()); drawLogos(); onScroll();
