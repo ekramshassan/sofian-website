@@ -260,6 +260,23 @@ html:not(.js) .turn{display:none}
 [dir=rtl] .ad-view svg{transform:scaleX(-1)}
 .ad h3 a::after{content:"";position:absolute;inset:0;z-index:2}   /* the whole card opens the campaign */
 .ad:has(a:focus-visible){outline:2px solid var(--spark);outline-offset:4px}.ad h3 a:focus-visible{outline:0}
+/* three published videos under the campaigns: small covers, so the campaigns above stay the main thing */
+.clips{margin-top:clamp(2.5rem,4.5vw,4.25rem);padding-top:clamp(1.75rem,3vw,2.75rem);border-top:1px solid var(--rule)}
+.clips-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.4rem 2rem;margin-bottom:clamp(1.4rem,2.2vw,2rem)}
+.clips h3{font-size:clamp(1.4rem,2vw,1.9rem);line-height:1.4}.clips-head p{color:var(--mute);font-size:1.1rem}
+.clips ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.clip{position:relative;display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:clamp(1rem,1.5vw,1.5rem);align-items:center}
+.clip-img{position:relative;aspect-ratio:4/5;border-radius:1rem;overflow:clip}
+.clip-img img{width:100%;height:100%;object-fit:cover;transition:scale .7s var(--ease)}
+.clip-img::after{content:"";position:absolute;inset:0;border:1px solid rgb(245 241 234/.12);border-radius:inherit;transition:border-color .3s}
+.clip .play{position:absolute;z-index:1;top:.7rem;right:.7rem;width:2.25rem}
+.clip h4{font:600 clamp(1.2rem,1.5vw,1.45rem)/1.4 var(--display);margin-block:.25rem .5rem}
+.clip h4 a::after{content:"";position:absolute;inset:0;z-index:2}
+.clip:has(a:focus-visible){outline:2px solid var(--spark);outline-offset:6px;border-radius:1rem}.clip h4 a:focus-visible{outline:0}
+.did{font-size:1.06rem;line-height:1.6;text-wrap:pretty}.did span{display:block;color:var(--mute);font-size:1rem}
+@media (hover:hover){.clip:hover .clip-img::after{border-color:var(--azure)}.clip:hover img{scale:1.04}.clip:hover .play{fill:var(--royal);stroke:var(--royal)}.clip:hover .post{color:var(--azure)}}
+@media (max-width:1200px){.clips ul{grid-template-columns:minmax(0,1fr)}.clip{grid-template-columns:minmax(0,9rem) minmax(0,1fr)}}
+@media (max-width:600px){.clip{grid-template-columns:minmax(0,34vw) minmax(0,1fr)}}
 @media (hover:hover){.ad:hover{border-color:var(--azure)}.ad:hover img{scale:1.04}.ad:hover .play,.film:hover .play{fill:var(--royal);stroke:var(--royal)}.ad:hover .ad-view svg{translate:.35rem 0}[dir=rtl] .ad:hover .ad-view svg{translate:-.35rem 0}}
 
 /* the details */
@@ -526,6 +543,8 @@ html[lang=en] .now h3{font-size:9.7cqw;line-height:1.1;letter-spacing:-.04em;mar
 .lead .shot:first-child{aspect-ratio:16/9}.lead .shot:first-child img{height:100%}
 .lead .shot+.shot{aspect-ratio:720/470;align-self:end}
 .lead .event-text{margin:0}.lead h3{font-size:clamp(1.5rem,2.3vw,2.2rem)}
+.event:not(.lead) .shot{aspect-ratio:5/4}   /* tall enough to keep the sign behind him and his hands in the FAO photo */
+.event .shot img[src*=fao]{object-position:50% 30%}
 .shots{position:absolute;bottom:.8rem;inset-inline-end:.8rem;padding:.2rem .8rem;border-radius:99px;background:rgb(10 10 11/.72);color:var(--white);font-size:.95rem;font-weight:600;line-height:1.6}
 .event-text{margin-top:1.1rem}
 .event h3{font-size:clamp(1.25rem,1.6vw,1.55rem);line-height:1.25;margin-block:.3rem .55rem}
@@ -543,8 +562,7 @@ html[lang=en] .event h3{letter-spacing:-.02em}
 @media (hover:hover){.shot:not(:hover,:focus-visible) img{filter:var(--dark)}}
 @media (hover:none){.js .shot:not(.lit,:focus-visible) img{filter:var(--dark)}}
 
-/* ---------- The Strategic Mindset: words on one side, one tall photo running to the edge of the screen, two smaller ones
-   stepping in front of it. Under them a rendered board: a carved knight steps along four blue squares, one over each capability ---------- */
+/* ---------- The Strategic Mindset: the headline on one side, the thought on the other, no photos. Under them a rendered board: a carved knight steps along four blue squares, one over each capability ---------- */
 .mind{padding-block:clamp(1rem,2vw,2rem) var(--space);scroll-margin-top:calc(var(--header) + 1.5rem);overflow-x:clip}
 .mind-top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(1rem,1.7vw,1.75rem);row-gap:clamp(2.5rem,4vw,4rem)}
 .mind-copy{grid-column:1/8;grid-row:1;padding-top:clamp(1rem,4vw,4rem)}
@@ -555,21 +573,8 @@ html[lang=en] .mind .tag{letter-spacing:.12em;font-size:1.02rem}
 .mind h2 span{display:block}
 .mind .sub{font:600 clamp(1.3rem,2vw,2.05rem)/1.4 var(--display);color:var(--paper)}
 .mind .lead-in{color:var(--mute);font-size:1.22rem;line-height:1.75;max-width:37rem;margin-block:1.1rem .5rem;text-wrap:pretty}
-.mind-photos{display:contents}
-.mind .shot{border-radius:1.25rem}
-.mind .shot img{object-position:50% 50%}
-.mind .lead{--edge:calc(-1*max(var(--gutter),(100vw - 104rem)/2 + var(--gutter)));grid-column:8/-1;grid-row:1/3;aspect-ratio:800/1197;align-self:start;margin-inline-end:var(--edge);border-start-end-radius:0;border-end-end-radius:0}
-.mind .wide{grid-column:1/6;grid-row:2;aspect-ratio:4/3;align-self:end}
-.mind .tall{grid-column:6/9;grid-row:2;aspect-ratio:4/5;align-self:end;z-index:1;outline:clamp(.5rem,.8vw,.8rem) solid var(--bg);translate:0 var(--lift,0)}
-.mind .tall img{object-position:50% 32%}
-.mind .credit{grid-column:1/-1;margin:-1.4rem 0 0;max-width:62ch}
-/* lights down in the navy of the site; under the mouse, or at the middle of a touch screen, the photo gets its own colours back */
-.mind{--dark:brightness(.68) saturate(.75)}
-.mind .shot::before{content:"";position:absolute;z-index:1;inset:0;background:#23438f;mix-blend-mode:color;opacity:.32;transition:opacity .6s;pointer-events:none}
-.mind .shot img{transition:scale 1.1s var(--ease),filter .6s}
-.mind .shot:focus-visible::before,.mind .shot.lit::before{opacity:0}
-@media (hover:hover){.mind .shot:hover::before{opacity:0}}
-.moves{margin-top:clamp(1.5rem,3vw,3rem)}
+.mind-more{grid-column:8/-1;grid-row:1;align-self:end}
+.moves{margin-top:clamp(.5rem,1.5vw,1.5rem)}
 /* one rendered scene, wider than the text: its first lit square starts where the text starts, and each further one stands
    over its own column. The edges melt into the page here;
    the far side of the board is already faded in the pictures, so the knight's head stays clear of it */
@@ -586,14 +591,10 @@ html[lang=en] .mind .tag{letter-spacing:.12em;font-size:1.02rem}
 .motion .moves li:not(.on) h3{opacity:.6}
 .motion .mind .rise{transition:opacity .6s var(--ease),translate .6s var(--ease);transition-delay:var(--wait,0s)}
 .motion .mind .rise:not(.in){opacity:0;translate:0 1.25rem}
-.motion .mind .shot.rise{transition-duration:.75s}
 @media (max-width:860px){
   .mind-top{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:1.75rem}
   .mind-copy{grid-column:1/-1;padding-top:0}
-  .mind .lead{grid-column:1/-1;grid-row:2;margin-inline:calc(var(--gutter)*1.5) calc(-1*var(--gutter))}
-  .mind .wide{grid-column:1/-1;grid-row:4;align-self:start}
-  .mind .tall{grid-column:1/4;grid-row:3;margin-top:-42%;translate:0 0}
-  .mind .credit{grid-row:5;margin:-.75rem 0 0}
+  .mind-more{grid-column:1/-1;grid-row:2}
 }
 @media (max-width:600px){.moves ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem 1rem;margin-top:-.75rem}
   /* the picture keeps its size and follows the knight instead of shrinking */
@@ -693,7 +694,7 @@ html[lang=en] .greet img{transform:scaleX(-1)}   /* the photo turns to his left;
 /* events: two by two on tablets, one under the other on phones */
 @media (max-width:1000px){.event-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.event.lead{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){
-  .event-grid,.lead .reel{grid-template-columns:minmax(0,1fr)}.shot{aspect-ratio:4/3}.event .shot img{object-position:50% 25%}
+  .event-grid,.lead .reel{grid-template-columns:minmax(0,1fr)}.shot{aspect-ratio:4/3}.event .shot img:not([src*=fao]){object-position:50% 25%}
   .viewer-bar{flex-wrap:wrap}.viewer-title{flex-basis:100%;margin:0}.viewer .turn{margin-inline-start:auto}
 }
 /* campaigns: on tablets each card lies down, picture beside text; on phones they stand again, one under the other */
