@@ -82,9 +82,9 @@
     [.65, 635, 342, .88, -257, -.25]
   ];
   /* On a phone the photo stands above the words, so the same moments get a path of their own there: x and y in shares of the screen. It sweeps
-     to the edge, crosses the whole width and comes back to the logos, smaller, over a longer scroll. While it is free it is pinned to the
+     to the edge over the photo, crosses to the side where the lines of text end, and goes down there, behind the words and at the strength it has further on, to the logos. While it is free it is pinned to the
      screen, so the jumps of a finger's scroll do not shake it, and it never flies faster than the eye can follow, even after a flick */
-  var SLIM = [0, 0, [.66, .165], [.74, .205], [.71, .28], [.53, .35], [.30, .40], [.17, .475], [.23, .555]];
+  var SLIM = [0, 0, [.66, .165], [.72, .2], [.5, .235], [.2, .3], [.09, .38], [.08, .47], [.23, .555]];
   var OFF = .065, BEHIND = 8, CALM = .4, STAGE = 720 / 1872;   // time it leaves the hand, the row where it meets the logos, its strength once it is past them, size of the photo on the stage
   var PAPER = [   // a folded dart: corners as nose, height, wing; colour of the sheet
     { v: [[1.13, 0, 0], [-.86, .07, -.78], [-.56, 0, -.065]], c: [211, 190, 161] },
@@ -140,25 +140,27 @@
     if (!slim || W !== across || Math.abs(innerHeight - tall) > tall * .25) { across = W; tall = innerHeight; }   // the address bar of a phone comes and goes: the path stays
     var H = tall, up = scrollY, f = figure.getBoundingClientRect(), w = wall.getBoundingClientRect(), row = $('li', wall).offsetHeight;
     var k = f.height / 1386, g = k / STAGE, x0 = (rtl ? f.right : W - f.left) - 684 * k, y0 = f.top + up + 131 * k, top = w.top + up;
-    var wide = (W * (upright.matches ? .74 : .78) - x0) / 407, end = top + row * .53 - H * (slim ? .42 : .54), size = 36 * g;
+    var end = top + row * .53 - H * (slim ? .42 : .54), size = 36 * g;
     var meet = top - end * scrolled(FLIGHT[BEHIND][0]);
     var rows = FLIGHT.map(function (m, i) {
       var r = m.slice(), y = m[2];
-      if (slim && r[3] > 1) r[3] = 1 + (r[3] - 1) * .42;
+      if (slim && r[3] > 1) r[3] = 1 + (r[3] - 1) * .34;
       if (slim && i > 1 && i < BEHIND) {
         r[1] = SLIM[i][0] * W; r[2] = Math.max(SLIM[i][1] * H, head.offsetHeight + size * r[3] * .7);
       } else if (i < BEHIND) {
-        r[1] = x0 + (m[1] - 343) * wide;
-        r[2] = y0 + (y - 179) * (y < 179 ? g : (meet - y0) / (342 - 179));
-        if (i > 1) r[2] = Math.max(r[2], head.offsetHeight + size * m[3] * .88);   // clear of the bar at the top
+        if (i > 1) r[3] = 1 + (r[3] - 1) * .62;
+        r[1] = x0; r[2] = y0 + (y - 179) * (y < 179 ? g : (meet - y0) / (342 - 179));
+        if (i > 1) clear(i, r, size, W, up - scrolled(m[0]) * end);
+        if (i > 1) r[2] = Math.max(r[2], head.offsetHeight + size * r[3] * .88);   // clear of the bar at the top
       } else {
-        r[1] = slim ? W * .46 : x0 + (m[1] - 343) * wide;
+        r[1] = W * .46;
         r[2] = meet;
+        if (!slim) clear(i, r, size, W, 0);
       }
       return r;
     });
     var t = FLIGHT[BEHIND][0], join = scrolled(t), beat = .002 / (scrolled(t + .001) - scrolled(t - .001)), last = root.scrollHeight - H, home;
-    var course = (slim ? rows : FLIGHT).slice(), at8 = rows[BEHIND], c8 = course[BEHIND], unit = slim ? 1 : wide;
+    var course = rows.slice(), at8 = rows[BEHIND], c8 = course[BEHIND], unit = 1;
     home = landing(W, H, up, last, slim);
     journey(W, H, up, w, size, join * end, home, at8).forEach(function (m) {   // m: scroll, x, y on the screen, size, roll, depth
       var time = t + (m[0] / end - join) * beat;
@@ -166,13 +168,31 @@
       rows[rows.length - 1].rest = stay.length && (m[0] === stay[0] || m[0] === stay[1]);
       course.push([time, c8[1] + (m[1] - at8[1]) / unit, c8[2] + (m[2] + m[0] - at8[2] - join * end) / unit, m[3], m[4], m[5]]);   // the nose follows the path over the page
     });
-    route = { rows: rows, quiet: [rows[BEHIND + 2][0], rows[BEHIND + 3][0]], course: course, slim: slim, end: end, join: join, beat: beat, far: home.s / end, foot: foot(), stay: stay.map(function (s) { return t + (s / end - join) * beat; }), near: H * .25 / end * beat, home: [t + (home.from / end - join) * beat, t + (home.s / end - join) * beat], gulp: H * .05 / end, drop: end / beat, k: k, g: g, x: x0, y: y0, size: size, half: Math.ceil(size * 3.5 * 1.7) };
+    route = { rows: rows, quiet: slim ? [rows[3][0], rows[5][0]] : [rows[BEHIND + 2][0], rows[BEHIND + 3][0]], course: course, slim: slim, end: end, join: join, beat: beat, far: home.s / end, foot: foot(), stay: stay.map(function (s) { return t + (s / end - join) * beat; }), near: H * .25 / end * beat, home: [t + (home.from / end - join) * beat, t + (home.s / end - join) * beat], gulp: H * .05 / end, drop: end / beat, k: k, g: g, x: x0, y: y0, size: size, half: Math.ceil(size * 3.5 * 1.7) };
     flight.style.height = root.scrollHeight - (main.getBoundingClientRect().top + up) + 'px';
     sky.style.position = slim ? 'sticky' : '';
     route.dots = Math.min(devicePixelRatio || 1, 2);
     var side = 2 * route.half * route.dots;
     if (sky.width !== side) sky.width = sky.height = side;
     sky.style.width = sky.style.height = 2 * route.half + 'px';
+  }
+
+  /* On wide screens no word, button or figure may lie under it on the way to the logos. So it keeps to the bare ground between the photo and
+     the words of the hero, goes down between the title of the numbers and the figures, and passes the title of the logos on its empty side */
+  function clear(i, r, size, W, shift) {   // i: which row of FLIGHT, r: the row itself, shift: from this moment's place on the page to its place on the screen
+    var edge = function (q, far) {   // where the words of an element start, or end, counted from the side he sits on
+      return all(q).reduce(function (e, el) {
+        var t = document.createRange(), b; t.selectNodeContents(el); b = t.getBoundingClientRect();
+        return far ? Math.max(e, rtl ? b.right : W - b.left) : Math.min(e, rtl ? b.left : W - b.right);
+      }, far ? 0 : W);
+    };
+    var words = edge('.hero h1 span,.hero h1 em,.hero .acts a,.facts dt,.facts dd' + (i < 4 ? ',.role>span' : '')), facts = $('.facts').getBoundingClientRect(), figures = $('.tally dl').getBoundingClientRect(), from = edge('.tally dl', true), to = edge('.tally h2'), lane = mix(from, to, .56), low = edge('.brands h2') - size * 1.6, band = $('.brands h2').getBoundingClientRect().top - figures.bottom;
+    if (i > 4) r[3] = Math.min(r[3], (to - from) * .38 / size);
+    if (i < 5) r[1] = mix(r[1], words - r[3] * size * (i < 4 ? 1.15 : 1.35), i === 2 ? .3 : 1);
+    else if (i === 5) { r[1] = mix(words, lane, .55); r[2] = mix(facts.bottom, figures.top, .6) + shift; }
+    else if (i === 6) { r[1] = lane; r[2] = figures.bottom + band * .2 + shift; }
+    else if (i === 7) { r[3] = Math.min(r[3], .95); r[1] = mix(lane, low, .9); r[2] = figures.bottom + band * .62 + shift; }
+    else r[1] = low;
   }
 
   /* After the hero: down behind the wall of logos, then from section to section to the end of the page. It crosses from side to side in the empty
@@ -189,7 +209,7 @@
     if (slim) return { x: Math.max(edge, from / 2), y: top + q.height * .4, size: 1 };
     return { x: from + q.width / 2, y: Math.max(head.offsetHeight + r * 1.5, top - r * 1.9), size: 1.25, over: $('.round', method).getBoundingClientRect().top - box.top - r * .8 };
   }
-  var name = $('.sign'), CRUISE = .64, over = [0, 0], stay = [], main = hero.parentNode, stops = all('main>section').slice(2).concat($('.contact'));
+  var name = $('.sign'), CRUISE = .64, over = [0, 0], stay = [], main = hero.parentNode, stops = all('.brands ~ section').concat($('.contact'));
   function journey(W, H, up, w, size, s8, home, from) {
     var slim = upright.matches, inner = $('.feats .sec-head').getBoundingClientRect(), room = Math.min(inner.left, W - inner.right);
     var big = Math.min(CRUISE, room * .74 / size), r = size * big;   // on a phone it shrinks to fit the margin
@@ -314,7 +334,7 @@
     if (air > 0 && ready) {
       flight.classList.toggle('under', air > route.join * 1.12 && !(air * route.end > over[0] && air * route.end < over[1]));   // over the words in the hero, under everything from the logos on
       var p = timeAt(air), at = sample(route.rows, p, route.drop), scroll = air * route.end;
-      sky.style.opacity = mix(1, CALM, rise(route.quiet[0], route.quiet[1], p)).toFixed(3);   // out from behind the logos it eases back, so the reader's eye stays on the figures
+      sky.style.opacity = mix(1, CALM, rise(route.quiet[0], route.quiet[1], p)).toFixed(3);   // out from behind the logos, on a phone once it is past the photo, it eases back, so the reader's eye stays on the figures
       var free = route.slim ? rise(.066, .115, p) * (1 - rise(route.home[0], mix(route.home[0], route.home[1], .7), p)) : 0;   // on a phone: 0 = on the page, with his hand or at his name; 1 = on the screen
       if (route.stay.length) {   // by the title it belongs to the screen, so no scroll can shake it; each new step gives it one small tick down and back
         var by = rise(route.stay[0] - route.near, route.stay[0], p) * (1 - rise(route.stay[1], route.stay[1] + route.near * .6, p));
@@ -638,13 +658,14 @@
           requestAnimationFrame(step);
         });
       });
-    }, { rootMargin: '0px 0px -14% 0px', threshold: 1 });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: .6 });
     all('.tally bdi').forEach(function (el) {
       var text = el.textContent, point = text.match(/\.(\d+)/);
       var m = { el: el, text: text, end: +text.replace(/\D/g, ''), places: point ? point[1].length : 0 };
       if (!m.end) return;
       el.innerHTML = text.replace(/\d/g, '<span class="digit">$&</span>');
-      m.digits = all('.digit', el); show(m, 0); meters.push(m); meter.observe(el);
+      m.digits = all('.digit', el);   // until its turn the place stays empty: a waiting zero reads as a result
+      meters.push(m); meter.observe(el);
     });
     var finish = function () { meters.forEach(function (m) { if (!m.done) settle(m); }); };
     addEventListener('beforeprint', finish);
