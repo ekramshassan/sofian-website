@@ -829,7 +829,7 @@ html[lang=en] .greet img{transform:scaleX(-1)}   /* the photo turns to his left;
 .tools dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(2rem,4vw,4.5rem)}
 .tools dl div{padding-block:1.25rem;border-top:1px solid var(--rule)}
 .tools dt{display:flex;align-items:center;gap:.8rem;font:700 1.3rem/1.45 var(--display)}
-.tools dt svg{flex:none;width:1.6rem;height:1.6rem;fill:currentColor}.tools dt .meta{width:1.9rem;height:1.9rem}   /* the marks take the colour of the name; Meta's is wide and low, so it is drawn a little larger */
+.tools dt svg{flex:none;width:1.6rem;height:1.6rem}.tools dt .claude{fill:#D97757}.tools dt .meta{width:1.9rem;height:1.9rem;fill:#0082FB}   /* the makers' own colours; of Meta's blues, the one that reads on black. Its mark is wide and low, so it is drawn a little larger */
 .tools dd{color:var(--mute);font-size:1.12rem;line-height:1.65;margin-top:.3rem;text-wrap:pretty}
 .tools a{color:var(--paper);font-weight:600;border-bottom:2px solid var(--azure);transition:color .25s}.tools a:hover{color:var(--azure)}
 
