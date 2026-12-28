@@ -637,9 +637,10 @@ html[lang=en] .greet img{transform:scaleX(-1)}   /* the photo turns to his left;
 .contact-grid .pitch>p:first-child{font-size:1.25rem;max-width:42ch}
 .ways{align-self:end;border-top:1px solid var(--rule)}
 .ways a{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.15rem;border-bottom:1px solid var(--rule);font:700 clamp(1.35rem,1.9vw,1.75rem)/1.4 var(--display);transition:color .25s,border-color .25s}   /* the whole row is the link */
-.ways svg{flex:none;width:1.6rem;fill:none;stroke:var(--azure);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:translate .35s var(--ease)}
-.ways a:focus-visible{color:var(--azure)}.ways a:focus-visible svg{translate:.2rem -.2rem}
-@media (hover:hover){.ways a:hover{color:var(--azure);border-color:var(--azure)}.ways a:hover svg{translate:.2rem -.2rem}}
+.ways span{display:inline-flex;align-items:center;gap:.9rem}.ways span svg{flex:none;width:1.45rem;fill:currentColor}   /* the marks take the colour of the name */
+.ways a>svg{flex:none;width:1.6rem;fill:none;stroke:var(--azure);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:translate .35s var(--ease)}
+.ways a:focus-visible{color:var(--azure)}.ways a:focus-visible>svg{translate:.2rem -.2rem}
+@media (hover:hover){.ways a:hover{color:var(--azure);border-color:var(--azure)}.ways a:hover>svg{translate:.2rem -.2rem}}
 .sign{display:block;width:min(100% - 2*var(--gutter),108svh);margin:clamp(3rem,8vw,7rem) auto clamp(3rem,6vw,5rem);overflow:visible}
 .foot{display:flex;justify-content:space-between;gap:1rem;color:var(--mute);padding-block:1.5rem}
 .foot a:hover{color:var(--paper);text-decoration:underline var(--azure) 2px;text-underline-offset:.35em}
