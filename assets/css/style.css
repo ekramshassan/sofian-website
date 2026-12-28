@@ -93,12 +93,13 @@ html[lang=ar] h1{line-height:1.62;white-space:nowrap}
 
 /* The paper airplane leaves his hand with the scroll (main.js). At rest the approved photo shows as it is. Once the airplane
    is in the air (.aloft) the photo is cut where it was held, .hand completes the fingertips, and the canvas in .flight draws the
-   flight: over him and the words, towards the reader (z-index 1), then behind the logos (2). The four files share one box on the photo */
-main{position:relative}
+   flight: over him and the words, towards the reader (z-index 1), behind the logos (2), then under all content (.under) to the end of the page. The four files share one box on the photo */
+main{position:relative;z-index:0}
 .portrait .hand,.flight{display:none}
 .portrait .hand{position:absolute;left:31.41%;top:5.483%;width:10.47%}
 .flight{direction:ltr;position:absolute;z-index:1;left:0;top:0;width:100%;overflow:clip;pointer-events:none}
 html:not([dir=rtl]) .flight{transform:scaleX(-1)}
+.flight.under{z-index:-1}
 .flight canvas{position:absolute;left:0;top:0;display:block;margin:0 auto 0 0;will-change:transform}
 .flight img{display:none}   /* read by the canvas for the first instant, while the fingers let go */
 .aloft .hand,.aloft .flight{display:block}
@@ -634,15 +635,11 @@ html[lang=en] .greet img{transform:scaleX(-1)}   /* the photo turns to his left;
 .greet i+i{inset-inline-start:calc(-100%/12);top:calc(33.5% - 100%/12*811/1488);width:calc(100%/12);background:var(--paper);opacity:1}
 .contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:2.5rem clamp(2rem,4vw,4.5rem);margin-top:clamp(2.5rem,5vw,4.5rem);align-self:end;align-items:end}
 .contact-grid .pitch>p:first-child{font-size:1.25rem;max-width:42ch}
-.ways div{position:relative;display:flex;justify-content:space-between;gap:1rem;padding-block:1rem;border-bottom:1px solid var(--rule)}
-.ways div:first-child{padding-top:0}
-.ways dt{font:700 1.2rem var(--display)}
-.ways dd{color:var(--mute);font-size:1.15rem;text-align:end}
-.ways a{color:var(--paper);border-bottom:2px solid var(--azure);transition:color .25s}
-.ways a::after{content:"";position:absolute;inset:0}   /* the whole row opens the link */
-.ways a:hover{color:var(--azure)}
-/* two numbers under one name: each opens its own chat, so each link keeps to its own line */
-.ways .two{display:grid;grid-template-columns:auto 1fr;row-gap:.35rem}.two dt{grid-row:1/3}.two dd{position:relative;grid-column:2;padding-block:.15rem}
+.ways{align-self:end;border-top:1px solid var(--rule)}
+.ways a{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.15rem;border-bottom:1px solid var(--rule);font:700 clamp(1.35rem,1.9vw,1.75rem)/1.4 var(--display);transition:color .25s,border-color .25s}   /* the whole row is the link */
+.ways svg{flex:none;width:1.6rem;fill:none;stroke:var(--azure);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:translate .35s var(--ease)}
+.ways a:focus-visible{color:var(--azure)}.ways a:focus-visible svg{translate:.2rem -.2rem}
+@media (hover:hover){.ways a:hover{color:var(--azure);border-color:var(--azure)}.ways a:hover svg{translate:.2rem -.2rem}}
 .sign{display:block;width:min(100% - 2*var(--gutter),108svh);margin:clamp(3rem,8vw,7rem) auto clamp(3rem,6vw,5rem);overflow:visible}
 .foot{display:flex;justify-content:space-between;gap:1rem;color:var(--mute);padding-block:1.5rem}
 .foot a:hover{color:var(--paper);text-decoration:underline var(--azure) 2px;text-underline-offset:.35em}
@@ -763,7 +760,7 @@ html[lang=en] .greet img{transform:scaleX(-1)}   /* the photo turns to his left;
 @media (max-height:600px){.motion .orbit{display:none}}
 /* the narrowest phones */
 @media (max-width:379px){.facts{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:.6rem}.moves h3{font-size:1.08rem}.moves li{padding-inline-end:0}}
-@media (max-width:359px){.wall .sum{font-size:.78rem}.wall .sum strong{font-size:.78rem}.moves h3{font-size:.98rem}.ways div{flex-wrap:wrap}.ways dd{font-size:1.05rem}.tally dd:not(.note){font-size:2.9rem;white-space:nowrap}}
+@media (max-width:359px){.wall .sum{font-size:.78rem}.wall .sum strong{font-size:.78rem}.moves h3{font-size:.98rem}.tally dd:not(.note){font-size:2.9rem;white-space:nowrap}}
 @media (max-width:520px){.tally dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-height:620px) and (min-width:861px){h1{font-size:clamp(2.2rem,4.4vw,3.6rem)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
