@@ -276,7 +276,7 @@ html:not(.js) .turn{display:none}
 .did{font-size:1.06rem;line-height:1.6;text-wrap:pretty}.did span{display:block;color:var(--mute);font-size:1rem}
 @media (hover:hover){.clip:hover .clip-img::after{border-color:var(--azure)}.clip:hover img{scale:1.04}.clip:hover .play{fill:var(--royal);stroke:var(--royal)}.clip:hover .post{color:var(--azure)}}
 @media (max-width:1200px){.clips ul{grid-template-columns:minmax(0,1fr)}.clip{grid-template-columns:minmax(0,9rem) minmax(0,1fr)}}
-@media (max-width:600px){.clip{grid-template-columns:minmax(0,34vw) minmax(0,1fr)}}
+@media (max-width:600px){.clip{grid-template-columns:minmax(0,34vw) minmax(0,1fr)}.clip .play{width:1.6rem;top:.4rem;right:.4rem}}
 @media (hover:hover){.ad:hover{border-color:var(--azure)}.ad:hover img{scale:1.04}.ad:hover .play,.film:hover .play{fill:var(--royal);stroke:var(--royal)}.ad:hover .ad-view svg{translate:.35rem 0}[dir=rtl] .ad:hover .ad-view svg{translate:-.35rem 0}}
 
 /* the details */
