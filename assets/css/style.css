@@ -135,7 +135,7 @@ html:not([dir=rtl]) .flight{transform:scaleX(-1)}
 [dir=rtl] .player{transform:scaleX(-1)}
 .steps{display:grid;gap:3rem;text-align:center;padding-top:3rem;position:relative}
 .steps h3{font-size:clamp(3.2rem,7.4vw,8.5rem);line-height:1.25}
-html[lang=en] .steps h3{letter-spacing:-.045em;line-height:1}
+html[lang=en] .steps h3{letter-spacing:-.045em;line-height:1}html[lang=en] .steps p{margin-top:.75em}   /* clear of the tail of a g */
 .steps p{font-size:clamp(1.1rem,1.7vw,1.5rem);margin-top:.35em}
 .motion .method{height:240vh}   /* 100vh of stage, then 28vh of scroll for each of the five stages: enough to read, short enough not to hold the page */
 .motion .method .stage{position:sticky;top:0;height:100vh;height:100svh}
@@ -539,13 +539,9 @@ html[lang=en] .now h3{font-size:9.7cqw;line-height:1.1;letter-spacing:-.04em;mar
 .shot::after{content:"";position:absolute;inset:0;border:1px solid rgb(245 241 234/.12);border-radius:inherit;transition:border-color .3s}
 .shot img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:scale .7s var(--ease),filter .45s}
 /* the training leads on a row of its own: Sofian at work, the certificate whole, then the words */
-.event.lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2.55fr) minmax(0,1fr);gap:clamp(1.5rem,3vw,3rem);align-items:end}
-.lead .reel{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.5319fr);gap:clamp(.75rem,1.2vw,1.25rem)}
-.lead .shot{aspect-ratio:auto}.lead .shot img{height:auto}
-.lead .shot:first-child{aspect-ratio:3/2}.lead .shot:first-child img{height:100%}
-.lead .shot+.shot{aspect-ratio:720/470;align-self:end}
-.lead .event-text{margin:0}.lead h3{font-size:clamp(1.5rem,2.3vw,2.2rem)}
-.event:not(.lead) .shot{aspect-ratio:5/4}   /* tall enough to keep the sign behind him and his hands in the FAO photo */
+.event.lead{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(1.1rem,2vw,2rem);align-items:end}   /* the training: photo and words side by side, over two columns */
+.lead .event-text{margin:0}.event.lead h3{font-size:clamp(1.5rem,2.3vw,2.2rem)}
+.event .shot{aspect-ratio:5/4}.event.paper{display:flex;flex-direction:column;justify-content:flex-end}.event.paper .shot{aspect-ratio:720/470}   /* tall enough to keep the sign behind him and his hands in the FAO photo */
 .event .shot img[src*=fao]{object-position:50% 30%}
 .shots{position:absolute;bottom:.8rem;inset-inline-end:.8rem;padding:.2rem .8rem;border-radius:99px;background:rgb(10 10 11/.72);color:var(--white);font-size:.95rem;font-weight:600;line-height:1.6}
 .event-text{margin-top:1.1rem}
@@ -692,9 +688,9 @@ html[lang=en] .greet img{transform:scaleX(-1)}   /* the photo turns to his left;
   .ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2.25rem}
 }
 /* events: two by two on tablets, one under the other on phones */
-@media (max-width:1000px){.event-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.event.lead{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1000px){.event-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){
-  .event-grid,.lead .reel{grid-template-columns:minmax(0,1fr)}.shot{aspect-ratio:4/3}.event .shot img:not([src*=fao]){object-position:50% 25%}
+  .event-grid,.event.lead{grid-template-columns:minmax(0,1fr)}.event.lead{grid-column:auto}.shot{aspect-ratio:4/3}.event .shot img:not([src*=fao]){object-position:50% 25%}
   .viewer-bar{flex-wrap:wrap}.viewer-title{flex-basis:100%;margin:0}.viewer .turn{margin-inline-start:auto}
 }
 /* campaigns: on tablets each card lies down, picture beside text; on phones they stand again, one under the other */
