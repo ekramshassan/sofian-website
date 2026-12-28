@@ -85,7 +85,7 @@
      to the edge, crosses the whole width and comes back to the logos, smaller, over a longer scroll. While it is free it is pinned to the
      screen, so the jumps of a finger's scroll do not shake it, and it never flies faster than the eye can follow, even after a flick */
   var SLIM = [0, 0, [.66, .165], [.74, .205], [.71, .28], [.53, .35], [.30, .40], [.17, .475], [.23, .555]];
-  var OFF = .065, BEHIND = 8, CALM = .6, STAGE = 720 / 1872;   // time it leaves the hand, the row where it meets the logos, its strength once it is past them, size of the photo on the stage
+  var OFF = .065, BEHIND = 8, CALM = .4, STAGE = 720 / 1872;   // time it leaves the hand, the row where it meets the logos, its strength once it is past them, size of the photo on the stage
   var PAPER = [   // a folded dart: corners as nose, height, wing; colour of the sheet
     { v: [[1.13, 0, 0], [-.86, .07, -.78], [-.56, 0, -.065]], c: [211, 190, 161] },
     { v: [[1.13, 0, 0], [-.56, 0, .065], [-.86, .07, .78]], c: [223, 203, 175] },
