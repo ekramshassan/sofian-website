@@ -265,8 +265,8 @@ html:not(.js) .turn{display:none}
 .clips{margin-top:clamp(2.5rem,4.5vw,4.25rem);padding-top:clamp(1.75rem,3vw,2.75rem);border-top:1px solid var(--rule)}
 .clips-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.4rem 2rem;margin-bottom:clamp(1.4rem,2.2vw,2rem)}
 .clips h3{font-size:clamp(1.4rem,2vw,1.9rem);line-height:1.4}.clips-head p{color:var(--mute);font-size:1.1rem}
-.clips ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
-.clip{position:relative;display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:clamp(1rem,1.5vw,1.5rem);align-items:center}
+.clips ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.clip{position:relative;display:grid;grid-template-columns:minmax(0,9.5rem) minmax(0,1fr);gap:clamp(1rem,1.5vw,1.5rem);align-items:center}
 .clip-img{position:relative;aspect-ratio:4/5;border-radius:1rem;overflow:clip}
 .clip-img img{width:100%;height:100%;object-fit:cover;transition:scale .7s var(--ease)}
 .clip-img::after{content:"";position:absolute;inset:0;border:1px solid rgb(245 241 234/.12);border-radius:inherit;transition:border-color .3s}
@@ -276,7 +276,7 @@ html:not(.js) .turn{display:none}
 .clip:has(a:focus-visible){outline:2px solid var(--spark);outline-offset:6px;border-radius:1rem}.clip h4 a:focus-visible{outline:0}
 .did{font-size:1.06rem;line-height:1.6;text-wrap:pretty}.did span{display:block;color:var(--mute);font-size:1rem}
 @media (hover:hover){.clip:hover .clip-img::after{border-color:var(--azure)}.clip:hover img{scale:1.04}.clip:hover .play{fill:var(--royal);stroke:var(--royal)}.clip:hover .post{color:var(--azure)}}
-@media (max-width:860px){.clips ul{grid-template-columns:minmax(0,1fr)}.clip{grid-template-columns:minmax(0,9rem) minmax(0,1fr)}}
+@media (max-width:1100px){.clips ul{grid-template-columns:minmax(0,1fr)}.clip{grid-template-columns:minmax(0,9rem) minmax(0,1fr)}}
 @media (max-width:600px){.clip{grid-template-columns:minmax(0,34vw) minmax(0,1fr)}.clip .play{width:1.6rem;top:.4rem;right:.4rem}}
 @media (hover:hover){.ad:hover{border-color:var(--azure)}.ad:hover img{scale:1.04}.ad:hover .play,.film:hover .play{fill:var(--royal);stroke:var(--royal)}.ad:hover .ad-view svg{translate:.35rem 0}[dir=rtl] .ad:hover .ad-view svg{translate:-.35rem 0}}
 
