@@ -82,6 +82,11 @@ html[lang=ar] h1{line-height:1.62;white-space:nowrap}
 .hero .acts,.pitch .acts{align-items:center}.hero .acts .pill,.pitch .acts .pill{display:inline-block;padding:.72rem 1.6rem}
 .acts{display:flex;flex-wrap:wrap;gap:1rem;margin-top:clamp(1.5rem,2.6vw,2.4rem)}
 .facts{display:flex;flex-wrap:wrap;gap:1.25rem clamp(1.5rem,3vw,3rem);margin-top:clamp(1.75rem,3.2vw,2.9rem)}
+/* the CV for a recruiter in a hurry: a plain line of text, lighter than the two buttons above it */
+.cv-link{margin-top:.55rem}.cv-link+.facts{margin-top:clamp(1rem,2vw,1.9rem)}
+.cv-link a{display:inline-flex;align-items:center;gap:.5em;min-height:2.75rem;color:var(--white);font-weight:600;font-size:1.05rem;text-decoration:underline 1px rgb(245 241 234/.35);text-underline-offset:.4em;transition:color .2s,text-decoration-color .2s}
+.cv-link svg{width:1.1em;height:1.1em;fill:none;stroke:var(--azure);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:translate .25s var(--ease)}
+.cv-link a:hover{color:var(--azure);text-decoration-color:currentColor}.cv-link a:hover svg{translate:0 2px}
 .facts dt{font:700 1.15rem/1.5 var(--display)}
 .facts dd{color:var(--mute);font-size:1.08rem}
 .hero-copy{position:relative}
