@@ -1,6 +1,6 @@
 # Sofian Kandil website
 
-Bilingual portfolio for Sofian Kandil, Marketing Manager: one main page and three case study pages. Plain HTML, CSS and JavaScript: no build step, no dependencies, no secrets.
+Bilingual portfolio for Sofian Kandil, Marketing Manager: one main page and four case study pages. Plain HTML, CSS and JavaScript: no build step, no dependencies, no secrets.
 
 **Status: draft, not launched.** See "Before launch".
 
@@ -10,7 +10,7 @@ Bilingual portfolio for Sofian Kandil, Marketing Manager: one main page and thre
 | --- | --- |
 | `index.html` | Arabic page (right to left) |
 | `en/index.html` | English page |
-| `cases/`, `en/cases/` | One page for each of the three featured case studies, in both languages |
+| `cases/`, `en/cases/` | One page for each of the three featured case studies and the short strategy example, in both languages |
 | `assets/css/style.css` | All styling. Colours and fonts are the variables at the top |
 | `assets/js/main.js` | Menu and scroll motion. The page is complete without it |
 | `assets/js/case.js` | The small-screen menu of the case study pages |
@@ -61,7 +61,7 @@ Order of the main page: hero, logos, numbers, featured case studies, selected pr
 - **Portraits:** `sofian-hero`, `sofian-chess`, `sofian-suit` and `sofian-seat` in `assets/img/`. To replace one, export a cut-out WebP with a transparent background under the same name and update `width` and `height` in both pages. The hero photo also has its airplane layers, see Motion. In the hero photo the trousers were cut again along their true edge, and the papers were given depth on request: sharp under the foot, a touch soft and darker in front, blurred and dark at the back. Three loose sheets, taken from the client's own photos, join the piles into one scatter; the rest is the approved photo as supplied.
 - **Contact details:** search for `CONTACT`. WhatsApp (two numbers; the button opens the first), email and LinkedIn are live links. No location is shown, at the client's request. Change the link, its label and its text together, in both pages.
 - **Numbers:** search for `NUMBERS` for the numbers section, which holds real figures only: brands, years since 2019, the number of case studies, and three figures from the international student campaign (keep them the same as in that case study). Raise the years and the case study count by hand. Search for `NUMBER` for the large result on each project card, still 0 until a real one is supplied. Change a figure and the caption beside it in both pages. Letters and signs work too, such as `+20` or `250K`. The figures in the numbers section count up once when they are first seen; `main.js` reads each figure from the page, so there is nothing else to change. With reduced motion, or without JavaScript, the final figure shows at once.
-- **Featured case studies:** search for `CASES`. Three `<article class="feat">` on the main page, each opening its page in `cases/`. The rows of a page are challenge, objective, decision, role, execution, deliverables or results, evidence and scope. Leave out a row the client has not confirmed: the student campaign has no role, period, budget or return for that reason, and the other two state deliverables only. Two or three samples at most, with the line that the graphic design is not Sofian's work. No phone numbers of clients in the pictures.
+- **Featured case studies:** search for `CASES`. Three `<article class="feat">` on the main page, each opening its page in `cases/`. The rows of a page are challenge, objective, decision, role, execution, deliverables or results, evidence and scope. Leave out a row the client has not confirmed: the student campaign has no role, period, budget or return for that reason, and Dr. Manal Khedr states deliverables only. Art Gate shows one figure per campaign row, never added together, and no budget; El Harefa shows one period of page results, not growth. The short strategy example under the three is `.feat-brief`. Two or three samples at most, with the line that the graphic design is not Sofian's work. No phone numbers of clients in the pictures.
 - **Selected projects:** search for `PROJECTS`. Seven projects in the row; the counter's total is written by hand. Each one is an `<article class="case">`: a wall of work (`.hang`) with its label underneath. The order is set by hand (the chef, then Bosla, then the rest). Projects with real pictures carry `data-gallery`; the pieces hang at one height, whole, and open in the viewer. To give a project its pictures, put them in `assets/work/`, replace its `.cover` illustration with `<a class="pic">` links, and set `--rs` to the sum of their width/height ratios and `--gaps` to the pictures minus one. Strategy is left out where the source gives none.
 - **Student campaign figures:** three panels (`.sums`) hold the figures, on the main page and on the study's page, and the squares under them count (720, 1 and 9), so redraw the squares if a figure changes. The client's name, the spend and the profit are left out on purpose.
 - **HEDEF case study:** built from the three designs supplied for it. The aim and the messages are what the designs say, and the role is the one confirmed for its campaign. It has no `NUMBER` because no result was given.
@@ -79,7 +79,7 @@ Order of the main page: hero, logos, numbers, featured case studies, selected pr
 - **Capabilities:** each one is an `<li>` with a heading and one description in the `.ledger` list, in both pages. The numbers 01 to 06 come from the order of the list, so moving a row renumbers it.
 - **Logos:** each one is an `<li>` in the `.wall` list, once. `--w` sets its width in the tile so all logos look equally strong. Use a transparent WebP in white and grey.
 - **Brand names:** the running `.lane` line holds only the brands that have no logo file yet. When a logo arrives, add it to `.wall` and remove the name here.
-- **CV:** no button shows until an approved PDF exists for each language. Save them as `assets/cv/sofian-kandil-cv-ar.pdf` and `assets/cv/sofian-kandil-cv-en.pdf` and follow the `CV` comment in the contact section of both pages. The older CV titled Content Writer is not approved for the site.
+- **CV:** `assets/cv/sofian-kandil-cv-ar.pdf` and `assets/cv/sofian-kandil-cv-en.pdf`. The buttons are at the end of the career section (`.cv-get`), in the contact section and at the foot of every case page. To update the CV, replace a file under the same name, always both languages.
 
 All paths are relative, so the site works at a GitHub Pages project address and on a custom domain.
 
@@ -109,7 +109,7 @@ Visitors who turn off motion on their device, whose screen is too short, or who 
 - [ ] Role and permission confirmed for the two videos (Prinkhouse, Orvibo)
 - [ ] Client permission to show the content samples in `assets/work/`
 - [ ] Role, results and client permission confirmed for the three featured case studies
-- [ ] Approved CV added in both languages
+- [x] CV added in both languages (check it whenever the current role changes)
 - [ ] Better source files for the Hedef, VIP Football Club, UNIVAL, El-Matba3a, Yosr Fashion and Divisions Lab logos, if available
 - [ ] Name behind `calligraphy.webp` confirmed and added to its `alt` text
 - [ ] Spelling settled: Khotwa or Khutwa (Chef Ahmed Abdou is settled, as in his logo)
