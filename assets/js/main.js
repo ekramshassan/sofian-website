@@ -70,15 +70,16 @@
     }, 1);
   }
 
-  /* ---- The paper airplane: it leaves his hand with the scroll, swells towards the reader, turns over and shrinks away behind the logos ----
+  /* ---- The paper airplane: it leaves his hand with the scroll, swells towards the reader, turns over, passes behind the logos and travels on down the page ----
      The model, colours, banking, sizes and timing are those of the approved reference, which was drawn on a 960px wide stage for the
      Arabic page (the layer is mirrored on the English one). Only the positions are fitted to the page: layRoute() sets them from the
      hand, the width of the screen and the wall of logos, so each language and screen gets the same flight at its own size.
+     The rows of FLIGHT up to BEHIND are the hero; journey() adds the rest of the page to the same curve, so it is one airplane on one path.
      A row of FLIGHT is one moment: time, x, y, size, roll in degrees, nose towards (+) or away from (-) the reader */
   var FLIGHT = [
     [0, 343, 179, 1, 32, .08], [.065, 343, 179, 1, 32, .08], [.14, 401, 146, 1.32, 20, .30], [.23, 490, 105, 2.15, -5, .38],
     [.32, 607, 145, 3.5, -40, .45], [.41, 709, 188, 3.28, -103, .08], [.49, 750, 266, 2.40, -162, -.38], [.57, 716, 319, 1.52, -210, -.38],
-    [.65, 635, 342, .88, -257, -.25], [.73, 557, 342, .48, -320, -.12], [.81, 494, 335, .26, -355, -.08], [.90, 450, 326, .12, -365, -.04], [1, 430, 323, .025, -365, -.01]
+    [.65, 635, 342, .88, -257, -.25]
   ];
   /* On a phone the photo stands above the words, so the same moments get a path of their own there: x and y in shares of the screen. It sweeps
      to the edge, crosses the whole width and comes back to the logos, smaller, over a longer scroll. While it is free it is pinned to the
@@ -98,7 +99,7 @@
   var flight = $('.flight'), sky = $('canvas', flight), pen = sky.getContext('2d'), figure = $('.portrait'), pieces = all('.portrait img,.flight img');
   var held = $('.held', flight), shade = $('.shade', flight), thumb = $('.thumb', flight);
   var HELD = { heading: -.382, depth: -.561, roll: 56.5, x: 4, y: -8.9 };   // the pose that covers the airplane of the photo, so the exchange in his hand is not seen
-  var route = null, air = 0, pace = 0, tall = 0, across = 0, flying = false, flownAt = 0;
+  var route = null, air = 0, pace = 0, tall = 0, across = 0, flying = false, flownAt = 0, aired = false;
 
   function rise(a, b, p) { return ease((p - a) / (b - a)); }
   function dot3(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
@@ -106,22 +107,27 @@
   function unit3(a) { var n = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / n, a[1] / n, a[2] / n]; }
   function blend(a, s, b, t) { return [a[0] * s + b[0] * t, a[1] * s + b[1] * t, a[2] * s + b[2] * t]; }
 
-  function sample(rows, p) {   // a smooth curve through the moments
+  function sample(rows, p, drop) {   // a smooth curve through the moments. drop: how far the page runs in a unit of time, so that past the hero the height is judged on the page and not on the screen
     var i = 0;
     while (i < rows.length - 2 && p > rows[i + 1][0]) i++;
     var a = rows[i], b = rows[i + 1], before = rows[Math.max(i - 1, 0)], after = rows[Math.min(i + 2, rows.length - 1)], dt = b[0] - a[0], t = clamp((p - a[0]) / dt), tt = t * t, ttt = tt * t;
     return a.map(function (v, j) {
-      var w = b[j], m = i ? (w - before[j]) / (b[0] - before[0]) * dt : 0, n = i ? (after[j] - v) / (after[0] - a[0]) * dt : 0;
-      if (j === 3 && (w - v) * (v - before[j]) <= 0) m = 0;   // the size never swings past a moment
-      if (j === 3 && (w - v) * (after[j] - w) <= 0) n = 0;
-      return (2 * ttt - 3 * tt + 1) * v + (ttt - 2 * tt + t) * m + (3 * tt - 2 * ttt) * w + (ttt - tt) * n;
+      var w = b[j], fall = drop && j === 2 && i >= BEHIND ? drop : 0, was = before[j] - fall * (a[0] - before[0]), then = after[j] + fall * (after[0] - a[0]);
+      w += fall * dt;
+      var m = i ? (w - was) / (b[0] - before[0]) * dt : 0, n = i ? (then - v) / (after[0] - a[0]) * dt : 0;
+      var firm = j === 3 || j && i >= BEHIND;   // the size never swings past a moment, and past the hero nothing does: it stays inside the margins
+      if (firm && (w - v) * (v - was) <= 0) m = 0;
+      if (firm && (w - v) * (then - w) <= 0) n = 0;
+      if (firm) { var lim = 3 * Math.abs(w - v); m = Math.max(-lim, Math.min(lim, m)); n = Math.max(-lim, Math.min(lim, n)); }
+      return (2 * ttt - 3 * tt + 1) * v + (ttt - 2 * tt + t) * m + (3 * tt - 2 * ttt) * w + (ttt - tt) * n - fall * dt * t;
     });
   }
   function scrolled(p) { var even = upright.matches ? .7 : .35; return even * (p - OFF) / (1 - OFF) + (1 - even) * rise(OFF, .84, p); }   // share of the scroll at a time of the flight
-  function timeAt(share) {   // and back
+  function timeAt(share) {   // and back; past the hero, time runs evenly with the scroll
+    if (share > route.join) return FLIGHT[BEHIND][0] + (share - route.join) * route.beat;
     var a = OFF, b = 1;
     for (var i = 0; i < 18; i++) { var m = (a + b) / 2; if (scrolled(m) < share) a = m; else b = m; }
-    return share >= 1 ? 1 : b;
+    return b;
   }
 
   function layRoute() {
@@ -133,9 +139,6 @@
     var k = f.height / 1386, g = k / STAGE, x0 = (rtl ? f.right : W - f.left) - 684 * k, y0 = f.top + up + 131 * k, top = w.top + up;
     var wide = (W * (upright.matches ? .74 : .78) - x0) / 407, end = top + row * .53 - H * (slim ? .42 : .54), size = 36 * g;
     var meet = top - end * scrolled(FLIGHT[BEHIND][0]);
-    var cols = getComputedStyle(wall).gridTemplateColumns.split(' ').length, tile = w.width / cols, left = rtl ? w.left : W - w.right;
-    var goal = left + (Math.floor((x0 + 87 * wide - left) / tile) + .5) * tile, from = x0 + (FLIGHT[BEHIND][1] - 343) * wide;   // it ends behind the middle of a logo
-    if (slim) { goal = left + tile * (Math.floor(cols / 2) + .5); from = goal - tile * .8; }
     var rows = FLIGHT.map(function (m, i) {
       var r = m.slice(), y = m[2];
       if (slim && r[3] > 1) r[3] = 1 + (r[3] - 1) * .42;
@@ -146,18 +149,60 @@
         r[2] = y0 + (y - 179) * (y < 179 ? g : (meet - y0) / (342 - 179));
         if (i > 1) r[2] = Math.max(r[2], head.offsetHeight + size * m[3] * .88);   // clear of the bar at the top
       } else {
-        r[1] = mix(goal, from, (m[1] - 430) / (FLIGHT[BEHIND][1] - 430));
-        r[2] = top + row * [0, .43, .61, .56, .53][i - BEHIND] - end * scrolled(m[0]);
+        r[1] = slim ? W * .46 : x0 + (m[1] - 343) * wide;
+        r[2] = meet;
       }
       return r;
     });
-    route = { rows: rows, course: slim ? rows : FLIGHT, slim: slim, end: end, k: k, g: g, x: x0, y: y0, size: size, half: Math.ceil(size * 3.5 * 1.7) };
-    flight.style.height = w.bottom + up + 'px';
+    var t = FLIGHT[BEHIND][0], join = scrolled(t), beat = .002 / (scrolled(t + .001) - scrolled(t - .001)), last = root.scrollHeight - H;
+    var course = (slim ? rows : FLIGHT).slice(), at8 = rows[BEHIND], c8 = course[BEHIND], unit = slim ? 1 : wide;
+    journey(W, H, up, w, size, join * end, last, at8).forEach(function (m) {   // m: scroll, x, y on the screen, size, roll, depth
+      var time = t + (m[0] / end - join) * beat;
+      rows.push([time].concat(m.slice(1)));
+      course.push([time, c8[1] + (m[1] - at8[1]) / unit, c8[2] + (m[2] + m[0] - at8[2] - join * end) / unit, m[3], m[4], m[5]]);   // the nose follows the path over the page
+    });
+    route = { rows: rows, course: course, slim: slim, end: end, join: join, beat: beat, far: last / end, drop: end / beat, k: k, g: g, x: x0, y: y0, size: size, half: Math.ceil(size * 3.5 * 1.7) };
+    flight.style.height = root.scrollHeight - (main.getBoundingClientRect().top + up) + 'px';
     sky.style.position = slim ? 'sticky' : '';
     route.dots = Math.min(devicePixelRatio || 1, 2);
     var side = 2 * route.half * route.dots;
     if (sky.width !== side) sky.width = sky.height = side;
     sky.style.width = sky.style.height = 2 * route.half + 'px';
+  }
+
+  /* After the hero: down behind the wall of logos, then from section to section to the end of the page. It crosses from side to side in the empty
+     band above each title and comes down in the margin, so it is never in front of a word; there the layer lies under the content */
+  var CRUISE = .64, over = [0, 0], main = hero.parentNode, stops = all('main>section').slice(2).concat($('.contact'));
+  function journey(W, H, up, w, size, s8, last, from) {
+    var slim = upright.matches, inner = $('.feats .sec-head').getBoundingClientRect(), room = Math.min(inner.left, W - inner.right);
+    var big = Math.min(CRUISE, room * .74 / size), r = size * big;   // on a phone it shrinks to fit the margin
+    var edge = Math.max(slim ? r * .66 : r * .95, room / 2), out = [], gaps = [], film = 0, before = w.bottom + up;
+    stops.forEach(function (el) {
+      var title = $('h2', el).getBoundingClientRect(), box = el.getBoundingClientRect(), above = el.previousElementSibling;
+      if (el.matches('.contact')) above = stops[stops.length - 2];
+      var foot = (above === method ? above : above.lastElementChild).getBoundingClientRect().bottom + up, y = (el === method ? box.top : title.top) + up, g = foot < y ? (foot + y) / 2 : y - 40;
+      if (g - before > H * .62 || el === method) { gaps.push(g); before = g; if (el === method) film = gaps.length - 1; }
+    });
+    // behind the logos: a slow S from one side to the other
+    var right = film % 2 === 0;   // so that beside the photo of the five steps it comes down on the side away from him
+    var cols = getComputedStyle(wall).gridTemplateColumns.split(' ').length, gap = parseFloat(getComputedStyle(wall).columnGap), tile = (w.width + gap) / cols, side = right ? W - edge : edge;
+    var title = $('h2', stops[0]).getBoundingClientRect().top + up, line = function (n) { return (W - w.width - gap) / 2 + tile * n; };
+    // [place on the page, x, y on the screen, size, roll]: over the line between two columns and a little larger, so it shows on both sides of a logo
+    [[w.top + up + w.height * .36, line(1), .655, slim ? 1.3 : 1.1, -318], [w.bottom + up - w.height * .1, line(right ? cols - 1 : 1) - (right ? 0 : tile * .2), .675, slim ? 1.3 : 1.1, -345], [title - H * .06, side, .69, big, -360]].forEach(function (q) {
+      out.push([q[0] - q[2] * H, q[1], q[2] * H, q[3], q[4], -.1]);
+    });
+    gaps.forEach(function (g, i) {
+      var a = right ? W - edge : edge, b = W - a, turn = right ? 1 : -1, s1 = Math.min(g - H * .72, last), s2 = Math.min(g - H * .3, last), next = i < gaps.length - 1 ? gaps[i + 1] - H * .72 : last;
+      out.push([s1, a, g - s1 - r * .3, big, -360 + 24 * turn, .06]);
+      out.push([(s1 + s2) / 2, W / 2, g - (s1 + s2) / 2, big * (slim ? 1.5 : 1.12), -360 - 10 * turn, .16]);
+      out.push([s2, b, g - s2 + r * .3, big, -360 - 26 * turn, .06]);
+      var leg = next - s2, n = Math.floor(leg / (H * .8)), into = (right ? 1 : -1) * Math.max(slim ? 0 : 3, Math.min(edge * .8, 2 * edge - r * .9 - edge));
+      for (var j = 1; j <= n; j++) out.push([s2 + leg * j / (n + 1), b + (j % 2 ? into : 0), mix(H * .3, H * (i === film ? .52 : .72), j / (n + 1)), big, -360 + (j % 2 ? 16 : -16), .02]);
+      if (i === film) over = [s2, next];   // the photo of the five steps fills the screen: there it flies in front, at the very edge
+      right = !right;
+    });
+    out.push([last, right ? W - edge : edge, H * .6, big, -350, .05]);
+    return out.filter(function (m, i) { return !i || m[0] > out[i - 1][0] + 1; });
   }
 
   function layer(img, x, y, alpha) {   // a piece of the photo; all pieces share one box, with the hand's point at 96,55
@@ -192,7 +237,7 @@
       [-1, 1].forEach(function (side) {
         var dx = -Math.cos(heading) * size * .65 - Math.sin(heading) * size * .24 * side, dy = -Math.sin(heading) * size * .65 + Math.cos(heading) * size * .24 * side;
         for (var i = 1; i < 10; i++) {
-          var u = sample(route.rows, p - .0013 * i), v = sample(route.rows, p - .0013 * (i + 1));
+          var u = sample(route.rows, p - .0013 * i, route.drop), v = sample(route.rows, p - .0013 * (i + 1), route.drop);
           pen.strokeStyle = 'rgba(217,197,168,' + (streak * (1 - i / 10)).toFixed(3) + ')';
           pen.beginPath(); pen.moveTo(u[1] - at[1] + dx, u[2] - at[2] + dy); pen.lineTo(v[1] - at[1] + dx, v[2] - at[2] + dy); pen.stroke();
         }
@@ -210,25 +255,26 @@
     }
   }
   function chase(to, dt) {   // phones: a soft spring behind the finger, with a top speed
-    var top = to === 1 && scrollY > route.end + tall * .6 ? 2.6 : .62;   // shares a second; quicker once the reader has left the logos behind
+    var top = .62 + Math.max(0, Math.abs(to - air) - .5) * 6;   // shares a second; quicker when the reader is far ahead
     for (var n = Math.ceil(dt / .008), h = dt / n; n--;) {
       pace = Math.max(-top, Math.min(top, pace + (100 * (to - air) - 20 * pace) * h));
-      air = clamp(air + pace * h);
+      air = Math.max(0, Math.min(route.far, air + pace * h));
     }
     if (Math.abs(to - air) < .0004 && Math.abs(pace) < .02) { air = to; pace = 0; }
   }
   function fly(now) {
     var ready = route && pieces.every(function (i) { return i.complete && i.naturalWidth; });
-    var to = ready ? clamp(scrollY / route.end) : 0;
+    var to = ready ? Math.max(0, Math.min(route.far, scrollY / route.end)) : 0;
+    if (ready && !aired) { aired = true; if (to > 1) air = to; }   // opened further down the page: it is already there
     if (ready && route.slim) chase(to, clamp((now - flownAt) / 50) * .05 + .001);
     else air = ready ? air + (to - air) * (1 - Math.exp(-Math.min(now - flownAt, 50) / 90)) : 0;
     if (!(ready && route.slim) && Math.abs(to - air) < .0004) air = to;
     flownAt = now;
     root.classList.toggle('aloft', air > 0);
-    sky.style.visibility = air < 1 ? 'visible' : 'hidden';
-    if (air > 0 && air < 1) {
-      var p = timeAt(air), at = sample(route.rows, p), scroll = air * route.end;
-      var free = route.slim ? rise(.066, .115, p) * (1 - rise(.60, .74, p)) : 0;   // on a phone: 0 = on the page, with his hand or the logos; 1 = on the screen
+    if (air > 0 && ready) {
+      flight.classList.toggle('under', air > route.join * 1.12 && !(air * route.end > over[0] && air * route.end < over[1]));   // over the words in the hero, under everything from the logos on
+      var p = timeAt(air), at = sample(route.rows, p, route.drop), scroll = air * route.end;
+      var free = route.slim ? rise(.066, .115, p) : 0;   // on a phone: 0 = on the page, with his hand; 1 = on the screen
       if (route.slim) { scroll = (scroll - scrollY) * (1 - free); drawPlane(p, at, scroll + scrollY); }
       else drawPlane(p, at, scroll);
       sky.style.transform = 'translate(' + (at[1] - route.half).toFixed(2) + 'px,' + (at[2] + scroll - route.half).toFixed(2) + 'px)';
