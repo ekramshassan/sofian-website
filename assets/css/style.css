@@ -439,8 +439,9 @@ html[lang=en] .now h3{font-size:9.7cqw;line-height:1.1;letter-spacing:-.04em;mar
 .tally dt{font-size:1.15rem;font-weight:600;line-height:1.5;margin-top:.7rem}
 .tally .note{order:1;color:var(--mute);font:400 1.08rem/1.6 var(--text);letter-spacing:0;margin-top:.15rem}
 /* while a number counts, each real digit keeps its place unseen and the turning one is drawn over it */
-.digit{display:inline-block;position:relative;color:transparent}
-.digit::before{content:attr(data-n);position:absolute;inset:0 -.5em;text-align:center;color:var(--volt)}
+.counting{white-space:nowrap}.counting i{font-style:normal}
+.counting .digit{display:inline-block;position:relative;-webkit-text-fill-color:transparent}
+.digit::before{content:attr(data-n);position:absolute;inset:0 -.5em;text-align:center;-webkit-text-fill-color:currentColor}   /* in the colour of the figure itself */
 .motion .tally dl div::after{clip-path:inset(-2px 100% -2px 0);transition:clip-path .8s var(--ease)}
 [dir=rtl].motion .tally dl div::after{clip-path:inset(-2px 0 -2px 100%)}
 .motion .tally dl div.in::after,[dir=rtl].motion .tally dl div.in::after{clip-path:inset(-2px 0)}
