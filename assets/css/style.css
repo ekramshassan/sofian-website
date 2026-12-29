@@ -541,15 +541,15 @@ html[lang=en] .now h3{font-size:9.7cqw;line-height:1.1;letter-spacing:-.04em;mar
 .events{padding-block:0 var(--space)}
 .events .sec-head{margin-bottom:clamp(1.75rem,3.4vw,3rem)}
 .events .sec-head p{flex:0 1 27rem}html[lang=en] .events .sec-head p{flex-basis:50rem}
-.event-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(2.5rem,4vw,3.75rem) clamp(1.1rem,1.7vw,1.75rem)}
+.event-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(2.5rem,4vw,3.75rem) clamp(1.1rem,1.7vw,1.75rem)}
 .shot{position:relative;display:block;overflow:clip;border-radius:1rem;aspect-ratio:3/2;background:var(--card)}
 .shot[hidden]{display:none}
 .shot::after{content:"";position:absolute;inset:0;border:1px solid rgb(245 241 234/.12);border-radius:inherit;transition:border-color .3s}
 .shot img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:scale .7s var(--ease),filter .45s}
-/* the training leads on a row of its own: Sofian at work, the certificate whole, then the words */
-.event.lead{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(1.1rem,2vw,2rem);align-items:end}   /* the training: photo and words side by side, over two columns */
-.lead .event-text{margin:0}.event.lead h3{font-size:clamp(1.5rem,2.3vw,2.2rem)}
-.event .shot{aspect-ratio:5/4}.event.paper{display:flex;flex-direction:column;justify-content:flex-end}.event.paper .shot{aspect-ratio:720/470}   /* tall enough to keep the sign behind him and his hands in the FAO photo */
+/* first row: the training and the certificate, two equal cards on one top line. Second row: three. The words are always under the picture */
+.event{grid-column:span 2}.event.lead,.event.paper{grid-column:span 3}
+.event.lead h3,.event.paper h3{font-size:clamp(1.4rem,2vw,1.95rem)}
+.event .shot{aspect-ratio:5/4}.event:is(.lead,.paper) .shot{aspect-ratio:3/2}   /* 5/4: tall enough to keep the sign behind him and his hands in the FAO photo */
 .event .shot img[src*=fao]{object-position:50% 30%}
 .event .reel .shot img[src*=mena-01]{object-position:0 30%}   /* the first letter on the wall stays whole */
 .event .reel .shot img[src*=lobby-01]{object-position:50% 0}   /* the title of the summit stays whole */
@@ -700,9 +700,13 @@ html[lang=en] .greet img{transform:scaleX(-1)}   /* the photo turns to his left;
   .ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2.25rem}
 }
 /* events: two by two on tablets, one under the other on phones */
-@media (max-width:1000px){.event-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1000px){
+  .event-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.event,.event.paper{grid-column:auto}
+  .event.lead{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(1.1rem,2vw,2rem);align-items:center}.lead .event-text{margin:0}
+  .event.paper .shot{aspect-ratio:5/4}
+}
 @media (max-width:600px){
-  .event-grid,.event.lead{grid-template-columns:minmax(0,1fr)}.event.lead{grid-column:auto}.shot{aspect-ratio:4/3}.event .shot img:not([src*=fao]){object-position:50% 25%}
+  .event-grid,.event.lead{grid-template-columns:minmax(0,1fr)}.event.lead{grid-column:auto}.shot{aspect-ratio:4/3}.event:is(.lead,.paper) .shot{aspect-ratio:5/4}.event .shot img:not([src*=fao]){object-position:50% 25%}
   .viewer-bar{flex-wrap:wrap}.viewer-title .note{min-height:3.2em}.viewer-title{flex-basis:100%;margin:0}.viewer .turn{margin-inline-start:auto}
 }
 /* campaigns: on tablets each card lies down, picture beside text; on phones they stand again, one under the other */
