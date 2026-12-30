@@ -216,18 +216,19 @@
     text.selectNodeContents($('h2', method)); q = text.getBoundingClientRect();
     var from = rtl ? q.left : W - q.right, top = q.top - box.top;
     if (slim) return { x: Math.max(edge, from / 2), y: top + q.height * .4, size: 1 };
-    return { x: from + q.width / 2, y: Math.max(head.offsetHeight + r * 1.5, top - r * 1.9), size: 1.25, over: $('.round', method).getBoundingClientRect().top - box.top - r * .8 };
+    return { x: from + q.width / 2, y: Math.max(head.offsetHeight + r * 1.5, top - r * (track ? 2.35 : 1.9)), size: 1.25, over: orbit ? $('.round', method).getBoundingClientRect().top - box.top - r * .8 : Math.max(head.offsetHeight + r * 1.5, top - r * 2.35) };
   }
   var name = $('.sign'), CRUISE = .64, over = [0, 0], stay = [], main = hero.parentNode, stops = all('.brands ~ section,.do ~ section').concat($('.contact'));
   function journey(W, H, up, w, size, s8, home, from) {
     var slim = upright.matches, inner = $('.feats .sec-head,.sec-top').getBoundingClientRect(), room = Math.min(inner.left, W - inner.right);
     var big = Math.min(CRUISE, room * .74 / size), r = size * big;   // on a phone it shrinks to fit the margin
     var edge = Math.max(slim ? r * .66 : r * .95, room / 2), last = home.from, out = [], gaps = [], film = -1, before = w.bottom + up;
+    var held = method && getComputedStyle($('.stage', method)).position === 'sticky';   // on an upright screen the five steps scroll by like any other section
     stops.forEach(function (el) {
       var title = $('h2', el).getBoundingClientRect(), box = el.getBoundingClientRect(), above = el.previousElementSibling;
       if (el.matches('.contact')) above = stops[stops.length - 2];
       var foot = (above === method ? above : above.lastElementChild).getBoundingClientRect().bottom + up, y = (el === method ? box.top : title.top) + up, g = foot < y ? (foot + y) / 2 : y - 40;
-      if (g - before > H * .62 || el === method) { if (el === method) { film = gaps.length; g = y; } gaps.push(g); before = g; }
+      if (g - before > H * .62 || el === method && held) { if (el === method && held) { film = gaps.length; g = y; } gaps.push(g); before = g; }
     });
     // behind the logos: a slow S from one side to the other
     var right = film % 2 === 0;   // so that beside the photo of the five steps it comes down on the side away from him
@@ -365,7 +366,7 @@
   }
 
   /* ---- Method: five steps over one photo, a ring of words turns with the scroll ---- */
-  var method = $('.method'), steps = all('.steps li'), bars = all('.bars button'), orbit = $('.orbit textPath'), words = all('.orbit tspan'), stage = -1, turnAt = 0, turning = false;
+  var method = $('.method,.how'), track = $('.how .line'), steps = all('.steps li,.flow li'), bars = all('.bars button'), orbit = $('.orbit textPath'), words = all('.orbit tspan'), stage = -1, turnAt = 0, turning = false;
   function turn() {
     var to = through(method) * 1500;
     turnAt += (to - turnAt) * 0.14;
@@ -373,6 +374,30 @@
     orbit.setAttribute('startOffset', turnAt.toFixed(1));
     if (turnAt !== to && motion()) requestAnimationFrame(turn); else turning = false;
   }
+  /* The five steps on one line: the scroll moves the pointer from point to point, forwards and back. It follows the hand closely and evens out the
+     notches of a mouse wheel. On wide screens the page stands still meanwhile; on upright ones the list passes up the screen */
+  var spot = 0, tracing = false;
+  function aim() {
+    if (getComputedStyle(track.closest('.stage')).position === 'sticky') return clamp((through(method) - .07) / .8);
+    var a = steps[0].getBoundingClientRect(), z = steps[steps.length - 1].getBoundingClientRect(), run = z.top - a.top;
+    track.style.setProperty('--run', run + 'px');
+    var from = innerHeight * .74, to = Math.max(head.offsetHeight + 24, Math.min(innerHeight * .34, innerHeight - run - z.height - 24));   // where the first point is on the screen when the pointer starts, and when it has reached the last
+    return clamp((from - a.top) / (from - to));
+  }
+  function step(now) {
+    var to = aim();
+    spot += (to - spot) * .2;
+    if (Math.abs(to - spot) < .001) spot = to;
+    track.style.setProperty('--p', spot.toFixed(4));
+    var i = Math.floor(spot * (steps.length - 1) + .04);
+    if (i !== stage) {
+      if (stage >= 0 && route && stay.length) { tickAt = performance.now(); launch(); }
+      stage = i;
+      steps.forEach(function (li, k) { li.classList.toggle('on', k <= i); li.classList.toggle('here', k === i); });
+    }
+    if (spot !== to && motion()) requestAnimationFrame(step); else tracing = false;
+  }
+  function trace() { if (!tracing) { tracing = true; requestAnimationFrame(step); } }
   bars.forEach(function (b, k) {
     b.addEventListener('click', function () {
       var top = method.getBoundingClientRect().top + scrollY;
@@ -391,7 +416,8 @@
     wake();
     if (!motion()) return;
     if (route && (air > 0 || scrollY > 0) && !(air === 1 && scrollY >= route.end)) launch();
-    if (seen(method)) {
+    if (track) { if (seen(method)) trace(); }
+    else if (seen(method)) {
       var p = through(method) * steps.length, i = Math.min(steps.length - 1, Math.floor(p)), f = p - i;
       bars.forEach(function (b, k) { b.style.setProperty('--p', k < i ? 1 : k === i ? clamp(f) : 0); });
       if (i !== stage) {   // the title, the label and the word on the ring change together, and the airplane ticks
@@ -739,7 +765,7 @@
   /* ---- Start ---- */
   function setup() {
     root.classList.toggle('motion', !calm.matches && innerHeight >= 480);
-    if (!motion()) { if (sign) drawSign(DONE); wall.style.removeProperty('--wy'); if (vow) vow.style.removeProperty('--p'); if (board) board.classList.remove('run'); film = null; near = {}; shown = 0; }
+    if (!motion()) { if (sign) drawSign(DONE); wall.style.removeProperty('--wy'); if (vow) vow.style.removeProperty('--p'); if (track) track.style.removeProperty('--p'); if (board) board.classList.remove('run'); film = null; near = {}; shown = 0; }
     drawn = -1; if (film) turnTo();
     place(); layRoute(); launch();
     drawnAt = null; drawHero(performance.now()); drawLogos(); onScroll();
