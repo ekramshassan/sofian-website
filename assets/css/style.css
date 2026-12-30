@@ -933,13 +933,45 @@ html[lang=en] .axis h3{line-height:1.15;letter-spacing:-.02em;min-height:2.3em}
 .axis:nth-child(3){background:var(--deep);color:var(--white);--on:var(--azure);--off:rgb(255 255 255/.17);--hot:var(--paper)}
 .axis:nth-child(4){background:var(--card);border:1px solid var(--rule);--on:var(--azure);--off:#35353b;--hot:var(--paper)}
 
-/* How I work: the pinned stage of .method above, with a larger title, a line under it and names of five new lengths */
-.how-t p{font-size:clamp(1rem,1.25vw,1.35rem);line-height:1.6;margin-top:.7rem;max-width:11.5em;text-wrap:balance}
-.how-t h2,.motion .how-t h2{font-size:clamp(2rem,3.7vw,4.6rem)}
-/* the ring and the bars end on the edge of the page's columns, and the photo keeps his whole head on low screens */
-@media (min-aspect-ratio:13/10){.motion #how .mid,.motion #how .bars{--end:max(var(--gutter),(100vw - 104rem)/2 + var(--gutter));inset-inline-end:var(--end)}.motion #how .bars{padding-inline-end:0}.motion #how .player{object-position:0 40%}}
+/* How I work: the photo and the title, and under them five steps on one line. The page stands still while the scroll moves the pointer (.line>i)
+   along the line: --p, from 0 at the first point to 1 at the last. A point fills when the pointer reaches it (.on), the newest one is .here.
+   Without motion everything is lit */
+.how{--wall:#08112a;position:relative}
+.how .stage{position:relative;overflow:clip;padding-bottom:var(--space);background:linear-gradient(var(--wall) 45%,var(--bg) 78%)}
+.how-pic{position:relative}
+.how-pic img{display:block;width:100%;height:auto}
+[dir=rtl] .how-pic img{transform:scaleX(-1)}
+.how-pic::after{content:"";position:absolute;inset:auto 0 -1px;height:30%;background:linear-gradient(to top,var(--bg) 8%,transparent)}
+.how-t{position:absolute;z-index:2;top:clamp(4rem,9vw,11rem);inset-inline:52% var(--gutter)}
+.how-t h2{font-size:clamp(2.6rem,5vw,6rem);line-height:1.3}html[lang=en] .how-t h2{line-height:1.06}
+.how-t p{font-size:1.25rem;margin-top:.6rem;max-width:26rem;text-wrap:balance}
+.line{--p:1;position:relative;z-index:2;margin-top:-1.6rem}
+.line::before,.line::after{content:"";position:absolute;top:.5rem;inset-inline-start:.6rem;width:80%;height:4px;border-radius:4px;background:#4a4f63}   /* from the first point to the last: four of five columns */
+.line::after{width:calc(80%*var(--p));background:var(--azure)}
+.line>i{display:none}
+.flow{position:relative;z-index:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.flow li{position:relative;padding-top:2.5rem;padding-inline-end:1.25rem}
+.flow li::before{content:"";position:absolute;top:0;inset-inline-start:0;width:1.25rem;height:1.25rem;background:var(--azure);transition:background .2s,box-shadow .2s}
+.flow h3{font-size:clamp(1.5rem,2.7vw,2.7rem);line-height:1.5;transition:color .25s}
+html[lang=en] .flow h3{letter-spacing:-.03em;font-size:clamp(1.3rem,2.3vw,2.4rem)}
+.flow p{color:#c9cbd3;font-size:1.14rem;line-height:1.7;max-width:14.5em;margin-top:.2rem;text-wrap:balance;transition:opacity .25s}
+/* with motion: points still ahead are hollow and their words faint */
+.motion .flow li:not(.on)::before{background:var(--bg);box-shadow:inset 0 0 0 3px #6b7188}
+.motion .flow li:not(.on) h3{color:#7d8293}.motion .flow li:not(.on) p{opacity:.45}
+.motion .flow li.here h3{color:var(--azure)}
+.motion .line>i{display:block;position:absolute;z-index:2;top:-.4rem;inset-inline-start:calc(80%*var(--p) - .4rem);width:2.05rem;height:2.05rem;background:var(--paper);border:.45rem solid var(--royal);box-shadow:0 0 0 .35rem rgb(98 149 255/.28)}
+@media (min-width:861px) and (min-aspect-ratio:13/10){
+  .motion .how{height:270vh}   /* one screen of stage, then the scroll that carries the pointer over the line */
+  .motion .how .stage{--low:clamp(7rem,16svh,11rem);position:sticky;top:0;height:100vh;height:100svh;padding:0;background:linear-gradient(var(--wall) 55%,var(--bg) 88%)}
+  .motion .how-pic{position:absolute;top:var(--header);inset-inline-start:0;height:calc(100% - var(--header) - var(--low));aspect-ratio:1678/937;max-width:100%}
+  .motion .how-pic img{height:100%;object-fit:cover;object-position:0 30%;-webkit-mask:linear-gradient(to right,#000 66%,transparent 99%);mask:linear-gradient(to right,#000 66%,transparent 99%)}
+  .motion .how-pic::after{height:36%;inset-inline-end:-100vw}
+  .motion .how .wrap{position:absolute;inset:auto 0 clamp(2.5rem,9svh,6.5rem)}
+  .motion .how .line{margin:0}
+  /* the title stands on the edge of the fourth point, right above the line */
+  .motion .how-t{--in:max(var(--gutter),(100vw - 104rem)/2 + var(--gutter));top:auto;bottom:calc(clamp(2.5rem,9svh,6.5rem) + 14.5rem);inset-inline:calc(var(--in) + (100vw - 2*var(--in))*.6) var(--gutter)}
+}
 @media (min-width:861px){.hero .role span:first-child::before{margin-inline-start:-1.5rem}}   /* the square hangs outside, so the name, the title and the headline share one edge */
-.motion #how .steps h3{font-size:13.4cqi}html[lang=en].motion #how .steps h3{font-size:10.4cqi}
 
 /* Projects: challenge, role and steps on one side, the documented results on the other */
 .proj,.more{padding-block:clamp(2.6rem,4vw,3.8rem);border-top:1px solid var(--rule)}
@@ -1009,7 +1041,6 @@ html[lang=en] .me{line-height:1.35;letter-spacing:-.015em}
   .axis{min-height:0;padding:1.4rem 1.3rem;display:grid;grid-template-columns:minmax(0,1fr) 5.4rem;column-gap:1rem}
   .axis svg{width:5.4rem;height:5.4rem;grid-area:1/2/5/3;margin:0}.axis p{font-size:1.08rem}.axis h3{font-size:1.5rem;margin-bottom:.3rem}
   .axis small,.axis h3,.axis p{grid-column:1}
-  html:not(.motion) .how-t{text-align:center}html:not(.motion) .how-t p{margin-inline:auto}
   .proj-h{display:block}
   .t1{min-height:24rem}.t1 .tile{padding:1.1rem}
   .t2{grid-template-columns:minmax(0,1fr)}.t2 .pane{grid-column:1}.t2 .tile{min-height:0}
@@ -1020,9 +1051,16 @@ html[lang=en] .me{line-height:1.35;letter-spacing:-.015em}
   .contact .close h2,html[lang=en] .contact .close h2{font-size:clamp(2.2rem,10.4vw,5rem)}html[lang=en] .contact .close h2 span{display:block}
 }
 @media (max-width:380px){.t1 .tile{padding:.85rem}.t1 .tile b{font-size:1.75rem}.t1 .on-royal b{font-size:3.3rem}.tile>span{font-size:1.02rem}.bio .facts{gap:.7rem}.bio .facts dt{font-size:1.1rem}}
-@media (max-aspect-ratio:13/10){
-  .motion .how-t{text-align:center;margin-bottom:1.1rem}.motion .how-t h2,[dir=rtl].motion .how-t h2{font-size:clamp(1.7rem,7.4vw,3rem);line-height:1.3;margin:0}
-  .how-t p{max-width:none;margin-top:.2rem;font-size:1.06rem}
-  .motion #how .steps h3,html[lang=en].motion #how .steps h3{font-size:clamp(2.3rem,11.5vw,5rem)}
+/* upright screens: the line runs down beside the steps and the pointer with it, as the list passes up the screen */
+@media (max-width:860px),(max-aspect-ratio:13/10){
+  .how-pic img{height:min(23rem,50vh);object-fit:cover;object-position:0 40%}
+  .how-t{position:relative;top:0;inset-inline:0;padding:1.2rem var(--gutter) 0}.how-t h2{font-size:clamp(2.2rem,9.4vw,4rem)}.how-t p{font-size:1.12rem;margin-top:.2rem}
+  .how .line{margin-top:1.8rem}
+  .line::before,.line::after{top:1.3rem;bottom:auto;inset-inline-start:.5rem;width:4px;height:var(--run,80%)}
+  .line::after{width:4px;height:calc(var(--run,80%)*var(--p))}
+  .flow{grid-template-columns:minmax(0,1fr)}
+  .flow li{padding:0 0 1.3rem;padding-inline-start:3rem}.flow li:last-child{padding-bottom:0}
+  .flow li::before{top:.72rem}
+  .flow h3,html[lang=en] .flow h3{font-size:1.7rem;line-height:1.55}.flow p{max-width:none;margin:0}
+  .motion .line>i{top:calc(.32rem + var(--run,80%)*var(--p));inset-inline-start:-.4rem}
 }
-@media (max-width:380px){.motion #how .bars{gap:.3rem;padding-inline:.8rem}.motion #how .bars button{font-size:.78rem;flex:1 1 0;min-width:0}html[lang=en].motion #how .bars button{font-size:.7rem;flex:1 1 auto}}

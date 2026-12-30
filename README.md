@@ -60,7 +60,7 @@ Text lives directly in the HTML files. Change both languages when a fact changes
 Order of the main page since 30 December 2026, approved by the client: hero, What I Do (`#do`), How I Work (`#how`), projects (`#work`), About Me (`#about`), contact (`#contact`). What I Do stays right after the hero, because the paper airplane goes down between its title and the line beside it and then passes behind the four panels (`clear()` in `main.js`).
 
 - **What I Do:** four `<li class="axis">`, each with a mark drawn from squares (a target, rows of tasks, two sides that meet, rising results).
-- **How I Work:** the pinned `.method` section. The five steps in `.steps` pass one after another inside the ring as the page scrolls; keep the words of `.orbit` and `.bars` in the same order.
+- **How I Work:** five `<li>` in `.flow` on one line under the photo and the title. On wide screens the section is pinned and the scroll moves the pointer `.line>i` from the first point to the last and back (`trace()` in `main.js`); on upright screens the line runs downwards.
 - **Projects:** three `<article class="proj">` with challenge, role, steps and documented results, each linked to its page in `cases/`: keep the figures the same in both places. The eight under them (`.more`) show a picture and Sofian's role only, since no challenge or result is documented; seven open their gallery in the viewer, Dr. Manal Khedr opens her case page.
 - **About Me:** Sofian's own wording, Marketing Manager at Bosla Group. No other brand names here, at his request.
 
