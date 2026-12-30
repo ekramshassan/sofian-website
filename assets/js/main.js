@@ -1,5 +1,7 @@
 /* Sofian Kandil: site behaviour. No dependencies.
-   The page is complete without this file; it adds the menu and the motion. */
+   The page is complete without this file; it adds the menu and the motion.
+   The sections that left the home page on 30 Dec 2026 (numbers, logos, campaigns, strategy, chess, promises, client words) keep
+   their code here: each part runs only where its section is on the page. */
 (function () {
   var root = document.documentElement;
   var rtl = root.dir === 'rtl';
@@ -61,6 +63,7 @@
   }
   function travel() { return motion() ? glide / innerHeight : 0; }   // screens scrolled, a touch behind the hand
   function drawLogos() {
+    if (!logos) return;
     if (drawnAt === glide) return;   // still page, nothing to redraw
     drawnAt = glide;
     var w = logos.clientWidth, small = w < 860;
@@ -186,7 +189,10 @@
         return far ? Math.max(e, rtl ? b.right : W - b.left) : Math.min(e, rtl ? b.left : W - b.right);
       }, far ? 0 : W);
     };
-    var words = edge('.hero h1 span,.hero h1 em,.hero .acts a,.facts dt,.facts dd' + (i < 4 ? ',.role>span' : '')), facts = $('.facts').getBoundingClientRect(), figures = $('.tally dl').getBoundingClientRect(), from = edge('.tally dl', true), to = edge('.tally h2'), lane = mix(from, to, .56), low = edge('.brands h2') - size * 1.6, band = $('.brands h2').getBoundingClientRect().top - figures.bottom;
+    var six = !$('.tally');   // the six-section page: from the hero straight down between the title of What I Do and the line beside it, then behind its panels
+    var words = edge('.hero h1 span,.hero h1 em,.hero .acts a,' + (six ? '.promise' : '.facts dt,.facts dd') + (i < 4 ? ',.role>span' : '')), facts = $(six ? '.hero .acts' : '.facts').getBoundingClientRect(), figures = $(six ? '.do .sec-top' : '.tally dl').getBoundingClientRect(), from = edge(six ? '.do .sec-top p' : '.tally dl', true), to = edge(six ? '.do h2' : '.tally h2'), lane = mix(from, to, six ? .5 : .56), low = six ? lane : edge('.brands h2') - size * 1.6, band = six ? wall.getBoundingClientRect().top - figures.bottom : $('.brands h2').getBoundingClientRect().top - figures.bottom;
+    if (six && i === 5) { r[3] = Math.min(r[3], (to - from) * .3 / size); r[1] = lane; r[2] = mix(facts.bottom, figures.top, .7) + shift; return; }
+    if (six && i === 6) { r[3] = Math.min(r[3], (to - from) * .3 / size); r[1] = lane; r[2] = mix(figures.top, figures.bottom, .3) + shift; return; }
     if (i > 4) r[3] = Math.min(r[3], (to - from) * .38 / size);
     if (i < 5) r[1] = mix(r[1], words - r[3] * size * (i < 4 ? 1.15 : 1.35), i === 2 ? .3 : 1);
     else if (i === 5) { r[1] = mix(words, lane, .55); r[2] = mix(facts.bottom, figures.top, .6) + shift; }
@@ -209,15 +215,15 @@
     if (slim) return { x: Math.max(edge, from / 2), y: top + q.height * .4, size: 1 };
     return { x: from + q.width / 2, y: Math.max(head.offsetHeight + r * 1.5, top - r * 1.9), size: 1.25, over: $('.round', method).getBoundingClientRect().top - box.top - r * .8 };
   }
-  var name = $('.sign'), CRUISE = .64, over = [0, 0], stay = [], main = hero.parentNode, stops = all('.brands ~ section').concat($('.contact'));
+  var name = $('.sign'), CRUISE = .64, over = [0, 0], stay = [], main = hero.parentNode, stops = all('.brands ~ section,.do ~ section').concat($('.contact'));
   function journey(W, H, up, w, size, s8, home, from) {
-    var slim = upright.matches, inner = $('.feats .sec-head').getBoundingClientRect(), room = Math.min(inner.left, W - inner.right);
+    var slim = upright.matches, inner = $('.feats .sec-head,.sec-top').getBoundingClientRect(), room = Math.min(inner.left, W - inner.right);
     var big = Math.min(CRUISE, room * .74 / size), r = size * big;   // on a phone it shrinks to fit the margin
     var edge = Math.max(slim ? r * .66 : r * .95, room / 2), last = home.from, out = [], gaps = [], film = -1, before = w.bottom + up;
     stops.forEach(function (el) {
       var title = $('h2', el).getBoundingClientRect(), box = el.getBoundingClientRect(), above = el.previousElementSibling;
       if (el.matches('.contact')) above = stops[stops.length - 2];
-      var foot = (above === method ? above : above.lastElementChild).getBoundingClientRect().bottom + up, y = (el === method ? box.top : title.top) + up, g = foot < y ? (foot + y) / 2 : y - 40;
+      var foot = (above === method ? above : above.lastElementChild).getBoundingClientRect().bottom + up, y = (el === method || el.matches('.how') ? box.top : title.top) + up, g = foot < y ? (foot + y) / 2 : y - 40;
       if (g - before > H * .62 || el === method) { if (el === method) { film = gaps.length; g = y; } gaps.push(g); before = g; }
     });
     // behind the logos: a slow S from one side to the other
@@ -372,9 +378,9 @@
   });
 
   /* ---- Scroll ---- */
-  var wall = $('.wall'), lanes = all('.lane'), rail = $('.rail');
+  var wall = $('.wall,.axes'), lanes = all('.lane'), rail = $('.rail');
   function through(el) { var r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); }
-  function seen(el) { var r = el.getBoundingClientRect(); return r.bottom > -50 && r.top < innerHeight + 50; }
+  function seen(el) { if (!el) return false; var r = el.getBoundingClientRect(); return r.bottom > -50 && r.top < innerHeight + 50; }
   function motion() { return root.classList.contains('motion'); }
 
   function onScroll() {
@@ -408,7 +414,7 @@
 
   /* ---- What to expect: the line fills while the panel passes up the screen, sideways on wide screens and downwards
      on small ones. A promise lights when the line reaches its square, and the signature in the corner is written along with it ---- */
-  var vow = $('.vow'), line = $('ul', vow), vows = all('li', vow), upright = matchMedia('(max-width: 860px)');
+  var vow = $('.vow'), line = vow && $('ul', vow), vows = vow ? all('li', vow) : [], upright = matchMedia('(max-width: 860px)');
   function walk() {
     var r = line.getBoundingClientRect(), tall = upright.matches;
     var p = tall ? clamp((innerHeight * 0.7 - r.top) / r.height) : clamp((innerHeight * 0.88 - r.top) / (innerHeight * 0.46));
@@ -416,12 +422,12 @@
     vows.forEach(function (li, k) { li.classList.toggle('on', p > (tall ? li.offsetTop / r.height : k / vows.length) + 0.02); });
   }
 
-  var said = $('.said ul'), quotes = all('li', said);
+  var said = $('.said ul'), quotes = said ? all('li', said) : [];
 
   /* ---- The Strategic Mindset: a rendered knight steps along the four blue squares, one for each capability.
      The scroll says how far it may go and the frames play at their own pace, so every move keeps its weight, forwards
      and back. The tall photo above drifts slightly with the scroll ---- */
-  var mind = $('.mind'), board = $('.board', mind), scene = $('canvas', board), skills = all('.moves li', mind);
+  var mind = $('.mind'), board = mind && $('.board', mind), scene = board && $('canvas', board), skills = mind ? all('.moves li', mind) : [];
   var FRAMES = 99, FIRST = 8, MOVE = 30, TOUCH = 24, POST = [0.212, 0.408, 0.595, 0.774];   // frame of the first rest, frames in a move, frame of a move where it lands, where it rests across the picture
   var film = null, near = {}, shown = 0, goal = 0, rolling = false, clock = 0, drawn = -1;   // near: the few frames around the one on screen, unpacked
   function play() {
@@ -481,6 +487,7 @@
     return rtl ? b.right - edge - a.right : a.left - b.left - edge;
   }
   function place() {
+    if (!rail) return;
     var room = rail.scrollWidth - rail.clientWidth, x = Math.abs(rail.scrollLeft), best = 1e9;
     cards.forEach(function (c, i) { var d = Math.abs(gap(c)); if (d < best) { best = d; at = i; } });
     if (x > room - 4) at = cards.length - 1;
@@ -494,7 +501,7 @@
     });
   });
   var placing = false;
-  rail.addEventListener('scroll', function () { if (!placing) { placing = true; requestAnimationFrame(function () { placing = false; place(); }); } }, { passive: true });
+  if (rail) rail.addEventListener('scroll', function () { if (!placing) { placing = true; requestAnimationFrame(function () { placing = false; place(); }); } }, { passive: true });
 
   var queued = false;
   function queue() { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; onScroll(); }); } }
@@ -729,7 +736,7 @@
   /* ---- Start ---- */
   function setup() {
     root.classList.toggle('motion', !calm.matches && innerHeight >= 480);
-    if (!motion()) { if (sign) drawSign(DONE); wall.style.removeProperty('--wy'); vow.style.removeProperty('--p'); board.classList.remove('run'); film = null; near = {}; shown = 0; }
+    if (!motion()) { if (sign) drawSign(DONE); wall.style.removeProperty('--wy'); if (vow) vow.style.removeProperty('--p'); if (board) board.classList.remove('run'); film = null; near = {}; shown = 0; }
     drawn = -1; if (film) turnTo();
     place(); layRoute(); launch();
     drawnAt = null; drawHero(performance.now()); drawLogos(); onScroll();
