@@ -73,22 +73,13 @@
     }, 1);
   }
 
-  /* ---- The paper airplane: it leaves his hand with the scroll, swells towards the reader, turns over, passes behind the logos and travels on down the page ----
-     The model, colours, banking, sizes and timing are those of the approved reference, which was drawn on a 960px wide stage for the
-     Arabic page (the layer is mirrored on the English one). Only the positions are fitted to the page: layRoute() sets them from the
-     hand, the width of the screen and the wall of logos, so each language and screen gets the same flight at its own size.
-     The rows of FLIGHT up to BEHIND are the hero; journey() adds the rest of the page to the same curve, so it is one airplane on one path.
-     A row of FLIGHT is one moment: time, x, y, size, roll in degrees, nose towards (+) or away from (-) the reader */
-  var FLIGHT = [
-    [0, 343, 179, 1, 32, .08], [.065, 343, 179, 1, 32, .08], [.14, 401, 146, 1.32, 20, .30], [.23, 490, 105, 2.15, -5, .38],
-    [.32, 607, 145, 3.5, -40, .45], [.41, 709, 188, 3.28, -103, .08], [.49, 750, 266, 2.40, -162, -.38], [.57, 716, 319, 1.52, -210, -.38],
-    [.65, 635, 342, .88, -257, -.25]
-  ];
-  /* On a phone the photo stands above the words, so the same moments get a path of their own there: x and y in shares of the screen. It sweeps
-     to the edge over the photo, crosses to the side where the lines of text end, and goes down there, behind the words and at the strength it has further on, to the logos. While it is free it is pinned to the
-     screen, so the jumps of a finger's scroll do not shake it, and it never flies faster than the eye can follow, even after a flick */
-  var SLIM = [0, 0, [.66, .165], [.72, .2], [.5, .235], [.2, .3], [.09, .38], [.08, .47], [.23, .555]];
-  var OFF = .065, BEHIND = 8, CALM = .4, STAGE = 720 / 1872;   // time it leaves the hand, the row where it meets the logos, its strength once it is past them, size of the photo on the stage
+  /* ---- The paper airplane: one flight down the whole page. It leaves his hand with the scroll, swells towards the reader on the empty ground between
+     the hero and What I Do, turns over, and travels on with the scroll into the dot of the noon in his name at the foot. It never crosses a word, a button or his face ----
+     The model, colours, banking and order of the moments are those of the approved reference. layRoute() sets the places from the page itself:
+     the hand, the edge of the words and the empty band under the buttons. The path belongs to the page, not to the screen, so no speed of
+     scrolling can carry it over the text.
+     A row of the route is one moment: time, x (from the side he sits on), y on the page, size, roll in degrees, nose towards (+) or away from (-) the reader */
+  var OFF = .065, STAGE = 720 / 1872;   // time it leaves the hand, size of the photo on the reference's stage
   var PAPER = [   // a folded dart: corners as nose, height, wing; colour of the sheet
     { v: [[1.13, 0, 0], [-.86, .07, -.78], [-.56, 0, -.065]], c: [211, 190, 161] },
     { v: [[1.13, 0, 0], [-.56, 0, .065], [-.86, .07, .78]], c: [223, 203, 175] },
@@ -103,7 +94,7 @@
   var held = $('.held', flight), shade = $('.shade', flight), thumb = $('.thumb', flight);
   var HELD = { heading: -.382, depth: -.561, roll: 56.5, x: 4, y: -8.9 };   // the pose that covers the airplane of the photo, so the exchange in his hand is not seen
   var OUT = 175;   // how far it slides, in pixels of the photo, before it is clear of his hand
-  var route = null, air = 0, pace = 0, tall = 0, across = 0, flying = false, flownAt = 0, aired = false, tickAt = -1e4;
+  var route = null, air = 0, aired = false, name = $('.sign'), method = $('.method,.how'), track = $('.how .line'), flying = false, flownAt = 0, main = hero.parentNode;
 
   function rise(a, b, p) { return ease((p - a) / (b - a)); }
   function dot3(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
@@ -111,163 +102,152 @@
   function unit3(a) { var n = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / n, a[1] / n, a[2] / n]; }
   function blend(a, s, b, t) { return [a[0] * s + b[0] * t, a[1] * s + b[1] * t, a[2] * s + b[2] * t]; }
 
-  function sample(rows, p, drop) {   // a smooth curve through the moments. drop: how far the page runs in a unit of time, so that past the hero the height is judged on the page and not on the screen
+  function sample(rows, p) {   // a smooth curve through the moments
     var i = 0;
     while (i < rows.length - 2 && p > rows[i + 1][0]) i++;
     var a = rows[i], b = rows[i + 1], before = rows[Math.max(i - 1, 0)], after = rows[Math.min(i + 2, rows.length - 1)], dt = b[0] - a[0], t = clamp((p - a[0]) / dt), tt = t * t, ttt = tt * t;
     return a.map(function (v, j) {
-      var w = b[j], fall = drop && j === 2 && i >= BEHIND ? drop : 0, was = before[j] - fall * (a[0] - before[0]), then = after[j] + fall * (after[0] - a[0]);
-      w += fall * dt;
-      var m = i ? (w - was) / (b[0] - before[0]) * dt : 0, n = i ? (then - v) / (after[0] - a[0]) * dt : 0;
-      var firm = j === 3 || j && i >= BEHIND;   // the size never swings past a moment, and past the hero nothing does: it stays inside the margins
-      if (firm && (w - v) * (v - was) <= 0) m = 0;
-      if (firm && (w - v) * (then - w) <= 0) n = 0;
-      if (firm) { var lim = 3 * Math.abs(w - v); m = Math.max(-lim, Math.min(lim, m)); n = Math.max(-lim, Math.min(lim, n)); }
-      if (a.rest) m = fall * dt;   // beside the title of the five steps it comes to rest on the screen, and leaves from rest
-      if (b.rest) n = fall * dt;
-      return (2 * ttt - 3 * tt + 1) * v + (ttt - 2 * tt + t) * m + (3 * tt - 2 * ttt) * w + (ttt - tt) * n - fall * dt * t;
-    });
-  }
-  function scrolled(p) { var even = upright.matches ? .7 : .35; return even * (p - OFF) / (1 - OFF) + (1 - even) * rise(OFF, .84, p); }   // share of the scroll at a time of the flight
-  function timeAt(share) {   // and back; past the hero, time runs evenly with the scroll
-    if (share > route.join) return FLIGHT[BEHIND][0] + (share - route.join) * route.beat;
-    var a = OFF, b = 1;
-    for (var i = 0; i < 18; i++) { var m = (a + b) / 2; if (scrolled(m) < share) a = m; else b = m; }
-    return b;
-  }
-
-  function layRoute() {
-    route = null;
-    flight.style.height = '';   // or its old height would count in the length of the page
-    if (!motion()) return;
-    var slim = upright.matches, W = root.clientWidth;
-    if (!slim || W !== across || Math.abs(innerHeight - tall) > tall * .25) { across = W; tall = innerHeight; }   // the address bar of a phone comes and goes: the path stays
-    var H = tall, up = scrollY, f = figure.getBoundingClientRect(), w = wall.getBoundingClientRect(), row = $('li', wall).offsetHeight;
-    var k = f.height / 1386, g = k / STAGE, x0 = (rtl ? f.right : W - f.left) - 684 * k, y0 = f.top + up + 131 * k, top = w.top + up;
-    var end = top + row * .53 - H * (slim ? .42 : .54), size = 36 * g;
-    var meet = top - end * scrolled(FLIGHT[BEHIND][0]);
-    var rows = FLIGHT.map(function (m, i) {
-      var r = m.slice(), y = m[2];
-      if (slim && r[3] > 1) r[3] = 1 + (r[3] - 1) * .34;
-      if (slim && i > 1 && i < BEHIND) {
-        r[1] = SLIM[i][0] * W; r[2] = Math.max(SLIM[i][1] * H, head.offsetHeight + size * r[3] * .7);
-      } else if (i < BEHIND) {
-        if (i > 1) r[3] = 1 + (r[3] - 1) * .62;
-        r[1] = x0; r[2] = y0 + (y - 179) * (y < 179 ? g : (meet - y0) / (342 - 179));
-        if (i > 1) clear(i, r, size, W, up - scrolled(m[0]) * end);
-        if (i > 1) r[2] = Math.max(r[2], head.offsetHeight + size * r[3] * .88);   // clear of the bar at the top
-        if (i === 3 || i === 4) { var lane = r[1] - size * r[3] * 1.1 - x0 - 75 * k; if (lane < 0) { r[3] = Math.max(i === 3 ? 1.05 : 1.4, r[3] + lane / size / 1.1); r[1] = Math.max(r[1] - lane / 2, x0 + 75 * k + size * r[3] * 1.1); } }   // where the words stand close to him it stays smaller, so it never comes back over his hand
-      } else {
-        r[1] = W * .46;
-        r[2] = meet;
-        if (!slim) clear(i, r, size, W, 0);
+      var w = b[j], m = i ? (w - before[j]) / (b[0] - before[0]) * dt : 0, n = i ? (after[j] - v) / (after[0] - a[0]) * dt : 0;
+      if (j === 3 || j && i > 1) {   // the size never swings past a moment, and once it is on its way neither does the path: it stays on the ground it was given
+        if ((w - v) * (v - before[j]) <= 0) m = 0;
+        if ((w - v) * (after[j] - w) <= 0) n = 0;
+        var lim = 3 * Math.abs(w - v); m = Math.max(-lim, Math.min(lim, m)); n = Math.max(-lim, Math.min(lim, n));
       }
-      if (i === 2) { r[1] = x0 + Math.cos(HELD.heading) * OUT * k; r[2] = y0 + Math.sin(HELD.heading) * OUT * k; r[3] = 1.04; }   // straight out of his fingers along its nose, and only then does it grow and turn
-      return r;
+      return (2 * ttt - 3 * tt + 1) * v + (ttt - 2 * tt + t) * m + (3 * tt - 2 * ttt) * w + (ttt - tt) * n;
     });
-    var t = FLIGHT[BEHIND][0], join = scrolled(t), beat = .002 / (scrolled(t + .001) - scrolled(t - .001)), last = root.scrollHeight - H, home;
-    var course = rows.slice(), at8 = rows[BEHIND], c8 = course[BEHIND], unit = 1;
-    home = landing(W, H, up, last, slim);
-    journey(W, H, up, w, size, join * end, home, at8).forEach(function (m) {   // m: scroll, x, y on the screen, size, roll, depth
-      var time = t + (m[0] / end - join) * beat;
-      rows.push([time].concat(m.slice(1)));
-      rows[rows.length - 1].rest = stay.length && (m[0] === stay[0] || m[0] === stay[1]);
-      course.push([time, c8[1] + (m[1] - at8[1]) / unit, c8[2] + (m[2] + m[0] - at8[2] - join * end) / unit, m[3], m[4], m[5]]);   // the nose follows the path over the page
-    });
-    route = { rows: rows, quiet: slim ? [rows[3][0], rows[5][0]] : [rows[BEHIND + 2][0], rows[BEHIND + 3][0]], course: course, slim: slim, end: end, join: join, beat: beat, far: home.s / end, foot: foot(), stay: stay.map(function (s) { return t + (s / end - join) * beat; }), near: H * .25 / end * beat, home: [t + (home.from / end - join) * beat, t + (home.s / end - join) * beat], gulp: H * .05 / end, drop: end / beat, k: k, g: g, x: x0, y: y0, size: size, half: Math.ceil(size * 3.5 * 1.7) };
-    flight.style.height = root.scrollHeight - (main.getBoundingClientRect().top + up) + 'px';
-    sky.style.position = slim ? 'sticky' : '';
-    route.dots = Math.min(devicePixelRatio || 1, 2);
-    var side = 2 * route.half * route.dots;
-    if (sky.width !== side) sky.width = sky.height = side;
-    sky.style.width = sky.style.height = 2 * route.half + 'px';
   }
 
-  /* On wide screens no word, button or figure may lie under it on the way to the logos. So it keeps to the bare ground between the photo and
-     the words of the hero, goes down between the title of the numbers and the figures, and passes the title of the logos on its empty side */
-  function clear(i, r, size, W, shift) {   // i: which row of FLIGHT, r: the row itself, shift: from this moment's place on the page to its place on the screen
-    var edge = function (q, far) {   // where the words of an element start, or end, counted from the side he sits on
-      return all(q).reduce(function (e, el) {
-        var t = document.createRange(), b; t.selectNodeContents(el); b = t.getBoundingClientRect();
-        return far ? Math.max(e, rtl ? b.right : W - b.left) : Math.min(e, rtl ? b.left : W - b.right);
-      }, far ? 0 : W);
-    };
-    var six = !$('.tally');   // the six-section page: from the hero straight down between the title of What I Do and the line beside it, then behind its panels
-    var words = edge('.hero h1 span,.hero h1 em,.hero .acts a,' + (six ? '.promise' : '.facts dt,.facts dd') + (i < 4 ? ',.role>span' : '')), facts = $(six ? '.hero .acts' : '.facts').getBoundingClientRect(), figures = $(six ? '.do .sec-top' : '.tally dl').getBoundingClientRect(), from = edge(six ? '.do .sec-top p' : '.tally dl', true), to = edge(six ? '.do h2' : '.tally h2'), lane = mix(from, to, six ? .5 : .56), low = six ? lane : edge('.brands h2') - size * 1.6, band = six ? wall.getBoundingClientRect().top - figures.bottom : $('.brands h2').getBoundingClientRect().top - figures.bottom;
-    if (six && i === 5) { r[3] = Math.min(r[3], (to - from) * .3 / size); r[1] = lane; r[2] = mix(facts.bottom, figures.top, .7) + shift; return; }
-    if (six && i === 6) { r[3] = Math.min(r[3], (to - from) * .3 / size); r[1] = lane; r[2] = mix(figures.top, figures.bottom, .3) + shift; return; }
-    if (i > 4) r[3] = Math.min(r[3], (to - from) * .38 / size);
-    if (i < 5) r[1] = mix(r[1], words - r[3] * size * (i < 4 ? 1.15 : 1.35), i === 2 ? .3 : 1);
-    else if (i === 5) { r[1] = mix(words, lane, .55); r[2] = mix(facts.bottom, figures.top, .6) + shift; }
-    else if (i === 6) { r[1] = lane; r[2] = figures.bottom + band * .2 + shift; }
-    else if (i === 7) { r[3] = Math.min(r[3], .95); r[1] = mix(lane, low, .9); r[2] = figures.bottom + band * .62 + shift; }
-    else r[1] = low;
-  }
-
-  /* After the hero: down behind the wall of logos, then from section to section to the end of the page. It crosses from side to side in the empty
-     band above each title and comes down in the margin, so it is never in front of a word; there the layer lies under the content */
-  function landing(W, H, up, last, slim) {   // the end of the way: the blue dot of the noon in his name at the foot. b: its place in the drawing. The answer is in pixels of the page
+  function timeAt(share) { return OFF + share * (1 - OFF); }   // the time of the flight at a share of the hero's scroll; past the hero it runs on evenly
+  function landing(W, H, up, last, slim) {   // the end of the way: the blue dot of the noon in his name at the foot. b: its place in the drawing
     var b = { x: 249, y: 194, width: 53, height: 53 }, q = name.getBoundingClientRect(), k = q.width / 1139, x = q.left + (b.x + b.width / 2 - 181) * k, y = q.top + up + (b.y + b.height / 2 - 171) * k;
     var above = (name.previousElementSibling.getBoundingClientRect().bottom + q.top) / 2 + up, s = Math.min(last - (slim ? 90 : 4), y - H * .42);   // a phone's address bar can take the last pixels of the scroll
     return { x: rtl ? x : W - x, y: y, size: b.width * k, above: above, s: s, from: Math.min(above - H * .8, s - H * .42) };
   }
-  function perch(W, r, edge, slim) {   // where it stands while the five steps go by: on the bare wall above the title. On a phone, where the title is under his face, between the title and the edge
-    var text = document.createRange(), box = $('.stage', method).getBoundingClientRect(), q;
-    text.selectNodeContents($('h2', method)); q = text.getBoundingClientRect();
-    var from = rtl ? q.left : W - q.right, top = q.top - box.top;
-    if (slim) return { x: Math.max(edge, from / 2), y: top + q.height * .4, size: 1 };
-    return { x: from + q.width / 2, y: Math.max(head.offsetHeight + r * 1.5, top - r * (track ? 2.35 : 1.9)), size: 1.25, over: orbit ? $('.round', method).getBoundingClientRect().top - box.top - r * .8 : Math.max(head.offsetHeight + r * 1.5, top - r * 2.35) };
+  function bands(up) {   // the empty strips that run right across the page, and the narrowest margin beside the words
+    var W = root.clientWidth, list = [], out = [], foot = 0, margin = W;
+    all('main *,.contact *').forEach(function (e) {
+      if (e.closest('.flight,.how,.sign,dialog,.hero') || !e.matches('img,svg,video,a,button') && ![].some.call(e.childNodes, function (n) { return n.nodeType === 3 && n.data.trim(); })) return;
+      var b = e.getBoundingClientRect();
+      if (b.width < 2 || b.height < 2) return;
+      list.push([b.top + up, b.bottom + up]);
+      if (!e.closest('ul') && b.left > 0) margin = Math.min(margin, b.left, W - b.right > 0 ? W - b.right : margin);
+    });
+    var m = method.getBoundingClientRect(), a = $('.hero .acts').getBoundingClientRect();
+    list.push([0, a.bottom + up], [m.top + up, m.bottom + up]);
+    list.sort(function (a, b) { return a[0] - b[0]; }).forEach(function (b) {
+      if (b[0] - foot > 40) out.push({ y: (foot + b[0]) / 2, h: b[0] - foot });
+      foot = Math.max(foot, b[1]);
+    });
+    return { list: out, margin: margin };
   }
-  var name = $('.sign'), CRUISE = .64, over = [0, 0], stay = [], main = hero.parentNode, stops = all('.brands ~ section,.do ~ section').concat($('.contact'));
-  function journey(W, H, up, w, size, s8, home, from) {
-    var slim = upright.matches, inner = $('.feats .sec-head,.sec-top').getBoundingClientRect(), room = Math.min(inner.left, W - inner.right);
-    var big = Math.min(CRUISE, room * .74 / size), r = size * big;   // on a phone it shrinks to fit the margin
-    var edge = Math.max(slim ? r * .66 : r * .95, room / 2), last = home.from, out = [], gaps = [], film = -1, before = w.bottom + up;
-    var held = method && getComputedStyle($('.stage', method)).position === 'sticky';   // on an upright screen the five steps scroll by like any other section
-    stops.forEach(function (el) {
-      var title = $('h2', el).getBoundingClientRect(), box = el.getBoundingClientRect(), above = el.previousElementSibling;
-      if (el.matches('.contact')) above = stops[stops.length - 2];
-      var foot = (above === method ? above : above.lastElementChild).getBoundingClientRect().bottom + up, y = (el === method ? box.top : title.top) + up, g = foot < y ? (foot + y) / 2 : y - 40;
-      if (g - before > H * .62 || el === method && held) { if (el === method && held) { film = gaps.length; g = y; } gaps.push(g); before = g; }
-    });
-    // behind the logos: a slow S from one side to the other
-    var right = film % 2 === 0;   // so that beside the photo of the five steps it comes down on the side away from him
-    var cols = getComputedStyle(wall).gridTemplateColumns.split(' ').length, gap = parseFloat(getComputedStyle(wall).columnGap), tile = (w.width + gap) / cols, side = right ? W - edge : edge;
-    var title = $('h2', stops[0]).getBoundingClientRect().top + up, line = function (n) { return (W - w.width - gap) / 2 + tile * n; };
-    // [place on the page, x, y on the screen, size, roll]: over the line between two columns and a little larger, so it shows on both sides of a logo
-    [[w.top + up + w.height * .36, line(1), .655, slim ? 1.3 : 1.1, -318], [w.bottom + up - w.height * .1, line(right ? cols - 1 : 1) - (right ? 0 : tile * .2), .675, slim ? 1.3 : 1.1, -345], [title - H * .06, side, .69, big, -360]].forEach(function (q) {
-      out.push([q[0] - q[2] * H, q[1], q[2] * H, q[3], q[4], -.1]);
-    });
-    stay = [];
-    gaps.forEach(function (g, i) {
-      if (i === film) {   // the photo of the five steps is pinned to the screen. It flies in over the wall, stands still by the title, nose down, for all five, then goes over the ring to the edge and on down
-        var spot = perch(W, r, edge, slim), end = g + method.offsetHeight - H, far = right ? edge : W - edge;
-        stay = [g, end];
-        out.push([g - H * .72, W - far, H * .72 - r * .3, big, -384, .06]);
-        out.push([g, spot.x, spot.y, spot.size * big, -376, .06]);
-        out.push([end, spot.x, spot.y, spot.size * big, -376, .06]);
-        if (!slim) out.push([end + H * .08, mix(spot.x, far, .36), spot.over - H * .08, big, -368, .1]);   // above the words of the ring
-        out.push([end + H * .2, far, slim ? spot.y - H * .1 : spot.over - H * .17, big, -360, .04]);
-        over = [g - H * .72, end + H * .5];   // there it flies in front
-        right = !right;
-        return;
+  function choose(list, from, H, odd, whole) {   // which bands it crosses, about one to a screen. odd: how many, so that it comes out on the right side; whole: the last one must be among them
+    var best = [], done = null;
+    list.forEach(function (b, i) {
+      best[i] = [null, null];
+      for (var j = -1; j < i; j++) for (var n = 0; n < 2; n++) {
+        var was = j < 0 ? (n ? null : { cost: 0, way: [] }) : best[j][n], d = (b.y - (j < 0 ? from : list[j].y)) / H;
+        if (!was || d < .3) continue;
+        var cost = was.cost + (d - .85) * (d - .85) + (d < .55 ? .5 : 0) + 6 / b.h, side = 1 - n;
+        if (!best[i][side] || cost < best[i][side].cost) best[i][side] = { cost: cost, way: was.way.concat(b) };
       }
-      var late = i && i - 1 === film ? .22 : 0;   // just out of the photo it has the whole screen to come down first
-      var a = right ? W - edge : edge, b = W - a, turn = right ? 1 : -1, s1 = Math.min(g - H * (.72 - late), last), s2 = Math.min(g - H * (.3 - late * .45), last), next = i < gaps.length - 1 ? gaps[i + 1] - H * .72 : last;
-      out.push([s1, a, g - s1 - r * .3, big, -360 + 24 * turn, .06]);
-      out.push([(s1 + s2) / 2, W / 2, g - (s1 + s2) / 2, big * (slim ? 1.5 : 1.12), -360 - 10 * turn, .16]);
-      out.push([s2, b, g - s2 + r * .3, big, -360 - 26 * turn, .06]);
-      var leg = next - s2, n = Math.floor(leg / (H * .8)), into = (right ? 1 : -1) * Math.max(slim ? 0 : 3, Math.min(edge * .8, 2 * edge - r * .9 - edge));
-      for (var j = 1; j <= n; j++) out.push([s2 + leg * j / (n + 1), b + (j % 2 ? into : 0), mix(H * .3, H * .72, j / (n + 1)), big, -360 + (j % 2 ? 16 : -16), .02]);
-      right = !right;
+      best[i].forEach(function (o, n) {
+        if (!o || whole && i < list.length - 1 || odd !== null && n !== odd) return;
+        var all = o.cost + (whole ? 0 : Math.pow(Math.max(0, (list[list.length - 1].y - b.y) / H - .3), 2));
+        if (!done || all < done.cost) done = { cost: all, way: o.way };
+      });
     });
-    // across the space above the name, then down into the dot, smaller and smaller; the dot lies over it and closes
-    var x = right ? W - edge : edge, back = Math.sign(x - home.x) || 1, s1 = mix(last, home.s, .56), s2 = mix(last, home.s, .82), aim = Math.min(home.above, home.y - home.size);
-    out.push([last, x, Math.min(aim, last + H * .74) - last, big, -360 + 20 * back, .06]);
-    out.push([s1, home.x + back * home.size * 1.7, aim - s1, big, -360 + 14 * back, .1]);
-    out.push([s2, home.x + back * home.size * .2, mix(aim, home.y, .45) - s2, big * .66, -360, 0]);
-    out.push([home.s, home.x, home.y - home.s, .03, -360, 0]);
-    return out.filter(function (m, i) { return !i || m[0] > out[i - 1][0] + 1; });
+    return done ? done.way : whole ? list.slice(-1) : [];
+  }
+  /* Past the hero: down the margins, across the page in the empty strips between the blocks, beside him at the chessboard while the five steps go by, and
+     into the dot of his name. right: the side it leaves the hero on. A row: scroll, x, y on the page, size, roll, depth. The chess screen stands still for
+     a while (pin): its length is folded out of the heights here and put back in fly() */
+  function journey(W, H, up, size, start, right) {
+    var slim = upright.matches, box = $('.stage', method), g = method.getBoundingClientRect().top + up, still = getComputedStyle(box).position === 'sticky', high = box.offsetHeight, hold = still ? method.offsetHeight - high : 0;
+    var fold = function (y) { return y > g + 1 ? y - hold : y; }, open = function (s) { return s > g ? s + hold : s; };
+    var strips = bands(up), room = strips.margin, r = Math.max(12.5, Math.min(room * .6, H * .045, size * .64)), big = r / size, edge = Math.min(room * (slim ? .42 : .5), r * 2.6);
+    var home = landing(W, H, up, root.scrollHeight - H, slim), rows = [], at = right ? W - edge : edge;
+    var add = function (s, x, y, k, roll, depth) { rows.push([s, x, y, k, roll, depth === undefined ? .06 : depth]); };
+    add(slim ? start + H * .16 : start, at, slim ? start + H * .56 : start + H * .42, big, -330);
+    var cross = function (b, late) {   // from one margin to the other inside one strip; in the middle it comes a little closer
+      var y = fold(b.y), to = W - at, turn = at > to ? 1 : -1, near = Math.max(big, Math.min(b.h * .42 / size, big * 1.7)), dip = Math.min(b.h * .16, r * .5), s0 = y - H * .72, s2 = y - H * .32, prev = rows[rows.length - 1];
+      s0 = Math.min(Math.max(s0, (prev[0] > g ? prev[0] - hold : prev[0]) + H * .08), s2 - H * .16);
+      var leg = open(s0) - prev[0], n = Math.floor(leg / (H * .7)), sway = Math.min(room - r * 1.8, r * 1.4) * (at > to ? -1 : 1);
+      if (sway * (at > to ? -1 : 1) > 3) for (var j = 1; j <= n; j++) add(prev[0] + leg * j / (n + 1), at + (j % 2 ? sway : 0), mix(prev[2], y - dip, j / (n + 1)), big, -360 + (j % 2 ? 16 : -16), .02);
+      add(open(s0), at, y - dip, big, -360 + 24 * turn);
+      add(open((s0 + s2) / 2), W / 2, y, near, -360 - 10 * turn, .16);
+      add(open(s2), to, y + dip, big, -360 - 26 * turn);
+      add(open(s2 + H * .13), to, y + H * .17, big, -360 - 10 * turn, .02);   // and down again at once, so it never slips under the menu
+      at = to;
+    };
+    var first = strips.list.filter(function (b) { return b.y < g && b.y - H * .3 > start; }), rest = strips.list.filter(function (b) { return b.y > g + high && b.y - H * .3 < home.from; });
+    choose(first, start + H * .42, H, right ? 1 : 0, true).forEach(cross);
+    // he sits on the far side; it comes down on the bare wall and keeps the pointer company
+    var line = document.createRange(), t = $('.how-t'), q, p, top = box.getBoundingClientRect().top;
+    line.selectNodeContents($('h2', t)); q = line.getBoundingClientRect(); p = $('p', t).getBoundingClientRect();
+    line.selectNodeContents($('p', t)); p = line.getBoundingClientRect();
+    var from = Math.min(rtl ? q.left : W - q.right, rtl ? p.left : W - p.right), to = rtl ? q.right : W - q.left;
+    if (still && getComputedStyle(t).textAlign === 'center') {   // the title stands in the middle, above his head: the wall beside his face
+      var x = Math.max(edge, from * .52), y = p.bottom - top + H * .035, wide = Math.min(from * .3, W * .07) / size;
+      add(g - H * .02, x, g + y, wide, -372);
+      add(g + hold * .33, x * 1.22, g + y + H * .045, wide * 1.1, -350, .12);
+      add(g + hold * .66, x * .84, g + y + H * .095, wide, -374);
+      add(g + hold, x, g + y + H * .15, wide, -352);
+      add(open(g + H * .22), edge * .85, g + H * .66, big * .85, -360); add(open(g + H * .5), edge * .85, g + high, big * .85, -360);
+    } else if (still) {   // over the title, from his side outwards, step by step with the pointer
+      var bar = head.offsetHeight, ends = track.getBoundingClientRect(), out = Math.max(edge, rtl ? ends.left : W - ends.right), high1 = (bar + q.top - top) / 2, k = Math.min((q.top - top - bar) * .3 / size, big * 1.5);
+      add(g - H * .04, mix(out, to, .8), g + high1 + r * .2, k, -340, .12);
+      add(g + hold * .1, mix(out, to, .72), g + high1, k * 1.1, -352, .12);
+      add(g + hold * .5, mix(out, to, .42), g + high1 - r * .3, k, -372, .1);
+      add(g + hold * .9, mix(out, to, .1), g + high1 + r * .1, k, -350, .08);
+      add(open(g + H * .12), edge, g + H * .5, big, -366); add(open(g + H * .4), edge, g + H * .92, big, -360);
+    } else { add(g + H * .1, edge, g + H * .5, big, -350); add(g + high - H * .5, edge, g + high, big, -366); }
+    at = edge;
+    choose(rest, g + high + hold, H, home.x < W / 2 ? 0 : 1, false).forEach(cross);
+    // across the space above the name, then down into the dot, smaller and smaller; the dot closes over it
+    var back = at > home.x ? 1 : -1, over = Math.min(home.above, home.y - home.size), s1 = mix(home.from, home.s, .56), s2 = mix(home.from, home.s, .82), f = function (y) { return y - hold; };
+    add(home.from, at, f(Math.min(over, home.from + H * .56)), big, -360 + 20 * back);
+    add(mix(home.from, s1, .6), at, f(over - r * .3), big, -360 + 24 * back);
+    add(s1, home.x + back * home.size * 1.7, f(over), big, -360 + 14 * back, .1);
+    add(s2, home.x + back * home.size * .2, f(mix(over, home.y, .45)), big * .66, -360, 0);
+    add(home.s, home.x, f(home.y), .03, -360, 0);
+    return { rows: rows, end: home.s, pin: { top: g, high: high, hold: hold } };
+  }
+  function layRoute() {
+    route = null;
+    if (!motion()) return;
+    var slim = upright.matches, W = root.clientWidth, H = innerHeight, up = scrollY, f = figure.getBoundingClientRect();
+    var k = f.height / 1386, g = k / STAGE, x0 = (rtl ? f.right : W - f.left) - 684 * k, y0 = f.top + up + 131 * k, size = 36 * g;
+    var out = [.1, x0 + Math.cos(HELD.heading) * OUT * k, y0 + Math.sin(HELD.heading) * OUT * k * .7, 1.04, 22, .3];   // out of his fingers along its nose, and only then does it grow and turn
+    var box = function (el) { var r = document.createRange(), b; r.selectNodeContents(el); b = r.getBoundingClientRect(); return { from: rtl ? b.left : W - b.right, top: b.top + up, bottom: b.bottom + up }; };
+    var start = [[0, x0, y0, 1, 32, .08], [OFF, x0, y0, 1, 32, .08], out], rows, end;
+    if (slim) {   // the photo stands above the words: the whole flight stays over the photo, beside him and over the chair
+      var foot = $('.role').getBoundingClientRect().top + up, near = Math.min(3, W * .27 / size), side = W - size * 1.1, low = foot - y0;
+      rows = start.concat([
+        [.26, Math.min(out[1] + size * .7, side), y0 + low * .1, 1.15, -5, .38], [.43, Math.min(out[1] + size * .5, side), y0 + low * .32, 1.6, -40, .45],
+        [.6, W * .56, y0 + low * .57, near, -72, .42], [.78, W * .27, y0 + low * .6, near * .5, -190, .1], [.93, W * .04, y0 + low * .84, 14 / size, -290, .08]   // across his knees, close to the reader, and on to the edge
+      ]);
+      end = Math.min(foot - H * .3, H * .5);
+    } else {
+      var lines = all('.hero h1 span,.hero h1 em').map(box), role = box($('.role')), say = box($('.promise')), acts = $('.hero .acts').getBoundingClientRect(), title = $('.do .sec-top').getBoundingClientRect();
+      var words = Math.min.apply(0, lines.map(function (b) { return b.from; })), text = Math.min(say.from, rtl ? acts.left : W - acts.right, lines[lines.length - 1].from);
+      var band = { top: acts.bottom + up, bottom: title.top + up }, room = band.bottom - band.top, mid = mix(band.top, band.bottom, .5);
+      var big = Math.max(1.5, Math.min(3.5, room * .74 / size, W * .15 / size)), lane = Math.max(1, Math.min((words - x0) * .36 / size, 1.35)), wide = Math.max(1, Math.min((text - x0) * .3 / size, 1.9));
+      var a = Math.min(words, text) - lane * size * 1.2, b = text - wide * size * 1.35 - W * .01;
+      rows = start.concat([
+        [.16, mix(out[1], a, .6), y0 + size * 1.3, mix(1.04, lane, .4), 8, .34], [.24, a, mix(y0, lines[1].bottom, .72), lane, -10, .38],
+        [.4, b, say.top, wide, -40, .45],
+        [.6, mix(b, W * .66, .5), mid, big, -72, .42],
+        [.8, W * .79, mid + room * .04, big * .55, -200, .1]
+      ]);
+      end = mid - H * .4;
+    }
+    var way = journey(W, H, up, size, end, slim ? 0 : 1);
+    rows = rows.concat(way.rows.map(function (m) { return [timeAt(m[0] / end)].concat(m.slice(1)); })).filter(function (m, i, all) { return !i || m[0] > all[i - 1][0] + .004; });
+    route = { rows: rows, end: end, far: way.end / end, gulp: H * .05 / end, pin: way.pin, foot: root.scrollHeight, k: k, g: g, x: x0, y: y0, size: size, half: Math.ceil(size * Math.max.apply(0, rows.map(function (r) { return r[3]; })) * 1.75), dots: Math.min(devicePixelRatio || 1, 2) };
+    flight.style.height = name.getBoundingClientRect().bottom - main.getBoundingClientRect().top + 'px';
+    var width = 2 * route.half * route.dots;
+    if (sky.width !== width) sky.width = sky.height = width;
+    sky.style.width = sky.style.height = 2 * route.half + 'px';
   }
 
   function layer(img, x, y, alpha) {   // a piece of the photo; all pieces share one box, with the hand's point at 96,55
@@ -276,9 +256,9 @@
     pen.save(); pen.globalAlpha = alpha; pen.translate(x, y); pen.scale(-k, k);
     pen.drawImage(img, -96, -55, 196, 110); pen.restore();
   }
-  function drawPlane(p, at, scroll) {
-    var a = sample(route.course, p + .003), b = sample(route.course, Math.max(p - .003, 0)), size = route.size * at[3], gone = Math.hypot(at[1] - route.x, scroll + at[2] - route.y) / route.k;
-    var grip = 1 - rise(.1, .17, p), k = route.k, heading = mix(Math.atan2(a[2] - b[2], a[1] - b[1]), HELD.heading, grip);
+  function drawPlane(p, at) {
+    var a = sample(route.rows, p + .003), b = sample(route.rows, Math.max(p - .003, 0)), size = route.size * at[3], gone = Math.hypot(at[1] - route.x, at[2] - route.y) / route.k;
+    var grip = 1 - rise(.09, .15, p), k = route.k, heading = mix(Math.atan2(a[2] - b[2], a[1] - b[1]), HELD.heading, grip);
     // the nose follows the path; banking is a roll around the line from nose to tail
     var f = unit3([Math.cos(heading), Math.sin(heading), mix(at[5], HELD.depth, grip)]), s = unit3(cross([0, 0, 1], f)), n = unit3(cross(f, s)), roll = mix(at[4], HELD.roll, grip) * Math.PI / 180;
     var wing = blend(s, Math.cos(roll), n, Math.sin(roll)), normal = blend(n, Math.cos(roll), s, -Math.sin(roll)), light = unit3([-.42, -.68, 1]);
@@ -302,7 +282,7 @@
       [-1, 1].forEach(function (side) {
         var dx = -Math.cos(heading) * size * .65 - Math.sin(heading) * size * .24 * side, dy = -Math.sin(heading) * size * .65 + Math.cos(heading) * size * .24 * side;
         for (var i = 1; i < 10; i++) {
-          var u = sample(route.rows, p - .0013 * i, route.drop), v = sample(route.rows, p - .0013 * (i + 1), route.drop);
+          var u = sample(route.rows, p - .0013 * i), v = sample(route.rows, p - .0013 * (i + 1));
           pen.strokeStyle = 'rgba(217,197,168,' + (streak * (1 - i / 10)).toFixed(3) + ')';
           pen.beginPath(); pen.moveTo(u[1] - at[1] + dx, u[2] - at[2] + dy); pen.lineTo(v[1] - at[1] + dx, v[2] - at[2] + dy); pen.stroke();
         }
@@ -314,59 +294,38 @@
       pen.fillStyle = pen.strokeStyle = face.ink; pen.fill(); pen.stroke();
     });
     pen.globalAlpha = 1;
-    if (p < FLIGHT[2][0]) {   // the thumb stays over the airplane until it has slipped out
-      var hx = route.x - at[1], hy = route.y - at[2] - scroll;
+    if (p < route.rows[2][0]) {   // the thumb stays over the airplane until it has slipped out
+      var hx = route.x - at[1], hy = route.y - at[2];
       layer(shade, hx, hy, clamp(1 - gone / 22)); layer(thumb, hx, hy, 1 - clamp((gone - 125) / 40));
     }
   }
-  function chase(to, dt) {   // phones: a soft spring behind the finger, with a top speed
-    var top = .62 + Math.max(0, Math.abs(to - air) - .5) * 6;   // shares a second; quicker when the reader is far ahead
-    for (var n = Math.ceil(dt / .008), h = dt / n; n--;) {
-      pace = Math.max(-top, Math.min(top, pace + (100 * (to - air) - 20 * pace) * h));
-      air = Math.max(0, Math.min(route.far, air + pace * h));
-    }
-    if (Math.abs(to - air) < .0004 && Math.abs(pace) < .02) { air = to; pace = 0; }
-  }
   function fly(now) {
-    var ready = route && pieces.every(function (i) { return i.complete && i.naturalWidth; });
-    var to = ready ? Math.max(0, Math.min(route.far, scrollY / route.end)) : 0;
-    if (ready && !aired) { aired = true; if (to > 1) air = to; }   // opened further down the page: it is already there
-    if (ready && route.slim) chase(to, clamp((now - flownAt) / 50) * .05 + .001);
-    else air = ready ? air + (to - air) * (1 - Math.exp(-Math.min(now - flownAt, 50) / 90)) : 0;
-    if (!(ready && route.slim) && Math.abs(to - air) < .0004) air = to;
+    var ready = route && pieces.every(function (i) { return i.complete && i.naturalWidth; }), to = ready ? Math.max(0, Math.min(route.far, scrollY / route.end)) : 0;
+    if (ready && !aired) { aired = true; if (to > 1.5) air = to; }   // opened further down the page: it is already there
+    var lag = Math.min(now - flownAt, 50), step = (to - air) * (1 - Math.exp(-lag / 120)), top = air > .95 ? 9 : lag / 1000 * (.95 + Math.max(0, Math.abs(to - air) - .6) * 7);   // it follows the scroll softly and has a top speed, so a flick of the finger still shows the whole turn out of his hand; after that it keeps up
+    air = ready ? air + Math.max(-top, Math.min(top, step)) : 0;
+    if (Math.abs(to - air) < .0005) air = to;
     flownAt = now;
     root.classList.toggle('aloft', air > 0);
     if (ready) {
       sky.style.visibility = air < route.far ? 'visible' : 'hidden';   // it has gone into the dot
       name.style.setProperty('--gulp', (1 + .2 * Math.sin(Math.PI * clamp((air - route.far) / route.gulp + 1))).toFixed(3));   // which swells a little as it closes
     }
-    var beat = clamp((now - tickAt) / 460), tick = 0;
     if (air > 0 && ready) {
-      flight.classList.toggle('under', air > route.join * 1.12 && !(air * route.end > over[0] && air * route.end < over[1]));   // over the words in the hero, under everything from the logos on
-      var p = timeAt(air), at = sample(route.rows, p, route.drop), scroll = air * route.end;
-      sky.style.opacity = mix(1, CALM, rise(route.quiet[0], route.quiet[1], p)).toFixed(3);   // out from behind the logos, on a phone once it is past the photo, it eases back, so the reader's eye stays on the figures
-      var free = route.slim ? rise(.066, .115, p) * (1 - rise(route.home[0], mix(route.home[0], route.home[1], .7), p)) : 0;   // on a phone: 0 = on the page, with his hand or at his name; 1 = on the screen
-      if (route.stay.length) {   // by the title it belongs to the screen, so no scroll can shake it; each new step gives it one small tick down and back
-        var by = rise(route.stay[0] - route.near, route.stay[0], p) * (1 - rise(route.stay[1], route.stay[1] + route.near * .6, p));
-        free = Math.max(free, by);
-        tick = by * tall * .02 * (beat < .3 ? ease(beat / .3) : 1 - ease((beat - .3) / .7));
-        if (!route.slim) sky.style.position = by ? 'sticky' : '';
-      }
-      if (route.slim || free) { scroll = (scroll - scrollY) * (1 - free); drawPlane(p, at, scroll + scrollY); }
-      else drawPlane(p, at, scroll);
-      sky.style.transform = 'translate(' + (at[1] - route.half).toFixed(2) + 'px,' + (at[2] + scroll + tick - route.half).toFixed(2) + 'px)';
+      var p = timeAt(air), at = sample(route.rows, p), pin = route.pin, shift = at[2] <= pin.top ? 0 : at[2] > pin.top + pin.high ? pin.hold : Math.max(0, Math.min(pin.hold, scrollY - pin.top));
+      drawPlane(p, at);
+      sky.style.transform = 'translate(' + (at[1] - route.half).toFixed(2) + 'px,' + (at[2] + shift - route.half - main.getBoundingClientRect().top - scrollY).toFixed(2) + 'px)';
     }
-    if ((air !== to || beat < 1) && motion()) requestAnimationFrame(fly); else flying = false;
+    if (air !== to && motion()) requestAnimationFrame(fly); else flying = false;
   }
-  function foot() { var c = $('.contact'); return c.offsetTop + c.offsetHeight; }
   function launch() {
     if (flying) return;
-    if (route && Math.abs(foot() - route.foot) > 1) layRoute();   // the page changed length since the route was laid
+    if (route && Math.abs(root.scrollHeight - route.foot) > 1) layRoute();   // the page changed length since the route was laid
     flying = true; flownAt = performance.now() - 16; requestAnimationFrame(fly);
   }
 
   /* ---- Method: five steps over one photo, a ring of words turns with the scroll ---- */
-  var method = $('.method,.how'), track = $('.how .line'), steps = all('.steps li,.flow li'), bars = all('.bars button'), orbit = $('.orbit textPath'), words = all('.orbit tspan'), stage = -1, turnAt = 0, turning = false;
+  var steps = all('.steps li,.flow li'), bars = all('.bars button'), orbit = $('.orbit textPath'), words = all('.orbit tspan'), stage = -1, turnAt = 0, turning = false;
   function turn() {
     var to = through(method) * 1500;
     turnAt += (to - turnAt) * 0.14;
@@ -391,7 +350,6 @@
     track.style.setProperty('--p', spot.toFixed(4));
     var i = Math.floor(spot * (steps.length - 1) + .04);
     if (i !== stage) {
-      if (stage >= 0 && route && stay.length) { tickAt = performance.now(); launch(); }
       stage = i;
       steps.forEach(function (li, k) { li.classList.toggle('on', k <= i); li.classList.toggle('here', k === i); });
     }
@@ -415,13 +373,12 @@
     head.classList.toggle('solid', scrollY > 40);
     wake();
     if (!motion()) return;
-    if (route && (air > 0 || scrollY > 0) && !(air === 1 && scrollY >= route.end)) launch();
+    if (route && air !== Math.max(0, Math.min(route.far, scrollY / route.end))) launch();
     if (track) { if (seen(method)) trace(); }
     else if (seen(method)) {
       var p = through(method) * steps.length, i = Math.min(steps.length - 1, Math.floor(p)), f = p - i;
       bars.forEach(function (b, k) { b.style.setProperty('--p', k < i ? 1 : k === i ? clamp(f) : 0); });
-      if (i !== stage) {   // the title, the label and the word on the ring change together, and the airplane ticks
-        if (stage >= 0 && route) { tickAt = performance.now(); launch(); }
+      if (i !== stage) {   // the title, the label and the word on the ring change together
         stage = i;
         steps.forEach(function (li, k) { li.classList.toggle('on', k === i); });
         words.forEach(function (w, k) { w.classList.toggle('on', k % steps.length === i); });
@@ -815,6 +772,6 @@
   addEventListener('scroll', queue, { passive: true });
   addEventListener('resize', setup);
   pieces.forEach(function (i) { if (!i.complete) i.addEventListener('load', launch); });
-  var fit = new ResizeObserver(function () { layRoute(); launch(); }); fit.observe(hero.parentNode); fit.observe($('.contact'));   // the hero grows when the fonts arrive
+  var fit = new ResizeObserver(function () { layRoute(); launch(); }); fit.observe(hero.parentNode);   // the hero grows when the fonts arrive
   calm.addEventListener('change', setup);
 })();
