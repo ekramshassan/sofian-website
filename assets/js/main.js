@@ -102,6 +102,7 @@
   var flight = $('.flight'), sky = $('canvas', flight), pen = sky.getContext('2d'), figure = $('.portrait'), pieces = all('.portrait img,.flight img');
   var held = $('.held', flight), shade = $('.shade', flight), thumb = $('.thumb', flight);
   var HELD = { heading: -.382, depth: -.561, roll: 56.5, x: 4, y: -8.9 };   // the pose that covers the airplane of the photo, so the exchange in his hand is not seen
+  var OUT = 175;   // how far it slides, in pixels of the photo, before it is clear of his hand
   var route = null, air = 0, pace = 0, tall = 0, across = 0, flying = false, flownAt = 0, aired = false, tickAt = -1e4;
 
   function rise(a, b, p) { return ease((p - a) / (b - a)); }
@@ -155,11 +156,13 @@
         r[1] = x0; r[2] = y0 + (y - 179) * (y < 179 ? g : (meet - y0) / (342 - 179));
         if (i > 1) clear(i, r, size, W, up - scrolled(m[0]) * end);
         if (i > 1) r[2] = Math.max(r[2], head.offsetHeight + size * r[3] * .88);   // clear of the bar at the top
+        if (i === 3 || i === 4) { var lane = r[1] - size * r[3] * 1.1 - x0 - 75 * k; if (lane < 0) { r[3] = Math.max(i === 3 ? 1.05 : 1.4, r[3] + lane / size / 1.1); r[1] = Math.max(r[1] - lane / 2, x0 + 75 * k + size * r[3] * 1.1); } }   // where the words stand close to him it stays smaller, so it never comes back over his hand
       } else {
         r[1] = W * .46;
         r[2] = meet;
         if (!slim) clear(i, r, size, W, 0);
       }
+      if (i === 2) { r[1] = x0 + Math.cos(HELD.heading) * OUT * k; r[2] = y0 + Math.sin(HELD.heading) * OUT * k; r[3] = 1.04; }   // straight out of his fingers along its nose, and only then does it grow and turn
       return r;
     });
     var t = FLIGHT[BEHIND][0], join = scrolled(t), beat = .002 / (scrolled(t + .001) - scrolled(t - .001)), last = root.scrollHeight - H, home;
@@ -223,7 +226,7 @@
     stops.forEach(function (el) {
       var title = $('h2', el).getBoundingClientRect(), box = el.getBoundingClientRect(), above = el.previousElementSibling;
       if (el.matches('.contact')) above = stops[stops.length - 2];
-      var foot = (above === method ? above : above.lastElementChild).getBoundingClientRect().bottom + up, y = (el === method || el.matches('.how') ? box.top : title.top) + up, g = foot < y ? (foot + y) / 2 : y - 40;
+      var foot = (above === method ? above : above.lastElementChild).getBoundingClientRect().bottom + up, y = (el === method ? box.top : title.top) + up, g = foot < y ? (foot + y) / 2 : y - 40;
       if (g - before > H * .62 || el === method) { if (el === method) { film = gaps.length; g = y; } gaps.push(g); before = g; }
     });
     // behind the logos: a slow S from one side to the other
@@ -274,7 +277,7 @@
   }
   function drawPlane(p, at, scroll) {
     var a = sample(route.course, p + .003), b = sample(route.course, Math.max(p - .003, 0)), size = route.size * at[3], gone = Math.hypot(at[1] - route.x, scroll + at[2] - route.y) / route.k;
-    var grip = 1 - rise(.072, .14, p), k = route.k, heading = mix(Math.atan2(a[2] - b[2], a[1] - b[1]), HELD.heading, grip);
+    var grip = 1 - rise(.1, .17, p), k = route.k, heading = mix(Math.atan2(a[2] - b[2], a[1] - b[1]), HELD.heading, grip);
     // the nose follows the path; banking is a roll around the line from nose to tail
     var f = unit3([Math.cos(heading), Math.sin(heading), mix(at[5], HELD.depth, grip)]), s = unit3(cross([0, 0, 1], f)), n = unit3(cross(f, s)), roll = mix(at[4], HELD.roll, grip) * Math.PI / 180;
     var wing = blend(s, Math.cos(roll), n, Math.sin(roll)), normal = blend(n, Math.cos(roll), s, -Math.sin(roll)), light = unit3([-.42, -.68, 1]);
@@ -310,9 +313,9 @@
       pen.fillStyle = pen.strokeStyle = face.ink; pen.fill(); pen.stroke();
     });
     pen.globalAlpha = 1;
-    if (gone < 200) {   // the thumb stays over the airplane until it has slipped out
+    if (p < FLIGHT[2][0]) {   // the thumb stays over the airplane until it has slipped out
       var hx = route.x - at[1], hy = route.y - at[2] - scroll;
-      layer(shade, hx, hy, clamp(1 - gone / 22)); layer(thumb, hx, hy, 1);
+      layer(shade, hx, hy, clamp(1 - gone / 22)); layer(thumb, hx, hy, 1 - clamp((gone - 125) / 40));
     }
   }
   function chase(to, dt) {   // phones: a soft spring behind the finger, with a top speed
