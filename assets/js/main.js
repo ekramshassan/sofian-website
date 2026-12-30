@@ -79,6 +79,7 @@
      the hand, the edge of the words and the empty band under the buttons. The path belongs to the page, not to the screen, so no speed of
      scrolling can carry it over the text.
      A row of the route is one moment: time, x (from the side he sits on), y on the page, size, roll in degrees, nose towards (+) or away from (-) the reader */
+  var CALM = .4, shaking = false;   // its strength once it is past the hero
   var OFF = .065, STAGE = 720 / 1872;   // time it leaves the hand, size of the photo on the reference's stage
   var PAPER = [   // a folded dart: corners as nose, height, wing; colour of the sheet
     { v: [[1.13, 0, 0], [-.86, .07, -.78], [-.56, 0, -.065]], c: [211, 190, 161] },
@@ -181,25 +182,20 @@
     };
     var first = strips.list.filter(function (b) { return b.y < g && b.y - H * .3 > start; }), rest = strips.list.filter(function (b) { return b.y > g + high && b.y - H * .3 < home.from; });
     choose(first, start + H * .42, H, right ? 1 : 0, true).forEach(cross);
-    // he sits on the far side; it comes down on the bare wall and keeps the pointer company
-    var line = document.createRange(), t = $('.how-t'), q, p, top = box.getBoundingClientRect().top;
-    line.selectNodeContents($('h2', t)); q = line.getBoundingClientRect(); p = $('p', t).getBoundingClientRect();
-    line.selectNodeContents($('p', t)); p = line.getBoundingClientRect();
-    var from = Math.min(rtl ? q.left : W - q.right, rtl ? p.left : W - p.right), to = rtl ? q.right : W - q.left;
-    if (still && getComputedStyle(t).textAlign === 'center') {   // the title stands in the middle, above his head: the wall beside his face
-      var x = Math.max(edge, from * .52), y = p.bottom - top + H * .035, wide = Math.min(from * .3, W * .07) / size;
-      add(g - H * .02, x, g + y, wide, -372);
-      add(g + hold * .33, x * 1.22, g + y + H * .045, wide * 1.1, -350, .12);
-      add(g + hold * .66, x * .84, g + y + H * .095, wide, -374);
-      add(g + hold, x, g + y + H * .15, wide, -352);
-      add(open(g + H * .22), edge * .85, g + H * .66, big * .85, -360); add(open(g + H * .5), edge * .85, g + high, big * .85, -360);
-    } else if (still) {   // over the title, from his side outwards, step by step with the pointer
-      var bar = head.offsetHeight, ends = track.getBoundingClientRect(), out = Math.max(edge, rtl ? ends.left : W - ends.right), high1 = (bar + q.top - top) / 2, k = Math.min((q.top - top - bar) * .3 / size, big * 1.5);
-      add(g - H * .04, mix(out, to, .8), g + high1 + r * .2, k, -340, .12);
-      add(g + hold * .1, mix(out, to, .72), g + high1, k * 1.1, -352, .12);
-      add(g + hold * .5, mix(out, to, .42), g + high1 - r * .3, k, -372, .1);
-      add(g + hold * .9, mix(out, to, .1), g + high1 + r * .1, k, -350, .08);
-      add(open(g + H * .12), edge, g + H * .5, big, -366); add(open(g + H * .4), edge, g + H * .92, big, -360);
+    // he sits on the far side; it comes down on the bare wall and stands beside the title, nose towards it, for all five steps (fly() lets it tremble), then turns up and away
+    var line = document.createRange(), q, top = box.getBoundingClientRect().top, stand = [0, 0];
+    line.selectNodeContents($('.how-t h2')); q = line.getBoundingClientRect();
+    if (still) {
+      var from = rtl ? q.left : W - q.right, tall = Math.min(q.height * .5, from * .24, H * .05), k = tall / size, x = from - tall * 1.75, y = g + q.top - top + q.height * .52;
+      add(g - H * .16, x - tall * 1.6, y - tall * .5, k, -372); add(g - H * .02, x, y, k, -376);
+      var under; line.selectNodeContents($('.how-t p')); under = line.getBoundingClientRect();
+      var down = getComputedStyle($('.how-t')).textAlign === 'center' && (rtl ? under.left : W - under.right) > x + tall * .5, go = g + hold - (down ? H * .09 : 0);   // phones: the menu is close above, so it leaves downwards, past the end of the words; else over the top
+      add(go, x + 2, y, k, -376);
+      if (down) {
+        add(go + H * .045, x + tall * .06, y + H * .035, k, -384); add(go + H * .09, x - tall * .1, y + H * .1, k, -378); add(open(g + H * .1), x - tall * .5, y + H * .23, k, -372);
+      } else { add(open(g + H * .05), x + tall * .35, y - tall * .35, k, -384); add(open(g + H * .09), x - tall * .1, y - tall * .85, k, -396); add(open(g + H * .14), x - tall * 1.4, y - tall * .8, k, -384); }
+      add(open(g + H * .26), edge * .85, g + Math.max(H * .52, y - g + H * .1), big * .85, -360); add(open(g + H * .5), edge * .85, g + high, big * .85, -360);
+      stand = [g - H * .02, go];
     } else { add(g + H * .1, edge, g + H * .5, big, -350); add(g + high - H * .5, edge, g + high, big, -366); }
     at = edge;
     choose(rest, g + high + hold, H, home.x < W / 2 ? 0 : 1, false).forEach(cross);
@@ -210,7 +206,7 @@
     add(s1, home.x + back * home.size * 1.7, f(over), big, -360 + 14 * back, .1);
     add(s2, home.x + back * home.size * .2, f(mix(over, home.y, .45)), big * .66, -360, 0);
     add(home.s, home.x, f(home.y), .03, -360, 0);
-    return { rows: rows, end: home.s, pin: { top: g, high: high, hold: hold } };
+    return { rows: rows, stand: stand, end: home.s, pin: { top: g, high: high, hold: hold } };
   }
   function layRoute() {
     route = null;
@@ -243,7 +239,7 @@
     }
     var way = journey(W, H, up, size, end, slim ? 0 : 1);
     rows = rows.concat(way.rows.map(function (m) { return [timeAt(m[0] / end)].concat(m.slice(1)); })).filter(function (m, i, all) { return !i || m[0] > all[i - 1][0] + .004; });
-    route = { rows: rows, end: end, far: way.end / end, gulp: H * .05 / end, pin: way.pin, foot: root.scrollHeight, k: k, g: g, x: x0, y: y0, size: size, half: Math.ceil(size * Math.max.apply(0, rows.map(function (r) { return r[3]; })) * 1.75), dots: Math.min(devicePixelRatio || 1, 2) };
+    route = { rows: rows, end: end, far: way.end / end, gulp: H * .05 / end, pin: way.pin, stand: way.stand.map(function (s) { return timeAt(s / end); }), near: H * .04 / end, foot: root.scrollHeight, k: k, g: g, x: x0, y: y0, size: size, half: Math.ceil(size * Math.max.apply(0, rows.map(function (r) { return r[3]; })) * 1.75), dots: Math.min(devicePixelRatio || 1, 2) };
     flight.style.height = name.getBoundingClientRect().bottom - main.getBoundingClientRect().top + 'px';
     var width = 2 * route.half * route.dots;
     if (sky.width !== width) sky.width = sky.height = width;
@@ -311,12 +307,17 @@
       sky.style.visibility = air < route.far ? 'visible' : 'hidden';   // it has gone into the dot
       name.style.setProperty('--gulp', (1 + .2 * Math.sin(Math.PI * clamp((air - route.far) / route.gulp + 1))).toFixed(3));   // which swells a little as it closes
     }
+    shaking = false;
     if (air > 0 && ready) {
       var p = timeAt(air), at = sample(route.rows, p), pin = route.pin, shift = at[2] <= pin.top ? 0 : at[2] > pin.top + pin.high ? pin.hold : Math.max(0, Math.min(pin.hold, scrollY - pin.top));
+      var still = rise(route.stand[0] - route.near, route.stand[0], p) * (1 - rise(route.stand[1], route.stand[1] + route.near, p));   // beside the title of the five steps: a very slight tremble, as if the air held it
+      shaking = still > 0;
+      if (shaking) { var beat = now / 1000, far = still * route.size * at[3]; at[1] += Math.sin(beat * 17) * far * .012; at[2] += (Math.sin(beat * 23) * .7 + Math.sin(beat * 13.7)) * far * .018; at[4] += Math.sin(beat * 19) * still * 1.6; }
+      sky.style.opacity = mix(1, CALM, rise(.62, 1.05, p)).toFixed(3);   // full strength out of his hand and through the big turn; then it eases back, so the eye stays on the words
       drawPlane(p, at);
       sky.style.transform = 'translate(' + (at[1] - route.half).toFixed(2) + 'px,' + (at[2] + shift - route.half - main.getBoundingClientRect().top - scrollY).toFixed(2) + 'px)';
     }
-    if (air !== to && motion()) requestAnimationFrame(fly); else flying = false;
+    if ((air !== to || shaking) && motion()) requestAnimationFrame(fly); else flying = false;
   }
   function launch() {
     if (flying) return;
