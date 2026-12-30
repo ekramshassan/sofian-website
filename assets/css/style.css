@@ -21,11 +21,18 @@
   --space:clamp(4.5rem,7.4vw,7rem);
   --ease:cubic-bezier(.2,.7,.2,1);
   --header:5.5rem;
-  --big:clamp(2.4rem,5.2vw,4.75rem);
+  /* one type scale for the whole site: h1 for the opening and closing line, --big for every section title, --mid for titles inside a section, --small for cards and steps, --num for result figures.
+     Arabic letters stand lower than Latin capitals, so each language has its own sizes for the same visual weight */
+  --h1:clamp(2.1rem,3.75vw,4.1rem);
+  --big:clamp(2rem,3.4vw,3.6rem);
+  --mid:clamp(1.55rem,2.15vw,2.3rem);
+  --small:clamp(1.2rem,1.45vw,1.55rem);
+  --num:clamp(1.9rem,2.7vw,2.9rem);
 }
 
 /* ---------- Base ---------- */
 *,*::before,*::after{box-sizing:border-box}
+html[lang=en]{--h1:clamp(2.1rem,3.7vw,4rem);--big:clamp(1.95rem,3.25vw,3.45rem);--mid:clamp(1.45rem,2vw,2.15rem);--small:clamp(1.12rem,1.35vw,1.45rem)}
 html{color-scheme:dark;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--paper);font:400 1.0625rem/1.75 var(--text);overflow-x:clip}
 h1,h2,h3,h4,p,ol,ul,dl,dd,figure{margin:0;padding:0}
@@ -92,7 +99,7 @@ html[lang=ar] h1{line-height:1.62;white-space:nowrap}
 .hero-copy{position:relative}
 .hero-copy>*,.tally .wrap,.brands .sec-head{position:relative;z-index:2}   /* words and buttons always stand in front of the airplane */
 /* the approved photo, large and low, well clear of the headline. Sofian and the chair always show whole; the pile at the outer edge may run off the screen */
-.portrait{position:absolute;margin:0;bottom:-3.75rem;left:68.5%;translate:-42.2% 0;height:min(calc(100svh - var(--header) - .35rem),60vw);aspect-ratio:1872/1386}
+.portrait{position:absolute;margin:0;bottom:-4.25rem;left:68.5%;translate:-42.2% 0;height:min(calc(100svh - 1.5rem),63vw);aspect-ratio:1872/1386}
 [dir=rtl] .portrait{left:30.5%;translate:-57.8% 0}
 /* on the Arabic page the portrait turns to face the text */
 [dir=rtl] .portrait{transform:scaleX(-1)}
@@ -119,7 +126,7 @@ html:not([dir=rtl]) .flight{transform:scaleX(-1)}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:var(--rise)}
 
 /* room under the first screen for the foot of the photo, so its last loose page is never cut */
-@media (min-width:861px){.hero{padding-bottom:3.75rem}}
+@media (min-width:861px){.hero{padding-bottom:4.25rem}}
 
 /* narrow desktops: the three facts stack so they stay clear of the papers */
 @media (min-width:861px) and (max-width:1320px){.facts{display:grid;grid-template-columns:auto;gap:.9rem}.portrait{left:80%}[dir=rtl] .portrait{left:20%}}
@@ -845,7 +852,7 @@ html[lang=en] .greet img{transform:scaleX(-1)}   /* the photo turns to his left;
 .back{display:inline-flex;align-items:center;gap:.6rem;font-weight:600;padding-block:.6rem;margin-bottom:clamp(1.25rem,2.6vw,2.25rem)}
 .back svg{transform:scaleX(-1)}[dir=rtl] .back svg{transform:none}
 .back:hover{color:var(--azure)}
-.study-page h1{font-size:var(--big);margin-top:.15em}
+.study-page h1{font-size:var(--h1);margin-top:.15em}
 html[lang=ar] .study-page h1{white-space:normal;line-height:1.45}
 .intro{font-size:clamp(1.2rem,1.75vw,1.6rem);line-height:1.65;max-width:42em;margin-top:.6rem;text-wrap:pretty}
 .study-page>:is(.sums,.angles,.idea,.goals){--hang:clamp(20rem,31vw,29rem);min-height:var(--hang);margin-block:clamp(2rem,4vw,3.5rem)}
@@ -908,23 +915,21 @@ html[lang=ar] .study-page h1{white-space:normal;line-height:1.45}
 @media (max-width:600px){.rows .kpis{grid-template-columns:minmax(0,1fr)}.rows .kpis li{gap:.5rem}}
 
 /* ==================== The six-section home page (30 Dec 2026) ==================== */
-.hero .promise{font-size:1.28rem;line-height:1.85;max-width:33rem;margin-top:1.4rem;text-wrap:pretty}
+.hero .promise{font-size:1.22rem;line-height:1.85;max-width:31rem;margin-top:1.4rem;text-wrap:pretty}
 html[lang=en] .hero .promise{line-height:1.6}
-.hero:has(.promise) h1{font-size:clamp(2.2rem,4.15vw,4.6rem)}
-@media (min-width:1500px){html[lang=ar] .hero:has(.promise) h1{font-size:4.05rem}}
+.hero:has(.promise) h1{font-size:var(--h1)}
 .sec{padding-block:var(--space);position:relative}
 .sec-top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:1rem .9rem;margin-bottom:clamp(2rem,3.4vw,3.2rem)}
 .sec-top p{color:var(--mute);font-size:1.18rem;max-width:27rem;text-wrap:balance}   /* starts on the edge of the third panel, and above the projects on the edge of the results */
 #work .sec-top{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:clamp(2rem,4vw,4rem)}#work .sec-top h2{white-space:nowrap}
-@media (min-width:861px){html[lang=en] .sec-top h2{font-size:min(4.3vw,4.7rem)}}   /* one size for both titles, with room before the line beside them */
 .do .sec-top{position:relative;z-index:2}   /* words stand in front of the airplane */
 
 /* What I do: four tall panels, each with a mark built from squares. --on, --off and --hot colour the squares */
 .axes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem}
-.axis{border-radius:1.5rem;padding:1.8rem 1.6rem 1.9rem;min-height:30rem;display:flex;flex-direction:column}
-.axis svg{width:8.6rem;height:8.6rem;margin-bottom:auto}
+.axis{border-radius:1.5rem;padding:1.7rem 1.6rem 1.8rem;min-height:26rem;display:flex;flex-direction:column}
+.axis svg{width:7rem;height:7rem;margin-bottom:auto}
 .axis small{font:600 1rem/1.4 var(--display);opacity:.9;margin-bottom:.35rem;direction:ltr;text-align:right}
-.axis h3{font-size:clamp(1.4rem,1.9vw,1.72rem);line-height:1.45;margin-bottom:.6rem;min-height:2.9em}
+.axis h3{font-size:clamp(1.35rem,1.65vw,1.65rem);line-height:1.45;margin-bottom:.6rem;min-height:2.9em}
 html[lang=en] .axis h3{line-height:1.15;letter-spacing:-.02em;min-height:2.3em}
 .axis h3 span{display:block}   /* two lines in every panel, so the four start and end together */
 .axis p{font-size:1.12rem;line-height:1.75;min-height:5.25em;text-wrap:balance}
@@ -933,59 +938,59 @@ html[lang=en] .axis h3{line-height:1.15;letter-spacing:-.02em;min-height:2.3em}
 .axis:nth-child(3){background:var(--deep);color:var(--white);--on:var(--azure);--off:rgb(255 255 255/.17);--hot:var(--paper)}
 .axis:nth-child(4){background:var(--card);border:1px solid var(--rule);--on:var(--azure);--off:#35353b;--hot:var(--paper)}
 
-/* How I work: the photo and the title, and under them five steps on one line. The page stands still while the scroll moves the pointer (.line>i)
-   along the line: --p, from 0 at the first point to 1 at the last. A point fills when the pointer reaches it (.on), the newest one is .here.
-   Without motion everything is lit */
-.how{--wall:#08112a;position:relative}
-.how .stage{position:relative;overflow:clip;padding-bottom:var(--space);background:linear-gradient(var(--wall) 45%,var(--bg) 78%)}
-.how-pic{position:relative}
+/* How I work: the photo fills the screen, and the title and the five steps stand on the empty wall beside him, so his face, his hand and the board stay
+   clear. The page stands still while the scroll moves the pointer (.line>i) along the line: --p, from 0 at the first point to 1 at the last. A point fills
+   when the pointer reaches it (.on); the newest one is .here, and only its sentence shows. Without motion all five sentences stand under their names */
+.how{position:relative;background:#050b1f}
+.how .stage{position:relative;overflow:clip}
 .how-pic img{display:block;width:100%;height:auto}
 [dir=rtl] .how-pic img{transform:scaleX(-1)}
-.how-pic::after{content:"";position:absolute;inset:auto 0 -1px;height:30%;background:linear-gradient(to top,var(--bg) 8%,transparent)}
-.how-t{position:absolute;z-index:2;top:clamp(4rem,9vw,11rem);inset-inline:52% var(--gutter)}
-.how-t h2{font-size:clamp(2.6rem,5vw,6rem);line-height:1.3}html[lang=en] .how-t h2{line-height:1.06}
-.how-t p{font-size:1.25rem;margin-top:.6rem;max-width:26rem;text-wrap:balance}
-.line{--p:1;position:relative;z-index:2;margin-top:-1.6rem}
-.line::before,.line::after{content:"";position:absolute;top:.5rem;inset-inline-start:.6rem;width:80%;height:4px;border-radius:4px;background:#4a4f63}   /* from the first point to the last: four of five columns */
+.how-t h2{font-size:var(--big)}
+.how-t p{font-size:1.2rem;margin-top:.5rem;max-width:26rem;text-wrap:balance}
+.line{--p:1;position:relative}
+.line::before,.line::after{content:"";position:absolute;top:.4rem;inset-inline-start:.5rem;width:80%;height:3px;border-radius:3px;background:#46506f}   /* from the first point to the last: four of five columns */
 .line::after{width:calc(80%*var(--p));background:var(--azure)}
 .line>i{display:none}
 .flow{position:relative;z-index:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-.flow li{position:relative;padding-top:2.5rem;padding-inline-end:1.25rem}
-.flow li::before{content:"";position:absolute;top:0;inset-inline-start:0;width:1.25rem;height:1.25rem;background:var(--azure);transition:background .2s,box-shadow .2s}
-.flow h3{font-size:clamp(1.5rem,2.7vw,2.7rem);line-height:1.5;transition:color .25s}
-html[lang=en] .flow h3{letter-spacing:-.03em;font-size:clamp(1.3rem,2.3vw,2.4rem)}
-.flow p{color:#c9cbd3;font-size:1.14rem;line-height:1.7;max-width:14.5em;margin-top:.2rem;text-wrap:balance;transition:opacity .25s}
-/* with motion: points still ahead are hollow and their words faint */
-.motion .flow li:not(.on)::before{background:var(--bg);box-shadow:inset 0 0 0 3px #6b7188}
-.motion .flow li:not(.on) h3{color:#7d8293}.motion .flow li:not(.on) p{opacity:.45}
+.flow li{padding-inline-end:.6rem}
+.flow li::before{content:"";display:block;width:1rem;height:1rem;background:var(--azure);transition:background .2s,box-shadow .2s}
+.flow h3{font-size:var(--small);line-height:1.5;margin-top:.9rem;transition:color .25s}
+html[lang=en] .flow h3{letter-spacing:-.02em}
+.flow p{color:#d3d6de;font-size:1.05rem;line-height:1.6;margin-top:.2rem;transition:opacity .25s}
+.motion .flow li:not(.on)::before{background:#0a1430;box-shadow:inset 0 0 0 2px #6b7698}
+.motion .flow li:not(.on) h3{color:#8d95ad}
 .motion .flow li.here h3{color:var(--azure)}
-.motion .line>i{display:block;position:absolute;z-index:2;top:-.4rem;inset-inline-start:calc(80%*var(--p) - .4rem);width:2.05rem;height:2.05rem;background:var(--paper);border:.45rem solid var(--royal);box-shadow:0 0 0 .35rem rgb(98 149 255/.28)}
+.motion .line>i{display:block;position:absolute;z-index:2;top:-.35rem;inset-inline-start:calc(80%*var(--p) - .35rem);width:1.7rem;height:1.7rem;background:var(--paper);border:.38rem solid var(--royal);box-shadow:0 0 0 .3rem rgb(98 149 255/.28)}
 @media (min-width:861px) and (min-aspect-ratio:13/10){
   .motion .how{height:270vh}   /* one screen of stage, then the scroll that carries the pointer over the line */
-  .motion .how .stage{--low:clamp(7rem,16svh,11rem);position:sticky;top:0;height:100vh;height:100svh;padding:0;background:linear-gradient(var(--wall) 55%,var(--bg) 88%)}
-  .motion .how-pic{position:absolute;top:var(--header);inset-inline-start:0;height:calc(100% - var(--header) - var(--low));aspect-ratio:1678/937;max-width:100%}
-  .motion .how-pic img{height:100%;object-fit:cover;object-position:0 30%;-webkit-mask:linear-gradient(to right,#000 66%,transparent 99%);mask:linear-gradient(to right,#000 66%,transparent 99%)}
-  .motion .how-pic::after{height:36%;inset-inline-end:-100vw}
-  .motion .how .wrap{position:absolute;inset:auto 0 clamp(2.5rem,9svh,6.5rem)}
-  .motion .how .line{margin:0}
-  /* the title stands on the edge of the fourth point, right above the line */
-  .motion .how-t{--in:max(var(--gutter),(100vw - 104rem)/2 + var(--gutter));top:auto;bottom:calc(clamp(2.5rem,9svh,6.5rem) + 14.5rem);inset-inline:calc(var(--in) + (100vw - 2*var(--in))*.6) var(--gutter)}
+  .how .stage{--in:max(var(--gutter),(100vw - 104rem)/2 + var(--gutter));height:100vh;height:100svh;min-height:36rem;display:grid;grid-template:1fr auto auto 1.15fr/50.5% minmax(0,1fr);padding-inline-end:var(--in)}
+  .motion .how .stage{position:sticky;top:0;min-height:0}
+  .how-pic{position:absolute;inset:0 auto 0 auto;inset-inline-start:0;width:min(100%,212svh)}
+  .how-pic img{height:100%;object-fit:cover;object-position:0 72%}
+  .how-t{position:relative;grid-area:2/2}
+  .how .wrap{position:relative;grid-area:3/2;width:100%;padding:0;margin:clamp(1.8rem,5svh,3.2rem) 0 0}
+  .motion .flow{padding-bottom:5.2rem}
+  .motion .flow p{position:absolute;inset:auto 0 0;height:4rem;margin:0;font-size:1.3rem;line-height:1.5;color:var(--paper);text-wrap:balance}
+  .motion .flow li:not(.here) p{opacity:0}
 }
+@media (min-width:861px) and (max-width:1180px) and (min-aspect-ratio:13/10){.flow li{padding-inline-end:.3rem}.flow h3,html[lang=en] .flow h3{font-size:clamp(.92rem,1.6vw,1.15rem);letter-spacing:-.01em;white-space:nowrap}[dir=rtl] .flow h3{letter-spacing:0}.motion .flow p{font-size:1.15rem}}
+@media (min-width:861px) and (max-width:1180px){.tile{padding:1.2rem 1rem}.tile>span{font-size:1.02rem}}
+@media (min-width:861px) and (min-aspect-ratio:2.12){.how-pic img{-webkit-mask:linear-gradient(to right,#000 80%,transparent);mask:linear-gradient(to right,#000 80%,transparent)}}   /* a very wide screen: the wall goes on in its own colour */
 @media (min-width:861px){.hero .role span:first-child::before{margin-inline-start:-1.5rem}}   /* the square hangs outside, so the name, the title and the headline share one edge */
 
 /* Projects: challenge, role and steps on one side, the documented results on the other */
 .proj,.more{padding-block:clamp(2.6rem,4vw,3.8rem);border-top:1px solid var(--rule)}
 .more{padding-bottom:0}
 .proj-h{display:flex;align-items:baseline;justify-content:space-between;gap:.25rem 2rem;margin-bottom:1.7rem}
-.proj-h h3{font-size:clamp(2rem,3.2vw,3.1rem);line-height:1.4}
+.proj-h h3{font-size:var(--mid);line-height:1.4}
 html[lang=en] .proj-h h3{line-height:1.15;letter-spacing:-.02em}
 .proj-h p{color:var(--azure);font-size:1.12rem;font-weight:600}
 .proj-h a{transition:color .2s}.proj-h a:hover{color:var(--azure)}
 .proj-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(2rem,4vw,4rem)}
 .four{display:grid;align-content:start;gap:1.7rem}
-.four h4,.res h4{font:700 1.3rem/1.6 var(--display);color:var(--azure)}
+.four h4,.res h4{font:700 1.2rem/1.6 var(--display);color:var(--azure)}
 .four h4{margin-bottom:.15rem}
-.four div p,.four li{font-size:1.17rem;line-height:1.75;text-wrap:pretty}
+.four div p,.four li{font-size:1.12rem;line-height:1.75;text-wrap:pretty}
 .four li{position:relative;padding-inline-start:1.6rem;padding-block:.14rem}
 .four li::before{content:"";position:absolute;inset-inline-start:0;top:.85em;width:.55rem;height:.55rem;background:var(--royal)}
 .four .feat-go{margin:-.35rem 0 0;padding:0}.four .feat-go a{display:inline-flex;align-items:center;gap:.6rem;min-height:2.75rem}
@@ -993,48 +998,47 @@ html[lang=en] .proj-h h3{line-height:1.15;letter-spacing:-.02em}
 .res h4 span{font:400 1.05rem var(--text);color:var(--mute);margin-inline-start:.6rem}
 .tiles{display:grid;gap:.8rem}
 .tile{border-radius:1.25rem;padding:1.4rem 1.5rem;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:clip}
-.tile b{font:800 clamp(2.1rem,3.35vw,3rem)/1.15 var(--display);letter-spacing:var(--digits)}
+.tile b{font:800 var(--num)/1.15 var(--display);letter-spacing:var(--digits)}
 .tile>span{font-size:1.12rem;line-height:1.5;font-weight:600}
 .tile small{font-size:1.03rem;line-height:1.6}.tile small span{display:block}
 .on-royal{background:var(--royal);color:var(--white)}.on-paper{background:var(--paper);color:var(--bg)}.on-deep{background:var(--deep);color:var(--white)}
-.t1{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-rows:1fr 1fr;min-height:27rem}
-.t1 .tile b{font-size:clamp(2.4rem,4vw,3.6rem)}
-.t1 .on-royal{grid-row:1/3}.t1 .on-royal b{font-size:clamp(4.4rem,9vw,8.2rem)}
-.tile .many{position:absolute;top:1.5rem;inset-inline:1.5rem;width:calc(100% - 3rem)}
-.t2,.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.t2 .tile,.t3 .tile{justify-content:flex-start}   /* the three figures stand on one line however long their labels are */
-.t2 .pane{grid-column:1/4;aspect-ratio:1080/298}.t2 .tile{min-height:11.5rem}
-.t3 .pane{aspect-ratio:4/5}
+/* the three studies share one frame: a band of pictures (720 squares for the 720 conversations), then three result cards of one height, blue, paper and navy */
+.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tile{justify-content:flex-start;min-height:11.5rem}   /* the three figures stand on one line however long their labels are */
+.t1 .pane,.t2 .pane{grid-column:1/4;aspect-ratio:1080/298}
+.t3 .pane{aspect-ratio:1.08}.t3 .pane img{object-position:50% 12%}
+.pane.dots{background:var(--navy);display:grid;place-items:center}.dots svg{width:92%;height:auto;fill:var(--azure)}
 .pane{display:block;position:relative;border-radius:1.25rem;overflow:clip}
 .pane::after{content:"";position:absolute;inset:0;border:1px solid rgb(245 241 234/.14);border-radius:inherit;transition:border-color .3s}
 .pane img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .own{color:var(--mute);font-size:1.02rem;margin-top:1.1rem}
-.more>h3{font-size:1.9rem;margin-bottom:1.5rem}
+.more>h3{font-size:var(--mid);margin-bottom:1.5rem}
 .more>ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem 1.1rem}
 .more .pane{aspect-ratio:1}.more .pic{border-radius:1.25rem}
-.more h4{font:700 1.2rem/1.5 var(--display);margin-top:.85rem}
+.more h4{font:700 1.15rem/1.5 var(--display);margin-top:.85rem}
 .more li p{color:var(--mute);font-size:1.06rem;line-height:1.65}
 @media (hover:hover){a.pane:hover::after{border-color:var(--azure);border-width:2px}}
 
 /* About me */
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,29rem);gap:clamp(2rem,6vw,6rem);align-items:center}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr);gap:clamp(2rem,6vw,6rem);align-items:center}
 .about h2{margin-bottom:1rem}
-.me{font:600 clamp(1.5rem,2.5vw,2.35rem)/1.65 var(--display);text-wrap:balance}.me span{color:var(--azure);display:block}
+.me{font:600 var(--mid)/1.65 var(--display);text-wrap:balance}.me span{color:var(--azure);display:block}
 html[lang=en] .me{line-height:1.35;letter-spacing:-.015em}
-.bio .facts{margin-top:2.2rem;padding-top:1.6rem;border-top:1px solid var(--rule);gap:1.25rem 3rem;display:flex}.bio .facts dt{font-size:clamp(1.5rem,2.2vw,2rem)}
+.bio .facts{margin-top:2.2rem;padding-top:1.6rem;border-top:1px solid var(--rule);gap:1.25rem clamp(1.2rem,3.2vw,3rem);display:grid;grid-template-columns:repeat(3,auto);justify-content:start}.bio .facts dt{font-size:clamp(1.5rem,2.2vw,2rem)}
 .bio .cv-link{margin-top:1.4rem}
-.face{position:relative;border-radius:2rem;overflow:clip;aspect-ratio:.82;background:var(--navy)}
-.face img{width:100%;height:100%;object-fit:cover}
-.face i{position:absolute;width:15%;aspect-ratio:1;background:var(--azure);inset-inline-end:0;bottom:14%}
-.face i+i{background:var(--paper);width:7.5%;inset-inline-end:15%;bottom:calc(14% - 6.15%)}
+.face{position:relative;justify-self:end;width:min(100%,31rem,(100svh - var(--header) - 3rem)*.8);aspect-ratio:1122/1402}   /* the photo's own shape, never taller than the screen */
+.face img{width:100%;height:100%;border-radius:1.5rem;object-fit:cover}
+.face i{position:absolute;width:12%;aspect-ratio:1;background:var(--azure);inset-inline-start:-6%;bottom:9%}   /* the pair of the identity on the edge of the photo, clear of his face */
+.face i+i{background:var(--paper);width:6%;inset-inline-start:-12%;bottom:calc(9% - 4.8%)}
 
-.contact .close h2{font-size:clamp(2.6rem,6vw,6.4rem)}html[lang=en] .contact .close h2{font-size:clamp(2.35rem,5.6vw,6rem)}
+.contact .close h2,html[lang=en] .contact .close h2{font-size:calc(var(--h1)*1.12)}
+@media (min-width:861px){.close{grid-template-rows:1fr 1.15fr}.close h2{align-self:end}.contact-grid{align-self:start}}   /* the words stand as one block beside his photo */
 .contact .pitch>p:first-child{text-wrap:balance}
 .contact .sign{width:min(100% - 2*var(--gutter),19rem)}
 
 @media (max-width:1100px){.axes{grid-template-columns:repeat(2,minmax(0,1fr))}.axis{min-height:22rem}.axis h3,html[lang=en] .axis h3,.axis p{min-height:0}}
 @media (max-width:860px){
-  .hero:has(.promise) h1{font-size:min(7.5vw,3.6rem)}html[lang=en] .hero:has(.promise) h1{font-size:min(8.6vw,3.6rem)}
+  .hero:has(.promise) h1{font-size:min(7.5vw,3.2rem)}html[lang=en] .hero:has(.promise) h1{font-size:min(8.2vw,3.2rem)}
   .hero .promise{font-size:1.12rem}
   .sec-top,#work .sec-top,.proj-g,.about{grid-template-columns:minmax(0,1fr)}#work .sec-top h2{white-space:normal}.sec-top{align-items:start}
   .axes{grid-template-columns:minmax(0,1fr);gap:.75rem}
@@ -1042,25 +1046,71 @@ html[lang=en] .me{line-height:1.35;letter-spacing:-.015em}
   .axis svg{width:5.4rem;height:5.4rem;grid-area:1/2/5/3;margin:0}.axis p{font-size:1.08rem}.axis h3{font-size:1.5rem;margin-bottom:.3rem}
   .axis small,.axis h3,.axis p{grid-column:1}
   .proj-h{display:block}
-  .t1{min-height:24rem}.t1 .tile{padding:1.1rem}
-  .t2{grid-template-columns:minmax(0,1fr)}.t2 .pane{grid-column:1}.t2 .tile{min-height:0}
-  .t3 .tile{grid-column:1/4}.t2 .tile b,.t3 .tile b{font-size:2.5rem}.t3 .pane{border-radius:.8rem}
+  .tile{min-height:0;padding:1.05rem 1.15rem}.t3 .pane{border-radius:.9rem}
   .more>ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem .8rem}.more h4{font-size:1.05rem}.more li p{font-size:1rem}
-  .face{order:-1;width:min(100%,29rem)}
+  .face{order:-1;justify-self:start;width:min(100%,29rem)}.face i{inset-inline-start:auto;inset-inline-end:-3%}.face i+i{inset-inline-start:auto;inset-inline-end:9%}
   .bio .facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:1rem}.bio .facts dt{font-size:1.3rem;white-space:nowrap}
-  .contact .close h2,html[lang=en] .contact .close h2{font-size:clamp(2.2rem,10.4vw,5rem)}html[lang=en] .contact .close h2 span{display:block}
+  .contact .close h2,html[lang=en] .contact .close h2{font-size:min(9.4vw,3.8rem)}html[lang=en] .contact .close h2 span{display:block}
 }
-@media (max-width:380px){.t1 .tile{padding:.85rem}.t1 .tile b{font-size:1.75rem}.t1 .on-royal b{font-size:3.3rem}.tile>span{font-size:1.02rem}.bio .facts{gap:.7rem}.bio .facts dt{font-size:1.1rem}}
-/* upright screens: the line runs down beside the steps and the pointer with it, as the list passes up the screen */
+@media (max-width:600px){.t1 .tile,.t2 .tile,.t3 .tile{grid-column:1/4}.t3 .pane{aspect-ratio:4/5}}   /* phones: the result cards stand under each other */
+@media (max-width:380px){.bio .facts{gap:.7rem}.bio .facts dt{font-size:1.1rem}}
+@media (max-width:600px){html[lang=en] .hero .role{font-size:min(1rem,3.85vw)}}
+.role i{font-style:normal}
+@media (max-width:600px){html[lang=en] .hero .role i{display:none}html[lang=en] .hero .role bdi{display:block}}   /* two lines there, so no bar between them */
+@media (max-width:379px){.hero .role i{display:none}.hero .role bdi{display:block}}
+/* upright screens: the photo first, him and the whole board, then the line runs down beside the steps and the pointer with it, as the list passes up the screen */
 @media (max-width:860px),(max-aspect-ratio:13/10){
-  .how-pic img{height:min(23rem,50vh);object-fit:cover;object-position:0 40%}
-  .how-t{position:relative;top:0;inset-inline:0;padding:1.2rem var(--gutter) 0}.how-t h2{font-size:clamp(2.2rem,9.4vw,4rem)}.how-t p{font-size:1.12rem;margin-top:.2rem}
+  .how .stage{padding-bottom:var(--space)}
+  .how-pic{position:relative}.how-pic::after{content:"";position:absolute;inset:auto 0 -1px;height:14%;background:linear-gradient(to top,#050b1f,transparent)}
+  .how-pic img{aspect-ratio:84/100;max-height:78svh;height:auto;object-fit:cover;object-position:0 100%}
+  .how-t{padding:1.2rem var(--gutter) 0}.how-t p{font-size:1.12rem;margin-top:.2rem}
   .how .line{margin-top:1.8rem}
-  .line::before,.line::after{top:1.3rem;bottom:auto;inset-inline-start:.5rem;width:4px;height:var(--run,80%)}
-  .line::after{width:4px;height:calc(var(--run,80%)*var(--p))}
+  .line::before,.line::after{top:1.3rem;inset-inline-start:.45rem;width:3px;height:var(--run,80%)}
+  .line::after{width:3px;height:calc(var(--run,80%)*var(--p))}
   .flow{grid-template-columns:minmax(0,1fr)}
-  .flow li{padding:0 0 1.3rem;padding-inline-start:3rem}.flow li:last-child{padding-bottom:0}
-  .flow li::before{top:.72rem}
-  .flow h3,html[lang=en] .flow h3{font-size:1.7rem;line-height:1.55}.flow p{max-width:none;margin:0}
-  .motion .line>i{top:calc(.32rem + var(--run,80%)*var(--p));inset-inline-start:-.4rem}
+  .flow li{position:relative;padding:0 0 1.2rem;padding-inline-start:2.7rem}.flow li:last-child{padding-bottom:0}
+  .flow li::before{position:absolute;inset-inline-start:0;top:.75rem}
+  .flow h3,html[lang=en] .flow h3{font-size:1.45rem;line-height:1.7;margin:0}.flow p{font-size:1.1rem;margin:0}
+  .motion .flow li:not(.on) p{opacity:.55}
+  .motion .line>i{top:calc(.4rem + var(--run,80%)*var(--p));inset-inline-start:-.35rem}
 }
+/* phones and upright tablets: the opening words stand on the middle line of the photo above them */
+@media (max-width:860px){
+  .hero-copy{text-align:center}
+  .hero .role{margin-bottom:.6rem}.hero .role span:first-child::before{margin-inline-end:.6rem}
+  .hero .promise{margin:.9rem auto 0;max-width:30rem;text-wrap:balance}
+  .hero .acts{justify-content:center}
+  /* About: the title and the name beside the photo, the figures and the CV under both */
+  .about{grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:1.6rem clamp(1.2rem,5vw,3rem);align-items:center}
+  .bio{display:contents}
+  .about h2{align-self:end;margin:0}.about .me{align-self:start;font-size:clamp(1.12rem,5vw,2rem);line-height:1.6;margin-top:-1rem}
+  .face{order:0;grid-area:1/2/3/3;justify-self:end;width:100%}.face img{border-radius:1.1rem}
+  .face i,.face i+i{inset-inline-end:auto}.face i{inset-inline-start:-6%}.face i+i{inset-inline-start:-12%}
+  .bio .facts{grid-column:1/3;margin:0}.bio .cv-link{grid-column:1/3;margin:0}
+}
+/* How I work there: the title stands in the middle of the wall above his head, the five points side by side under the board. The screen stands still while the
+   scroll moves the pointer, as on a computer. --ph, --pw: the photo's size; --px: how far it moves so that he is in the middle */
+@media (max-width:860px),(max-aspect-ratio:13/10){
+  .motion .how{height:250vh;height:250svh}
+  .motion .how .stage{--top:6.75rem;--low:10rem;--ph:max(100svh - var(--top) - var(--low),56vw);--pw:calc(var(--ph)*1.791);--px:max(0px,var(--pw)*.225 - 50vw);position:sticky;top:0;height:100vh;height:100svh;padding:0}
+  .motion .how-pic{position:absolute;inset:0 0 auto;height:calc(var(--top) + var(--ph));overflow:clip}
+  .motion .how-pic img{position:absolute;bottom:0;inset-inline-start:calc(-1*var(--px));width:var(--pw);height:var(--ph);max-width:none;max-height:none;aspect-ratio:auto}
+  .motion .how-pic::before{content:"";position:absolute;top:0;inset-inline-start:calc(-1*var(--px));width:var(--pw);height:calc(var(--top) + 1px);background:url(../img/sofian-chess.webp?6) 0 0/100% 90rem}   /* the wall goes on above the photo: its first rows drawn tall */
+  [dir=rtl].motion .how-pic::before{transform:scaleX(-1)}
+  .motion .how-pic::after{height:9%}
+  .motion .how-t{position:absolute;inset:calc(var(--header) + 1.15rem) 0 auto;padding:0 var(--gutter);text-align:center}
+  .motion .how-t p{margin:.1rem auto 0;font-size:1.05rem;line-height:1.55}
+  .motion .how .wrap{position:absolute;inset:auto 0 0;height:var(--low);padding:0 .5rem}
+  .motion .how .line{margin:.9rem auto 0;max-width:44rem}
+  html[lang=en].motion .how .line{width:94%}   /* the last word is a long one */
+  .motion .line::before,.motion .line::after{top:.42rem;inset-inline-start:10%;width:80%;height:3px}.motion .line::after{width:calc(80%*var(--p))}
+  .motion .flow{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .motion .flow li{position:static;padding:0;text-align:center}
+  .motion .flow li::before{position:static;margin-inline:auto}
+  .motion .flow h3,html[lang=en].motion .flow h3{font-size:clamp(.8rem,3.5vw,1.4rem);line-height:1.5;margin-top:.6rem;white-space:nowrap}
+  html[lang=en].motion .flow h3{font-size:clamp(.55rem,2.75vw,1.3rem);letter-spacing:-.02em}
+  .motion .flow p,.motion .flow li:not(.on) p{position:absolute;inset:100% 1rem auto;margin-top:.55rem;font-size:clamp(1.05rem,2.4vw,1.3rem);line-height:1.5;color:var(--paper);text-wrap:balance;opacity:0}
+  .motion .flow li.here p{opacity:1}
+  .motion .line>i{top:-.35rem;inset-inline-start:calc(10% + 80%*var(--p) - .85rem)}
+}
+@media (max-width:860px) and (max-height:720px){.motion .how .stage{--top:8.1rem;--low:9rem}}
